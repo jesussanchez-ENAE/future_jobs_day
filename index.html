@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Future Jobs Day 27 · Encuentro de Empleabilidad de ENAE</title>
+<meta name="description" content="3 de marzo de 2027 · Campus de Espinardo, Murcia. El encuentro de empleabilidad de ENAE donde empresas referentes y talento validado se encuentran.">
+<meta name="theme-color" content="#E3DCD1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Future Jobs Day 27 · Encuentro de Empleabilidad de ENAE">
+<meta property="og:description" content="3 de marzo de 2027 · Campus de Espinardo, Murcia. Empresas referentes y talento validado por ENAE.">
+<meta property="og:image" content="assets/img/share.jpg"><!-- cambiar por la URL absoluta al publicar -->
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Mattone';src:url('assets/fonts/Mattone-Black.ttf') format('truetype');font-weight:900;font-display:swap}
+@font-face{font-family:'Ronzino';src:url('assets/fonts/Ronzino-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Ronzino';src:url('assets/fonts/Ronzino-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Ronzino';src:url('assets/fonts/Ronzino-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+
+:root{
+  --cream:#E3DCD1; --paper:#F7F4EE; --ink:#202221; --red:#9B2935; --teal:#319686; --teal-d:#1F6F63; --lilac:#5B5B7A;
+  --ink-70:rgba(32,34,33,.86); --line:rgba(32,34,33,.16);
+  --f-display:'Mattone','Arial Black',sans-serif; --f-body:'Ronzino',Arial,sans-serif;
+  --gut:clamp(20px,5vw,64px); --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--cream);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.serif{color:var(--red)}
+.eyebrow{font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:32px;height:2px;background:var(--red)}
+h2{font-family:var(--f-display);font-weight:900;font-size:clamp(32px,5vw,60px);line-height:1.02;letter-spacing:-.02em;text-transform:none}
+.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--ink-70);max-width:56ch}
+section{position:relative}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;font:500 16px/1 var(--f-body);padding:18px 28px;border-radius:999px;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.btn .arr{display:inline-block;transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn--red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 24px -10px rgba(155,41,53,.7)}
+.btn--red:hover{transform:translateY(-2px);background:#842030}
+.btn:active{transform:scale(.97)}
+.hero-art:hover .campus{filter:drop-shadow(0 40px 40px rgba(32,34,33,.22)) brightness(1.02)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--cream)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.who :focus-visible,.count :focus-visible,footer :focus-visible,.tier:nth-child(3) :focus-visible,.marquee :focus-visible{outline-color:var(--cream)}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(227,220,209,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav img{height:40px;width:auto}
+.nav ul{display:flex;gap:32px;list-style:none}
+.nav ul a{text-decoration:none;font-size:16px;font-weight:500;position:relative;display:inline-block;padding:12px 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:6px;height:2px;width:0;background:var(--red);transition:width .25s}
+.nav ul a:hover::after{width:100%}
+.nav .btn{padding:12px 22px}
+.only-m,.menu-btn{display:none}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--ink);color:var(--cream);padding:14px 20px;border-radius:12px;font-weight:500;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px;outline:3px solid var(--red)}
+@media(max-width:860px){
+ .nav-cta{display:none}
+ .menu-btn{display:flex;flex-direction:column;justify-content:center;gap:8px;width:48px;height:48px;border:2px solid var(--ink);border-radius:50%;background:var(--paper);cursor:pointer;align-items:center;position:relative;z-index:60}
+ .menu-btn span{width:20px;height:2px;background:var(--ink);transition:transform .25s}
+ .nav.open .menu-btn span:first-child{transform:translateY(5px) rotate(45deg)}
+ .nav.open .menu-btn span:last-child{transform:translateY(-5px) rotate(-45deg)}
+ .nav nav{position:fixed;inset:0;background:var(--cream);display:none;align-items:center;padding:96px var(--gut) 40px;z-index:55}
+ .nav.open nav{display:flex}
+ .nav ul{display:grid;gap:8px;width:100%}
+ .nav ul a:not(.btn){font-family:var(--f-display);font-size:32px;padding:10px 0}
+ .nav ul a:not(.btn)::after{display:none}
+ .only-m{display:block;margin-top:24px}
+ .only-m .btn{width:100%;justify-content:center;font-family:var(--f-body)}
+}
+@media(max-width:560px){.cta .btn{width:100%;justify-content:center}}
+
+/* Hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:96px 0 32px;overflow:hidden;background:var(--cream);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background:url('assets/img/texture.webp') center/cover;opacity:.32;mix-blend-mode:multiply;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 30%,rgba(227,220,209,.0),rgba(227,220,209,.85) 70%);z-index:-1}
+.hero-grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,48px);align-items:start}
+.tag{display:inline-flex;gap:10px;align-items:center;padding:10px 18px;border:1.5px solid var(--ink);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:rgba(247,244,238,.7)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hero h1{font-family:var(--f-display);font-weight:900;line-height:.92;letter-spacing:-.03em;font-size:clamp(48px,6.8vw,96px);margin:20px 0 8px}
+.hero h1 .day{flex-wrap:nowrap}
+.hero h1 .day{display:flex;align-items:baseline;gap:.18em;flex-wrap:wrap}
+.hero h1 .n27{color:var(--red)}
+.hero .claim{font-family:var(--f-body);font-weight:500;font-size:clamp(26px,3.2vw,44px);line-height:1.1;letter-spacing:-.02em;margin:16px 0 24px;max-width:16ch}
+.hero .claim em{color:var(--red);font-style:normal;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:12px 32px;margin-bottom:28px}
+.meta div{display:flex;flex-direction:column}
+.meta small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-70)}
+.meta b{font-family:var(--f-display);font-weight:900;font-size:clamp(20px,2vw,26px);letter-spacing:-.01em}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero-art{position:relative;aspect-ratio:1/1.02;max-height:calc(100svh - 160px);justify-self:center;width:100%}
+.hero-art .campus{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(32,34,33,.22))}
+.stamp{position:absolute;right:2%;top:2%;width:clamp(110px,13vw,168px);aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;transform:rotate(12deg);box-shadow:0 14px 30px -10px rgba(155,41,53,.8)}
+.stamp b{font-family:var(--f-display);font-size:clamp(34px,4.4vw,56px);line-height:.9}
+.stamp span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-art{max-width:520px;margin:0 auto;width:100%}.hero{padding-top:108px}}
+
+/* Countdown */
+.count{background:var(--ink);color:var(--cream);padding:28px 0}
+.count .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.count p{font-family:var(--f-body);font-weight:500;font-size:clamp(22px,2.4vw,32px)}
+.clock{display:flex;gap:clamp(16px,3vw,40px)}
+.clock div{text-align:center;min-width:56px}
+@media(max-width:480px){.clock{width:100%;justify-content:space-between;gap:8px}.clock div{min-width:0}}
+.clock b{display:block;font-family:var(--f-display);font-size:clamp(32px,4.4vw,56px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.clock small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+
+/* Marquee */
+.marquee{background:var(--red);color:#fff;overflow:hidden;padding:18px 0;border-block:2px solid var(--ink);position:relative}
+.marquee.paused .track{animation-play-state:paused}
+.mq-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font:700 14px var(--f-body);cursor:pointer;display:grid;place-items:center}
+.mq-btn:hover{background:#fff;color:var(--red)}
+@media(prefers-reduced-motion:reduce){.mq-btn{display:none}}
+.marquee .track{display:flex;gap:48px;width:max-content;animation:slide 38s linear infinite}
+.marquee span{font-family:var(--f-display);font-size:clamp(18px,2vw,26px);white-space:nowrap;display:flex;gap:48px;align-items:center}
+.marquee span::after{content:"✦";font-size:.8em;color:var(--cream)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Pillars */
+.pillars{padding:clamp(72px,10vw,140px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:end;margin-bottom:56px}
+.sec-head .eyebrow{grid-column:1/-1}
+@media(max-width:800px){.sec-head{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:36px 32px 40px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+.card:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--ink)}
+.card h3{font-family:var(--f-display);font-size:24px;line-height:1.1;margin-bottom:12px;letter-spacing:-.01em}
+.card p{color:var(--ink-70);font-size:17px}
+.card:nth-child(2){background:var(--ink);color:var(--cream)}
+.card:nth-child(2) p{color:rgba(227,220,209,.9)}
+.card:nth-child(3){background:var(--teal-d);color:#fff}
+.card:nth-child(3) p{color:rgba(255,255,255,.92)}
+@media(max-width:900px){.cards{grid-template-columns:1fr}.card{min-height:0}}
+
+/* Who */
+.who{background:var(--ink);color:var(--cream);padding:clamp(72px,10vw,140px) 0;overflow:hidden}
+.who .lead{color:rgba(227,220,209,.9)}
+.who .eyebrow::before{background:var(--cream)}
+.who .serif{color:#E8707D}
+.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-top:1px solid rgba(227,220,209,.25);padding-top:40px}
+.profile{position:relative}
+.profile .fig{height:240px;display:flex;justify-content:center;align-items:flex-end;gap:16px;background:var(--cream);border-radius:24px;padding:24px 24px 0;overflow:hidden}
+.profile .fig img{height:208px;width:auto;transition:transform .35s}
+.profile:hover .fig img{transform:scale(1.03)}
+.profile h3{font-family:var(--f-display);font-size:24px;margin:16px 0 8px;line-height:1.1}
+.profile p{color:rgba(227,220,209,.9);max-width:30ch}
+.sectors{margin-top:64px;display:flex;flex-wrap:wrap;gap:12px}
+.sectors h3{width:100%;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:8px;opacity:.7}
+.chip{padding:14px 24px;border:1.5px solid rgba(227,220,209,.5);border-radius:999px;font-size:17px;font-weight:500;transition:.25s;cursor:default}
+.chip:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+@media(max-width:700px){.profiles{grid-template-columns:1fr}}
+
+/* How */
+.how{padding:clamp(72px,10vw,140px) 0;background:var(--paper)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;position:relative;margin-top:24px}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--ink)}
+.steps li{position:relative;padding:0 20px 0 0}
+.steps .dot{width:56px;height:56px;border-radius:50%;background:var(--cream);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--f-display);font-size:18px;position:relative;z-index:1;margin-bottom:24px;transition:.3s}
+.steps li:hover .dot{background:var(--red);color:#fff;border-color:var(--red);transform:scale(1.12)}
+.steps h3{font-family:var(--f-display);font-size:19px;line-height:1.15;margin-bottom:8px}
+.steps p{font-size:16px;color:var(--ink-70)}
+@media(max-width:900px){
+ .steps{grid-template-columns:1fr;gap:32px}
+ .steps::before{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}
+ .steps li{display:grid;grid-template-columns:56px 1fr;gap:0 24px;padding:0}
+ .steps .dot{grid-row:span 2;margin:0}
+}
+.star :focus-visible{outline-color:var(--cream)}
+.star{margin-top:72px;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;background:var(--ink);color:var(--cream);border-radius:32px;padding:36px 44px;border:2px solid var(--ink)}
+.star .serif{font-family:var(--f-display);color:#E8707D;font-size:clamp(28px,3vw,40px);line-height:1}
+.star h3{font-family:var(--f-display);font-size:clamp(22px,2.4vw,32px);line-height:1.1}
+.star p{opacity:.9}
+@media(max-width:800px){.star{grid-template-columns:1fr;padding:28px;gap:16px}}
+
+/* Details */
+.details{padding:clamp(72px,10vw,140px) 0;position:relative;overflow:hidden}
+.details .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.facts{display:grid;gap:0;border-top:2px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.facts dt{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700}
+.facts dd{font-family:var(--f-display);font-size:clamp(18px,1.8vw,22px);line-height:1.2}
+.facts dd small{display:block;font-family:var(--f-body);font-size:16px;color:var(--ink-70);margin-top:4px}
+.stairs{position:relative;aspect-ratio:4/5;max-width:520px;margin:0 auto;width:100%;overflow:hidden;border:2px solid var(--ink);border-radius:36px;background:var(--paper);box-shadow:12px 12px 0 var(--ink)}
+.stairs::before{content:"";position:absolute;inset:0;background:url('assets/img/texture.webp') center/cover;opacity:.25;mix-blend-mode:multiply}
+.stairs .s1{position:absolute;height:88%;width:auto;left:50%;top:6%;transform:translateX(-50%);filter:drop-shadow(0 24px 24px rgba(32,34,33,.18))}
+.stairs .tr{position:absolute;height:34%;width:auto;left:7%;bottom:6%}
+.stairs .ground{position:absolute;left:0;right:0;bottom:6%;height:2px;background:var(--ink)}
+.stairs .seal{position:absolute;left:6%;top:6%;width:96px;aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;transform:rotate(10deg)}
+.stairs .seal b{font-family:var(--f-display);font-size:34px;line-height:.9}
+.stairs .seal span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+@media(max-width:860px){.details .grid{grid-template-columns:1fr}.facts div{grid-template-columns:1fr;gap:4px}}
+
+/* Participate */
+.part{background:var(--cream);padding:0 0 clamp(72px,10vw,140px)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.tier{border:2px solid var(--ink);border-radius:28px;padding:32px;background:var(--paper);position:relative;transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.tier:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--ink)}
+.tier:nth-child(2){background:var(--lilac);color:#fff}
+.tier:nth-child(3){background:var(--ink);color:var(--cream)}
+.tier .lvl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.tier h3{font-family:var(--f-display);font-size:clamp(24px,2.4vw,32px);line-height:1.05;margin:16px 0 0}
+.tier .bars{display:flex;gap:6px;margin:24px 0 28px}
+.tier .bars i{height:8px;flex:1;border-radius:4px;background:currentColor;opacity:.22}
+.tier .bars i.on{opacity:1;background:var(--red)}
+.tier:nth-child(3) .bars i.on{background:#E8707D}
+.tier:nth-child(2) .bars i.on{background:var(--ink)}
+.tier ul{list-style:none;display:grid;gap:14px;margin-bottom:32px;flex:1}
+.tier li{display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:17px;line-height:1.35}
+.tier li::before{content:"✓";font-weight:700;color:var(--red)}
+.tier:nth-child(2) li::before{color:var(--ink)}
+.tier:nth-child(3) li::before{color:#E8707D}
+.tier li.no{opacity:.8;text-decoration:line-through;text-decoration-thickness:1px}
+.tier li.no::before{content:"–";color:currentColor}
+.tier .btn{justify-content:center;width:100%}
+.tier .pop{position:absolute;top:-14px;right:24px;background:var(--red);color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:999px;border:2px solid var(--ink)}
+@media(max-width:900px){.tiers{grid-template-columns:1fr}}
+
+/* Stats */
+.stats{padding:clamp(56px,7vw,96px) 0;background:var(--teal-d);color:#fff;border-block:2px solid var(--ink)}
+.stats .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;text-align:center}
+.stats b{display:block;font-family:var(--f-display);font-size:clamp(56px,9vw,128px);line-height:1;letter-spacing:-.03em}
+.stats span{font-size:clamp(16px,1.4vw,20px)}
+@media(max-width:700px){.stats .wrap{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{padding:clamp(72px,10vw,140px) 0;position:relative;overflow:hidden;isolation:isolate}
+.contact::before{content:"";position:absolute;inset:0;background:url('assets/img/texture.webp') center/cover;opacity:.35;mix-blend-mode:multiply;z-index:-1}
+.contact .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:start}
+@media(max-width:860px){.contact .grid{grid-template-columns:1fr}.form{box-shadow:6px 6px 0 var(--ink)}}
+.person{margin-top:40px;padding:28px;border:2px solid var(--ink);border-radius:24px;background:var(--paper);display:flex;gap:20px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-size:22px;flex:none}
+.person b{font-family:var(--f-display);font-size:20px;display:block;line-height:1.1}
+.person small{display:block;color:var(--ink-70);font-size:15px;margin-bottom:8px}
+.person a{display:flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:6px;width:fit-content}
+.form{background:var(--paper);border:2px solid var(--ink);border-radius:32px;padding:clamp(24px,3vw,44px);box-shadow:12px 12px 0 var(--ink)}
+.switch{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);border-radius:999px;padding:6px;margin-bottom:28px;border:1.5px solid var(--ink)}
+.switch button{font:500 16px var(--f-body);padding:14px;border:0;background:transparent;border-radius:999px;cursor:pointer;transition:.25s;color:var(--ink)}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:560px){.row2{grid-template-columns:1fr;gap:0}}
+label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+input,select,textarea{font:400 17px var(--f-body);padding:16px 18px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ink);outline-offset:1px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink-70);margin-bottom:24px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--red);flex:none}
+.form .btn{width:100%;justify-content:center}
+.note{margin-top:14px;font-size:14px;color:var(--ink-70);text-align:center}
+[data-for]{display:none}[data-for].on{display:block}
+
+/* Footer */
+footer{background:var(--ink);color:var(--cream);padding:72px 0 32px}
+footer .top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end;padding-bottom:48px;border-bottom:1px solid rgba(227,220,209,.25)}
+footer .logo{height:56px;filter:invert(1) brightness(1.1)}
+footer .big{font-family:var(--f-display);font-weight:900;letter-spacing:-.02em;font-size:clamp(32px,5vw,64px);line-height:1;text-align:right}
+footer .big em{color:#E8707D}
+footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:15px;opacity:.75}
+
+/* Reveal */
+.en{animation:enter .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" aria-label="ENAE · Future Jobs Day 27"><img src="assets/img/logo.svg" width="104" height="40" alt="ENAE International Business School"></a>
+    <nav aria-label="Principal" id="menu">
+      <ul>
+        <li><a href="#talento">El talento</a></li>
+        <li><a href="#como">Cómo funciona</a></li>
+        <li><a href="#evento">El evento</a></li>
+        <li><a href="#participar">Participar</a></li>
+        <li class="only-m"><a class="btn btn--red" href="#contacto">Inscribir mi empresa o perfil <span class="arr">→</span></a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--red nav-cta" href="#contacto">Inscribirme <span class="arr">→</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag en" style="--i:0"><i></i>Encuentro de empleabilidad de ENAE</span>
+      <h1 class="en" style="--i:1" aria-label="Future Jobs Day 27">
+        <span>Future</span>
+        <span>Jobs</span>
+        <span class="day">Day <span class="n27">27</span></span>
+      </h1>
+      <p class="claim en" style="--i:2">El lugar donde el <em>talento</em> se encuentra.</p>
+      <div class="meta en" style="--i:3">
+        <div><small>Fecha</small><b>03 · 03 · 2027</b></div>
+        <div><small>Lugar</small><b>Campus de Espinardo, Murcia</b></div>
+      </div>
+      <div class="cta en" style="--i:4">
+        <a class="btn btn--red" href="#contacto" data-pick="empresa">Inscribir mi empresa <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="#contacto" data-pick="talento">Inscribirme como talento <span class="arr">→</span></a>
+      </div>
+    </div>
+    <div class="hero-art en" style="--i:3" aria-hidden="true">
+      <img class="campus" src="assets/img/campus.webp" width="1000" height="879" alt="" fetchpriority="high">
+      <div class="stamp"><b>03</b><span>Marzo 2027</span></div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- COUNTDOWN -->
+<div class="count" role="timer" aria-label="Cuenta atrás hasta el 3 de marzo de 2027">
+  <div class="wrap">
+    <p>Faltan para el encuentro</p>
+    <div class="clock" id="clock">
+      <div><b data-u="d">--</b><small>días</small></div>
+      <div><b data-u="h">--</b><small>horas</small></div>
+      <div><b data-u="m">--</b><small>min</small></div>
+      <div><b data-u="s">--</b><small>seg</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee" id="mq">
+  <div class="track" id="track" aria-hidden="true"></div>
+  <button class="mq-btn" id="mqBtn" type="button" aria-pressed="false" aria-label="Pausar la cinta de sectores">❚❚</button>
+</div>
+
+<!-- PILARES -->
+<section class="pillars">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>No ofrecemos un espacio, <span class="serif">ofrecemos talento.</span></h2>
+      <p class="lead">Conectamos a tu empresa con el talento que necesita. Un encuentro de acceso restringido: solo participan empresas referentes de la Región de Murcia y profesionales con formación, experiencia y potencial validados por ENAE.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><h3>Talento seleccionado</h3><p>Formación, experiencia y proyección.</p></article>
+      <article class="card"><h3>Empresas referentes</h3><p>Necesidades reales de talento.</p></article>
+      <article class="card"><h3>Conexiones de valor</h3><p>Afinidad entre perfil y empresa.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- A QUIEN CONOCERAS -->
+<section class="who" id="talento">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>A quién <span class="serif">conocerás.</span></h2>
+      <p class="lead">Profesionales en activo, titulados superiores y profesionales en evolución, validados por ENAE.</p>
+    </div>
+    <div class="profiles">
+      <div class="profile"><div class="fig" aria-hidden="true"><img src="assets/img/fig12.webp" width="150" height="502" loading="lazy" decoding="async" alt=""><img src="assets/img/fig13.webp" width="172" height="463" loading="lazy" decoding="async" alt=""></div><h3>Profesionales en activo</h3><p>Experiencia contrastada y capacidad de aportar desde el primer día.</p></div>
+      <div class="profile"><div class="fig" aria-hidden="true"><img src="assets/img/fig14.webp" width="160" height="499" loading="lazy" decoding="async" alt=""></div><h3>Titulados superiores</h3><p>Formación reciente, actualizada y orientada a la empresa.</p></div>
+      <div class="profile"><div class="fig" aria-hidden="true"><img src="assets/img/fig15.webp" width="173" height="504" loading="lazy" decoding="async" alt=""><img src="assets/img/fig16.webp" width="159" height="496" loading="lazy" decoding="async" alt=""></div><h3>Profesionales en evolución</h3><p>Perfiles que buscan su siguiente paso profesional.</p></div>
+    </div>
+    <div class="sectors">
+      <h3>Sectores estratégicos</h3>
+      <span class="chip">Tecnología y Data Centers</span>
+      <span class="chip">Logística y Supply Chain</span>
+      <span class="chip">Marketing y Comunicación</span>
+      <span class="chip">Recursos Humanos</span>
+      <span class="chip">Finanzas y Dirección</span>
+      <span class="chip">Industria y Agribusiness</span>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="how" id="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Cinco pasos, <span class="serif">una conexión.</span></h2>
+      <p class="lead">Cruzamos perfil y empresa antes del encuentro para que cada conversación cuente.</p>
+    </div>
+    <ol class="steps">
+      <li><div class="dot">01</div><div><h3>Conocemos tus necesidades</h3><p>Qué perfiles buscas y para qué áreas.</p></div></li>
+      <li><div class="dot">02</div><div><h3>Abrimos la convocatoria</h3><p>Dirigida a los perfiles que encajan contigo.</p></div></li>
+      <li><div class="dot">03</div><div><h3>Seleccionamos el talento</h3><p>ENAE valida cada inscripción.</p></div></li>
+      <li><div class="dot">04</div><div><h3>Identificamos afinidades</h3><p>Cruzamos perfil y empresa antes del encuentro.</p></div></li>
+      <li><div class="dot">05</div><div><h3>Conectamos y seguimos</h3><p>Entrevistas el día del evento y seguimiento después.</p></div></li>
+    </ol>
+    <div class="star">
+      <div class="serif">Formato estrella</div>
+      <div><h3>Entrevistas rápidas por afinidad</h3><p>Conversaciones directas entre empresas y perfiles que ya encajan.</p></div>
+      <a class="btn btn--red" href="#contacto">Reservar mi plaza <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- EL EVENTO -->
+<section class="details" id="evento">
+  <div class="wrap grid">
+    <div>
+      <h2  style="margin:24px 0 40px">Apunta la <span class="serif">fecha.</span></h2>
+      <dl class="facts">
+        <div><dt>Cuándo</dt><dd>3 de marzo de 2027</dd></div>
+        <div><dt>Dónde</dt><dd>ENAE Business School<small>Campus de Espinardo, Murcia</small></dd></div>
+        <div><dt>Acceso</dt><dd>Inscripción previa<small>Validación por ENAE</small></dd></div>
+        <div><dt>Formato</dt><dd>Entrevistas rápidas por afinidad</dd></div>
+      </dl>
+    </div>
+    <div class="stairs" aria-hidden="true">
+      <img class="s1" src="assets/img/pattern-a.svg" width="330" height="580" loading="lazy" alt="">
+      <div class="ground"></div>
+      <img class="tr" src="assets/img/pattern-c.svg" width="216" height="301" loading="lazy" alt="">
+      <div class="seal"><b>03</b><span>Marzo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div><b>+200</b><span>empresas colaboradoras</span></div>
+    <div><b>+150</b><span>profesores nacionales e internacionales</span></div>
+  </div>
+</section>
+
+<!-- PARTICIPAR -->
+<section class="part" id="participar">
+  <div class="wrap">
+    <div class="sec-head" style="padding-top:clamp(72px,10vw,140px)">
+      <span class="eyebrow">Para empresas</span>
+      <h2>Cómo <span class="serif">participar.</span></h2>
+      <p class="lead">Tres niveles, de menor a mayor protagonismo y visibilidad.</p>
+    </div>
+    <!-- BORRADOR: beneficios por nivel pendientes de confirmar por ENAE -->
+    <div class="tiers">
+      <article class="tier"><span class="lvl">Nivel 01</span><h3>Empresa participante</h3><div class="bars"><i class="on"></i><i></i><i></i></div><ul><li>Acceso a talento validado por ENAE</li><li>Entrevistas rápidas por afinidad</li><li>Perfiles cruzados con tu empresa antes del encuentro</li><li class="no">Seguimiento posterior con ENAE</li><li class="no">Logo en la web y materiales del encuentro</li><li class="no">Comunicación propia y presencia destacada</li></ul><a class="btn btn--red" href="#contacto" data-pick="empresa" data-nivel="Empresa participante">Elegir este nivel <span class="arr">→</span></a></article>
+      <article class="tier"><span class="lvl">Nivel 02</span><h3>Empresa colaboradora</h3><div class="bars"><i class="on"></i><i class="on"></i><i></i></div><ul><li>Acceso a talento validado por ENAE</li><li>Entrevistas rápidas por afinidad</li><li>Perfiles cruzados con tu empresa antes del encuentro</li><li>Seguimiento posterior con ENAE</li><li>Logo en la web y materiales del encuentro</li><li class="no">Comunicación propia y presencia destacada</li></ul><a class="btn btn--red" href="#contacto" data-pick="empresa" data-nivel="Empresa colaboradora">Elegir este nivel <span class="arr">→</span></a></article>
+      <article class="tier"><span class="lvl">Nivel 03</span><h3>Partner estratégico</h3><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></div><ul><li>Acceso a talento validado por ENAE</li><li>Entrevistas rápidas por afinidad</li><li>Perfiles cruzados con tu empresa antes del encuentro</li><li>Seguimiento posterior con ENAE</li><li>Logo en la web y materiales del encuentro</li><li>Comunicación propia y presencia destacada</li></ul><a class="btn btn--red" href="#contacto" data-pick="empresa" data-nivel="Partner estratégico">Elegir este nivel <span class="arr">→</span></a></article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">Inscripción</span>
+      <h2  style="margin:24px 0 20px">Tu próximo paso <span class="serif">empieza aquí.</span></h2>
+      <p class="lead">Cuéntanos quién eres y ENAE se pondrá en contacto contigo. Todas las inscripciones se validan antes del encuentro.</p>
+      <div class="person">
+        <div class="avatar">PL</div>
+        <div>
+          <b>Pedro López Carreño</b>
+          <small>Responsable Empleo, RSC y Desarrollo</small>
+          <a href="tel:+34672249134">672 249 134</a>
+          <a href="mailto:pedro.lopez@enae.es">pedro.lopez@enae.es</a>
+        </div>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="switch" role="group" aria-label="Tipo de inscripción">
+        <button type="button" data-mode="empresa" aria-pressed="true">Soy empresa</button>
+        <button type="button" data-mode="talento" aria-pressed="false">Soy talento</button>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="field" data-for="empresa"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization"></div>
+        <div class="field" data-for="talento"><label for="perfil">Tipo de perfil</label>
+          <select id="perfil" name="perfil"><option>Profesional en activo</option><option>Titulado superior</option><option>Profesional en evolución</option></select></div>
+      </div>
+      <div class="field" data-for="empresa"><label for="nivel">Nivel de participación</label>
+        <select id="nivel" name="nivel"><option>Empresa participante</option><option>Empresa colaboradora</option><option>Partner estratégico</option><option>Aún no lo sé</option></select></div>
+      <div class="field"><label for="sector">Sector de interés</label>
+        <select id="sector" name="sector"><option>Tecnología y Data Centers</option><option>Logística y Supply Chain</option><option>Marketing y Comunicación</option><option>Recursos Humanos</option><option>Finanzas y Dirección</option><option>Industria y Agribusiness</option></select></div>
+      <div class="field"><label for="msg">Mensaje <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></label><textarea id="msg" name="msg"></textarea></div>
+      <label class="check" style="text-transform:none;letter-spacing:0;font-weight:400"><input type="checkbox" id="ok" required><span>Acepto que ENAE trate mis datos para gestionar mi inscripción en Future Jobs Day 27.</span></label>
+      <button class="btn btn--red" type="submit">Enviar solicitud <span class="arr">→</span></button>
+      <p class="note" id="note">Se abrirá tu correo con la solicitud lista para enviar a ENAE.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo" src="assets/img/logo.svg" width="145" height="56" loading="lazy" alt="ENAE International Business School">
+      <div class="big">Lead <em style="font-style:normal">your</em> future.</div>
+    </div>
+    <div class="bot">
+      <span>Future Jobs Day 27 · 3 de marzo de 2027 · Campus de Espinardo, Murcia</span>
+      <span>ENAE Business School · Agencia de Colocación Autorizada Nº 1400000046</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Nav
+  var nav=document.getElementById('nav');
+  var onS=function(){nav.classList.toggle('scrolled',scrollY>20)};onS();addEventListener('scroll',onS,{passive:true});
+
+  // Mobile menu
+  var mb=document.getElementById('menuBtn');
+  function closeMenu(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menú');document.body.style.overflow=''}
+  mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');document.body.style.overflow=o?'hidden':''});
+  document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',closeMenu)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+
+  // Marquee
+  var items=['Tecnología y Data Centers','Logística y Supply Chain','Marketing y Comunicación','Recursos Humanos','Finanzas y Dirección','Industria y Agribusiness'];
+  var row='<span>'+items.join('</span><span>')+'</span>';
+  document.getElementById('track').innerHTML=row+row+row+row;
+
+  // Countdown (3 mar 2027, 09:00 Madrid ≈ UTC+1)
+  var target=new Date('2027-03-03T09:00:00+01:00').getTime();
+  var els={};document.querySelectorAll('#clock [data-u]').forEach(function(e){els[e.dataset.u]=e});
+  function tick(){
+    var t=Math.max(0,target-Date.now()),p=function(n){return String(n).padStart(2,'0')};
+    els.d.textContent=Math.floor(t/864e5);
+    els.h.textContent=p(Math.floor(t/36e5)%24);
+    els.m.textContent=p(Math.floor(t/6e4)%60);
+    els.s.textContent=p(Math.floor(t/1e3)%60);
+  }
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(calm){els.s.parentNode.style.display='none'}
+  tick();setInterval(tick,calm?60000:1000);
+
+  // Marquee pause
+  var mq=document.getElementById('mq'),mqb=document.getElementById('mqBtn');
+  mqb.addEventListener('click',function(){var p=mq.classList.toggle('paused');mqb.setAttribute('aria-pressed',p);mqb.textContent=p?'▶':'❚❚';mqb.setAttribute('aria-label',p?'Reanudar la cinta de sectores':'Pausar la cinta de sectores')});
+
+  // Form mode
+  var form=document.getElementById('form'),mode='empresa';
+  function setMode(m){
+    mode=m;
+    form.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===m)});
+    form.querySelectorAll('[data-for]').forEach(function(f){
+      var on=f.dataset.for===m;f.classList.toggle('on',on);
+      f.querySelectorAll('input,select').forEach(function(i){i.disabled=!on});
+    });
+  }
+  setMode('empresa');
+  form.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){setMode(b.dataset.mode)}});
+  document.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click',function(){setMode(a.dataset.pick);if(a.dataset.nivel){form.nivel.value=a.dataset.nivel}})});
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var note=document.getElementById('note');
+    if(!form.nombre.value.trim()||!/^\S+@\S+\.\S+$/.test(form.email.value)||!form.ok.checked){
+      note.textContent='Revisa nombre, email y la aceptación de datos.';note.style.color='#9B2935';return;
+    }
+    var L=['Tipo: '+(mode==='empresa'?'Empresa':'Talento'),'Nombre: '+form.nombre.value,'Email: '+form.email.value,'Teléfono: '+form.tel.value];
+    if(mode==='empresa'){L.push('Empresa: '+form.empresa.value,'Nivel: '+form.nivel.value)}else{L.push('Perfil: '+form.perfil.value)}
+    L.push('Sector: '+form.sector.value,'','Mensaje: '+form.msg.value);
+    location.href='mailto:pedro.lopez@enae.es?subject='+encodeURIComponent('Future Jobs Day 27 · Inscripción '+mode)+'&body='+encodeURIComponent(L.join('\n'));
+    note.style.color='';note.textContent='¡Gracias! Si no se abrió tu correo, escribe a pedro.lopez@enae.es.';
+  });
+})();
+</script>
+</body>
+</html>
