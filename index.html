@@ -48,7 +48,7 @@ section{position:relative}
 .btn--ghost{background:transparent;color:var(--ink)}
 .btn--ghost:hover{background:var(--ink);color:var(--cream)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.who :focus-visible,.count :focus-visible,footer :focus-visible,.tier:nth-child(3) :focus-visible,.marquee :focus-visible{outline-color:var(--cream)}
+.who :focus-visible,.count :focus-visible,footer :focus-visible,.tier:nth-child(3) :focus-visible{outline-color:var(--cream)}
 
 /* Nav */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
@@ -84,64 +84,22 @@ section{position:relative}
 .hero::before{content:"";position:absolute;inset:0;background:url('assets/img/texture.webp') center/cover;opacity:.32;mix-blend-mode:multiply;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 30%,rgba(227,220,209,.0),rgba(227,220,209,.85) 70%);z-index:-1}
 .hero-grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,48px);align-items:start}
-.tag{display:inline-flex;gap:10px;align-items:center;padding:10px 18px;border:1.5px solid var(--ink);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:rgba(247,244,238,.7)}
-.tag i{width:8px;height:8px;border-radius:50%;background:var(--red)}
 .hero h1{font-family:var(--f-display);font-weight:900;line-height:.92;letter-spacing:-.03em;font-size:clamp(48px,6.8vw,96px);margin:20px 0 8px}
 .hero h1 .day{flex-wrap:nowrap}
 .hero h1 .day{display:flex;align-items:baseline;gap:.18em;flex-wrap:wrap}
 .hero h1 .n27{color:var(--red)}
 .hero .claim{font-family:var(--f-body);font-weight:500;font-size:clamp(26px,3.2vw,44px);line-height:1.1;letter-spacing:-.02em;margin:16px 0 24px;max-width:16ch}
 .hero .claim em{color:var(--red);font-style:normal;font-weight:700}
-.meta{display:flex;flex-wrap:wrap;gap:12px 32px;margin-bottom:28px}
-.meta div{display:flex;flex-direction:column}
-.meta small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-70)}
-.meta b{font-family:var(--f-display);font-weight:900;font-size:clamp(20px,2vw,26px);letter-spacing:-.01em}
 .cta{display:flex;gap:16px;flex-wrap:wrap}
-.hero-art{position:relative;aspect-ratio:1/1.02;max-height:calc(100svh - 160px);justify-self:center;width:100%}
-.hero-art .campus{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(32,34,33,.22))}
-.stamp{position:absolute;right:2%;top:2%;width:clamp(110px,13vw,168px);aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;transform:rotate(12deg);box-shadow:0 14px 30px -10px rgba(155,41,53,.8)}
-.stamp b{font-family:var(--f-display);font-size:clamp(34px,4.4vw,56px);line-height:.9}
-.stamp span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.hero-art{position:relative;display:flex;flex-direction:column;gap:16px;justify-self:center;width:100%}
+.hero-art .campus{width:100%;height:auto;max-height:calc(100svh - 300px);object-fit:contain;filter:drop-shadow(0 40px 40px rgba(32,34,33,.22))}
 
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-art{max-width:520px;margin:0 auto;width:100%}.hero{padding-top:108px}}
 
-/* Countdown */
-.count{background:var(--ink);color:var(--cream);padding:28px 0}
-.count .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.count p{font-family:var(--f-body);font-weight:500;font-size:clamp(22px,2.4vw,32px)}
-.clock{display:flex;gap:clamp(16px,3vw,40px)}
-.clock div{text-align:center;min-width:56px}
-@media(max-width:480px){.clock{width:100%;justify-content:space-between;gap:8px}.clock div{min-width:0}}
-.clock b{display:block;font-family:var(--f-display);font-size:clamp(32px,4.4vw,56px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
-.clock small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
-
-/* Marquee */
-.marquee{background:var(--red);color:#fff;overflow:hidden;padding:18px 0;border-block:2px solid var(--ink);position:relative}
-.marquee.paused .track{animation-play-state:paused}
-.mq-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font:700 14px var(--f-body);cursor:pointer;display:grid;place-items:center}
-.mq-btn:hover{background:#fff;color:var(--red)}
-@media(prefers-reduced-motion:reduce){.mq-btn{display:none}}
-.marquee .track{display:flex;gap:48px;width:max-content;animation:slide 38s linear infinite}
-.marquee span{font-family:var(--f-display);font-size:clamp(18px,2vw,26px);white-space:nowrap;display:flex;gap:48px;align-items:center}
-.marquee span::after{content:"✦";font-size:.8em;color:var(--cream)}
-@keyframes slide{to{transform:translateX(-50%)}}
-
 /* Pillars */
-.pillars{padding:clamp(72px,10vw,140px) 0}
 .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:end;margin-bottom:56px}
 .sec-head .eyebrow{grid-column:1/-1}
 @media(max-width:800px){.sec-head{grid-template-columns:1fr}}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.card{background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:36px 32px 40px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
-.card:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--ink)}
-.card h3{font-family:var(--f-display);font-size:24px;line-height:1.1;margin-bottom:12px;letter-spacing:-.01em}
-.card p{color:var(--ink-70);font-size:17px}
-.card:nth-child(2){background:var(--ink);color:var(--cream)}
-.card:nth-child(2) p{color:rgba(227,220,209,.9)}
-.card:nth-child(3){background:var(--teal-d);color:#fff}
-.card:nth-child(3) p{color:rgba(255,255,255,.92)}
-@media(max-width:900px){.cards{grid-template-columns:1fr}.card{min-height:0}}
-
 /* Who */
 .who{background:var(--ink);color:var(--cream);padding:clamp(72px,10vw,140px) 0;overflow:hidden}
 .who .lead{color:rgba(227,220,209,.9)}
@@ -195,7 +153,7 @@ section{position:relative}
 .stairs .s1{position:absolute;height:88%;width:auto;left:50%;top:6%;transform:translateX(-50%);filter:drop-shadow(0 24px 24px rgba(32,34,33,.18))}
 .stairs .tr{position:absolute;height:34%;width:auto;left:7%;bottom:6%}
 .stairs .ground{position:absolute;left:0;right:0;bottom:6%;height:2px;background:var(--ink)}
-.stairs .seal{position:absolute;left:6%;top:6%;width:96px;aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;transform:rotate(10deg)}
+.stairs .seal{position:absolute;left:6%;top:6%;width:96px;aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center}
 .stairs .seal b{font-family:var(--f-display);font-size:34px;line-height:.9}
 .stairs .seal span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
 @media(max-width:860px){.details .grid{grid-template-columns:1fr}.facts div{grid-template-columns:1fr;gap:4px}}
@@ -224,13 +182,6 @@ section{position:relative}
 .tier .btn{justify-content:center;width:100%}
 .tier .pop{position:absolute;top:-14px;right:24px;background:var(--red);color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:999px;border:2px solid var(--ink)}
 @media(max-width:900px){.tiers{grid-template-columns:1fr}}
-
-/* Stats */
-.stats{padding:clamp(56px,7vw,96px) 0;background:var(--teal-d);color:#fff;border-block:2px solid var(--ink)}
-.stats .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;text-align:center}
-.stats b{display:block;font-family:var(--f-display);font-size:clamp(56px,9vw,128px);line-height:1;letter-spacing:-.03em}
-.stats span{font-size:clamp(16px,1.4vw,20px)}
-@media(max-width:700px){.stats .wrap{grid-template-columns:1fr}}
 
 /* Contact */
 .contact{padding:clamp(72px,10vw,140px) 0;position:relative;overflow:hidden;isolation:isolate}
@@ -267,6 +218,58 @@ footer .big{font-family:var(--f-display);font-weight:900;letter-spacing:-.02em;f
 footer .big em{color:#E8707D}
 footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:15px;opacity:.75}
 
+
+/* Hero chips, clock, kpis */
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:8px 16px;border:1.5px solid var(--ink);border-radius:999px;font-size:14px;font-weight:500;background:rgba(247,244,238,.8)}
+.chips li:first-child{background:var(--red);border-color:var(--red);color:#fff}
+.kicker{margin-top:24px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--red)}
+.hero .clock{display:flex;align-items:center;gap:20px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line);width:fit-content}
+.clock-l{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.hero .clock div{text-align:left;min-width:0}
+.hero .clock b{display:block;font-family:var(--f-display);font-size:32px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero .clock small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-70)}
+.kpis{background:var(--ink);color:var(--cream);border-radius:24px;padding:20px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kpis div{display:flex;flex-direction:column-reverse;gap:2px}
+.kpis div+div{border-left:1px solid rgba(227,220,209,.2);padding-left:16px}
+.kpis dt{font-size:13px;color:rgba(227,220,209,.85)}
+.kpis dd{font-family:var(--f-display);font-size:28px;line-height:1;color:#fff}
+.kpis dd.sm{font-size:17px;line-height:1.15}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}.kpis div+div{border-left:0;padding-left:0;border-top:1px solid rgba(227,220,209,.2);padding-top:12px}.hero .clock{gap:12px}.hero .clock b{font-size:26px}}
+
+/* Dual audience */
+.duo{padding:clamp(72px,10vw,140px) 0}
+.duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.aud{border:2px solid var(--ink);border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:20px;transition:transform .3s,box-shadow .3s}
+.aud:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--ink)}
+.aud--emp{background:var(--paper)}
+.aud--tal{background:var(--teal-d);color:#fff}
+.aud-k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--red)}
+.aud--tal .aud-k{color:#fff}
+.aud h3{font-family:var(--f-display);font-size:clamp(24px,2.6vw,34px);line-height:1.08;letter-spacing:-.01em}
+.aud ul{list-style:none;display:grid;gap:12px;flex:1}
+.aud li{display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:17px;line-height:1.45}
+.aud li::before{content:"✓";font-weight:700;color:var(--red)}
+.aud--tal li::before{color:var(--cream)}
+.aud .btn{align-self:flex-start}
+.aud--tal :focus-visible{outline-color:var(--cream)}
+@media(max-width:860px){.duo-grid{grid-template-columns:1fr}.aud{padding:28px}}
+
+/* FAQ */
+.faq{padding:clamp(72px,10vw,140px) 0;background:var(--paper)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
+.faq .lead{margin-top:24px}
+.faq .lead a{color:var(--red);font-weight:500}
+.qa{border-top:2px solid var(--ink)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:24px 0;font-family:var(--f-display);font-size:clamp(18px,1.8vw,22px);line-height:1.2;min-height:44px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--f-body);font-size:20px;transition:transform .25s,background .25s}
+.qa details[open] summary::after{transform:rotate(45deg);background:var(--ink);color:var(--cream)}
+.qa summary:hover::after{background:var(--red);border-color:var(--red);color:#fff}
+.qa p{padding:0 48px 24px 0;color:var(--ink-70);max-width:62ch}
+@media(max-width:860px){.faq-grid{grid-template-columns:1fr}}
+
 /* Reveal */
 .en{animation:enter .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*90ms)}
 @keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -281,10 +284,11 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
     <a href="#top" aria-label="ENAE · Future Jobs Day 27"><img src="assets/img/logo.svg" width="104" height="40" alt="ENAE International Business School"></a>
     <nav aria-label="Principal" id="menu">
       <ul>
+        <li><a href="#que">Qué es</a></li>
         <li><a href="#talento">El talento</a></li>
         <li><a href="#como">Cómo funciona</a></li>
-        <li><a href="#evento">El evento</a></li>
-        <li><a href="#participar">Participar</a></li>
+                <li><a href="#participar">Participar</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li class="only-m"><a class="btn btn--red" href="#contacto">Inscribir mi empresa o perfil <span class="arr">→</span></a></li>
       </ul>
     </nav>
@@ -298,61 +302,69 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="tag en" style="--i:0"><i></i>Encuentro de empleabilidad de ENAE</span>
+      <ul class="chips en" style="--i:0" aria-label="Datos del encuentro">
+        <li><b>3 mar 2027</b></li>
+        <li>Campus de Espinardo, Murcia</li>
+        <li>Acceso con validación ENAE</li>
+      </ul>
+      <p class="kicker en" style="--i:0">Encuentro de empleabilidad de ENAE</p>
       <h1 class="en" style="--i:1" aria-label="Future Jobs Day 27">
         <span>Future</span>
         <span>Jobs</span>
         <span class="day">Day <span class="n27">27</span></span>
       </h1>
       <p class="claim en" style="--i:2">El lugar donde el <em>talento</em> se encuentra.</p>
-      <div class="meta en" style="--i:3">
-        <div><small>Fecha</small><b>03 · 03 · 2027</b></div>
-        <div><small>Lugar</small><b>Campus de Espinardo, Murcia</b></div>
-      </div>
-      <div class="cta en" style="--i:4">
+      <div class="cta en" style="--i:3">
         <a class="btn btn--red" href="#contacto" data-pick="empresa">Inscribir mi empresa <span class="arr">→</span></a>
         <a class="btn btn--ghost" href="#contacto" data-pick="talento">Inscribirme como talento <span class="arr">→</span></a>
       </div>
+      <div class="clock en" id="clock" style="--i:4" role="timer" aria-label="Cuenta atrás hasta el 3 de marzo de 2027">
+        <span class="clock-l">Faltan</span>
+        <div><b data-u="d">--</b><small>días</small></div>
+        <div><b data-u="h">--</b><small>horas</small></div>
+        <div><b data-u="m">--</b><small>min</small></div>
+      </div>
     </div>
-    <div class="hero-art en" style="--i:3" aria-hidden="true">
-      <img class="campus" src="assets/img/campus.webp" width="1000" height="879" alt="" fetchpriority="high">
-      <div class="stamp"><b>03</b><span>Marzo 2027</span></div>
+    <div class="hero-art en" style="--i:3">
+      <img class="campus" src="assets/img/campus.webp" width="1000" height="879" alt="" aria-hidden="true" fetchpriority="high">
+      <dl class="kpis">
+        <div><dt>Empresas colaboradoras de ENAE</dt><dd>+200</dd></div>
+        <div><dt>Sectores estratégicos</dt><dd>6</dd></div>
+        <div><dt>Formato estrella</dt><dd class="sm">Entrevistas rápidas por afinidad</dd></div>
+      </dl>
     </div>
   </div>
 
 </section>
 
-
-<!-- COUNTDOWN -->
-<div class="count" role="timer" aria-label="Cuenta atrás hasta el 3 de marzo de 2027">
-  <div class="wrap">
-    <p>Faltan para el encuentro</p>
-    <div class="clock" id="clock">
-      <div><b data-u="d">--</b><small>días</small></div>
-      <div><b data-u="h">--</b><small>horas</small></div>
-      <div><b data-u="m">--</b><small>min</small></div>
-      <div><b data-u="s">--</b><small>seg</small></div>
-    </div>
-  </div>
-</div>
-
-<!-- MARQUEE -->
-<div class="marquee" id="mq">
-  <div class="track" id="track" aria-hidden="true"></div>
-  <button class="mq-btn" id="mqBtn" type="button" aria-pressed="false" aria-label="Pausar la cinta de sectores">❚❚</button>
-</div>
-
-<!-- PILARES -->
-<section class="pillars">
+<!-- DOS PUBLICOS -->
+<section class="duo" id="que">
   <div class="wrap">
     <div class="sec-head">
       <h2>No ofrecemos un espacio, <span class="serif">ofrecemos talento.</span></h2>
-      <p class="lead">Conectamos a tu empresa con el talento que necesita. Un encuentro de acceso restringido: solo participan empresas referentes de la Región de Murcia y profesionales con formación, experiencia y potencial validados por ENAE.</p>
+      <p class="lead">Un encuentro de acceso restringido: solo participan empresas referentes de la Región de Murcia y profesionales con formación, experiencia y potencial validados por ENAE.</p>
     </div>
-    <div class="cards">
-      <article class="card"><h3>Talento seleccionado</h3><p>Formación, experiencia y proyección.</p></article>
-      <article class="card"><h3>Empresas referentes</h3><p>Necesidades reales de talento.</p></article>
-      <article class="card"><h3>Conexiones de valor</h3><p>Afinidad entre perfil y empresa.</p></article>
+    <div class="duo-grid">
+      <article class="aud aud--emp">
+        <p class="aud-k">Si eres empresa</p>
+        <h3>Talento que ya encaja con lo que buscas</h3>
+        <ul>
+          <li>Nos cuentas qué perfiles necesitas y para qué áreas.</li>
+          <li>ENAE valida cada inscripción antes del encuentro.</li>
+          <li>Entrevistas rápidas con perfiles afines y seguimiento después.</li>
+        </ul>
+        <a class="btn btn--red" href="#contacto" data-pick="empresa">Reservar plaza para mi empresa <span class="arr">→</span></a>
+      </article>
+      <article class="aud aud--tal">
+        <p class="aud-k">Si eres talento</p>
+        <h3>Empresas referentes con necesidades reales</h3>
+        <ul>
+          <li>Profesionales en activo, titulados superiores y perfiles en evolución.</li>
+          <li>Convocatoria dirigida a los perfiles que encajan con cada empresa.</li>
+          <li>Conversaciones directas el día del encuentro.</li>
+        </ul>
+        <a class="btn btn--red" href="#contacto" data-pick="talento">Enviar mi perfil <span class="arr">→</span></a>
+      </article>
     </div>
   </div>
 </section>
@@ -424,13 +436,6 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
   </div>
 </section>
 
-<!-- STATS -->
-<section class="stats">
-  <div class="wrap">
-    <div><b>+200</b><span>empresas colaboradoras</span></div>
-    <div><b>+150</b><span>profesores nacionales e internacionales</span></div>
-  </div>
-</section>
 
 <!-- PARTICIPAR -->
 <section class="part" id="participar">
@@ -445,6 +450,23 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
       <article class="tier"><span class="lvl">Nivel 01</span><h3>Empresa participante</h3><div class="bars"><i class="on"></i><i></i><i></i></div><ul><li>Acceso a talento validado por ENAE</li><li>Entrevistas rápidas por afinidad</li><li>Perfiles cruzados con tu empresa antes del encuentro</li><li class="no">Seguimiento posterior con ENAE</li><li class="no">Logo en la web y materiales del encuentro</li><li class="no">Comunicación propia y presencia destacada</li></ul><a class="btn btn--red" href="#contacto" data-pick="empresa" data-nivel="Empresa participante">Elegir este nivel <span class="arr">→</span></a></article>
       <article class="tier"><span class="lvl">Nivel 02</span><h3>Empresa colaboradora</h3><div class="bars"><i class="on"></i><i class="on"></i><i></i></div><ul><li>Acceso a talento validado por ENAE</li><li>Entrevistas rápidas por afinidad</li><li>Perfiles cruzados con tu empresa antes del encuentro</li><li>Seguimiento posterior con ENAE</li><li>Logo en la web y materiales del encuentro</li><li class="no">Comunicación propia y presencia destacada</li></ul><a class="btn btn--red" href="#contacto" data-pick="empresa" data-nivel="Empresa colaboradora">Elegir este nivel <span class="arr">→</span></a></article>
       <article class="tier"><span class="lvl">Nivel 03</span><h3>Partner estratégico</h3><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></div><ul><li>Acceso a talento validado por ENAE</li><li>Entrevistas rápidas por afinidad</li><li>Perfiles cruzados con tu empresa antes del encuentro</li><li>Seguimiento posterior con ENAE</li><li>Logo en la web y materiales del encuentro</li><li>Comunicación propia y presencia destacada</li></ul><a class="btn btn--red" href="#contacto" data-pick="empresa" data-nivel="Partner estratégico">Elegir este nivel <span class="arr">→</span></a></article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <h2>Preguntas <span class="serif">frecuentes.</span></h2>
+      <p class="lead">Lo esencial antes de inscribirte. Si te queda alguna duda, escribe a <a href="mailto:pedro.lopez@enae.es">pedro.lopez@enae.es</a>.</p>
+    </div>
+    <div class="qa">
+      <details open><summary>¿Cuándo y dónde es Future Jobs Day 27?</summary><p>El 3 de marzo de 2027 en ENAE Business School, Campus de Espinardo (Murcia).</p></details>
+      <details><summary>¿Quién puede participar?</summary><p>Empresas referentes de la Región de Murcia y profesionales en activo, titulados superiores y profesionales en evolución. El acceso es restringido.</p></details>
+      <details><summary>¿Cómo se valida la inscripción?</summary><p>ENAE revisa cada inscripción. Primero conocemos las necesidades de las empresas, abrimos la convocatoria a los perfiles que encajan y seleccionamos el talento.</p></details>
+      <details><summary>¿Cómo son las entrevistas?</summary><p>Entrevistas rápidas por afinidad: antes del encuentro cruzamos perfil y empresa, y el día del evento las conversaciones son directas. Después hay seguimiento.</p></details>
+      <details><summary>¿Qué sectores participan?</summary><p>Tecnología y Data Centers, Logística y Supply Chain, Marketing y Comunicación, Recursos Humanos, Finanzas y Dirección, e Industria y Agribusiness.</p></details>
     </div>
   </div>
 </section>
@@ -520,10 +542,6 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
   document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',closeMenu)});
   addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
 
-  // Marquee
-  var items=['Tecnología y Data Centers','Logística y Supply Chain','Marketing y Comunicación','Recursos Humanos','Finanzas y Dirección','Industria y Agribusiness'];
-  var row='<span>'+items.join('</span><span>')+'</span>';
-  document.getElementById('track').innerHTML=row+row+row+row;
 
   // Countdown (3 mar 2027, 09:00 Madrid ≈ UTC+1)
   var target=new Date('2027-03-03T09:00:00+01:00').getTime();
@@ -533,15 +551,9 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
     els.d.textContent=Math.floor(t/864e5);
     els.h.textContent=p(Math.floor(t/36e5)%24);
     els.m.textContent=p(Math.floor(t/6e4)%60);
-    els.s.textContent=p(Math.floor(t/1e3)%60);
   }
-  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(calm){els.s.parentNode.style.display='none'}
-  tick();setInterval(tick,calm?60000:1000);
+  tick();setInterval(tick,30000);
 
-  // Marquee pause
-  var mq=document.getElementById('mq'),mqb=document.getElementById('mqBtn');
-  mqb.addEventListener('click',function(){var p=mq.classList.toggle('paused');mqb.setAttribute('aria-pressed',p);mqb.textContent=p?'▶':'❚❚';mqb.setAttribute('aria-label',p?'Reanudar la cinta de sectores':'Pausar la cinta de sectores')});
 
   // Form mode
   var form=document.getElementById('form'),mode='empresa';
