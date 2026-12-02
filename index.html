@@ -468,9 +468,10 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 }
 @media (max-width: 639px) {
   :root { --hpadb: 64px; }
-  .stairs { aspect-ratio: auto; container-type: normal; width: 100%; }
-  .stairs__scene { position: relative; inset: auto; aspect-ratio: 1; }
-  .steps { margin-top: var(--s-4); display: grid; gap: var(--s-3); }
+  #proceso .steps-col, .stairs { grid-row: auto; grid-column: 1 / -1; }
+  .stairs { aspect-ratio: auto; container-type: normal; width: 100%; display: flex; flex-direction: column; }
+  .stairs__scene { order: 2; position: relative; inset: auto; aspect-ratio: 1; margin-top: var(--s-5); }
+  .steps { order: 1; margin-top: var(--s-4); display: grid; gap: var(--s-3); }
   .steps li { position: static; width: auto; grid-template-columns: 70px minmax(0, 1fr); }
   .steps__n { font-size: 30px; }
   .steps h3 { font-size: var(--t-lead); }
@@ -669,7 +670,7 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
       </div>
       <div class="stairs span-12">
         <div class="stairs__scene" aria-hidden="true">
-          <img class="stairs__art" src="assets/img/escalera.svg" width="602" height="602" alt="" loading="lazy">
+          <picture><source media="(max-width: 639px)" srcset="assets/img/escalera-limpia.svg"><img class="stairs__art" src="assets/img/escalera.svg" width="602" height="602" alt="" loading="lazy"></picture>
           <img class="stairs__person" src="assets/img/persona-escalera.png" width="173" height="504" alt="" loading="lazy">
         </div>
         <ol class="steps">
