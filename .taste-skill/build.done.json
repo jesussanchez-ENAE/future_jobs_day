@@ -3,9 +3,9 @@
  "url": null,
  "root": null,
  "kind": "service",
- "category": "Encuentro de empleabilidad",
- "primary": "Reservar plaza",
+ "category": null,
+ "primary": null,
  "rounds": 3,
- "start": "2026-12-02T09:02:06.459Z",
+ "start": "2026-12-02T10:33:57.325Z",
  "by": "gate.mjs --start"
 }
