@@ -158,14 +158,17 @@ article.card.profile-tile {
 
 /* Section 4: Cómo funciona (escalera del dossier, 01 abajo -> 05 arriba) */
 .steps { list-style: none; margin: 0; padding: 0; }
-.stairs { position: relative; margin: 0; width: min(100%, calc(100svh - 150px)); aspect-ratio: 1; justify-self: end; align-self: center; container-type: inline-size; }
+.stairs { position: relative; grid-row: 1; grid-column: 1 / -1; margin: 0; width: 100%; aspect-ratio: 1; container-type: inline-size; }
+main > #proceso.section { height: auto; min-height: 100svh; }
+main > #proceso.section > .wrap { height: auto; }
+#proceso .steps-col { grid-row: 1; grid-column: 1 / span 5; position: relative; z-index: 2; }
 .stairs__scene { position: absolute; inset: 0; }
 .stairs__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .stairs__person { position: absolute; left: 82%; top: 6.5%; height: 37%; width: auto; }
-.steps li { position: absolute; left: var(--x); top: var(--y); width: 28cqw; display: grid; grid-template-columns: 8.4cqw minmax(0, 1fr); column-gap: 0.8cqw; align-items: start; }
-.steps__n { font: 400 3.5cqw/1 var(--font-display); color: var(--accent); letter-spacing: -0.02em; }
-.steps h3 { margin: 0; font: 500 clamp(12px, 2.5cqw, 18px)/1.15 var(--font-text); color: var(--ink); }
-.steps p { margin: .3em 0 0; font-size: clamp(10px, 1.7cqw, 12.5px); line-height: 1.35; color: var(--muted); }
+.steps li { position: absolute; left: var(--x); top: var(--y); width: 28cqw; display: grid; grid-template-columns: 9.6cqw minmax(0, 1fr); column-gap: 1cqw; align-items: start; }
+.steps__n { font: 400 4.2cqw/.9 var(--font-display); color: var(--accent); letter-spacing: -0.02em; }
+.steps h3 { margin: 0; font: 600 clamp(12px, 2.1cqw, 30px)/1.15 var(--font-text); color: var(--ink); }
+.steps p { margin: .3em 0 0; max-width: 19cqw; font-size: clamp(10px, 1.4cqw, 20px); line-height: 1.35; color: var(--muted); }
 
 /* Section 5: Apunta la fecha + Illustrated 3D Campus Map */
 .accent-word { color: var(--accent); }
@@ -664,7 +667,7 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
           <p>Cinco pasos, de lo que necesita tu empresa a la entrevista cara a cara.</p>
         </div>
       </div>
-      <div class="stairs span-8 start-5">
+      <div class="stairs span-12">
         <div class="stairs__scene" aria-hidden="true">
           <img class="stairs__art" src="assets/img/escalera.svg" width="602" height="602" alt="" loading="lazy">
           <img class="stairs__person" src="assets/img/persona-escalera.png" width="173" height="504" alt="" loading="lazy">
