@@ -1,0 +1,497 @@
+{
+ "start": "2026-12-02T09:02:06.459Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-02T09:12:07.967Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 16,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T09:18:28.946Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 8,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T09:23:30.415Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 4,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "service",
+  "category": "Encuentro de empleabilidad",
+  "primary": "Reservar plaza",
+  "rounds": 3,
+  "start": "2026-12-02T09:02:06.459Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "9be054d68b529323:3127d8e8",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "9be054d68b529323",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "section#booking \"Reservar plaza en Future Jobs Day 27\"",
+    "msg": "pictures, effects and mocks cover 11% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#booking \"Reservar plaza en Future Jobs Day 27\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.wrap > div.grid > article.card.card--open:nth-of-type(1) > h3 \"Profesionales en activo\"",
+    "msg": "\"Profesionales en activo\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"Recién titulados y super\", \"Profesionales en evoluci\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.wrap > div.grid > article.card.card--open:nth-of-type(1) > h3 \"Profesionales en activo\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "div.contact-card > div.contact-card__meta > div.contact-card__links > a.link:nth-of-type(2) \"tel:+34672249134\"",
+    "msg": "a tel: link calls a number in a real dialable format: \"tel:+34672249134\"; a visitor can dial it and reach a stranger",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div.contact-card > div.contact-card__meta > div.contact-card__links > a.link:nth-of-type(2) \"tel:+34672249134\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#participacion \"Participación y datos del encuentro Info\"",
+    "msg": "the section's content does not fit it: its lowest content ends 874px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#participacion \"Participación y datos del encuentro Info\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--split / section#encuentro",
+    "msg": "116px between these sections, -67% against the median 352px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--split / section#encuentro"
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "div.contact-card > div.contact-card__meta > div.contact-card__links > a.link:nth-of-type(2) \"672 249 134\"",
+    "msg": "a phone number after its label: \"672 249 134\"; a visitor can dial it and reach a stranger",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div.contact-card > div.contact-card__meta > div.contact-card__links > a.link:nth-of-type(2) \"672 249 134\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "flush",
+    "where": "div.wrap > div.grid.grid--top > div.span-6:nth-of-type(1) > figure.campus-panel",
+    "msg": "its last line sits 25px above the lower edge of section#participacion, where the ground changes to section#faq",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#encuentro > div.wrap.grid > figure.develop.span-6",
+    "msg": "starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#proceso \"Proceso en 5 pasos del encuentro 01–02 ·\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#proceso > div.wrap.mo-pc__grid \"Proceso en 5 pasos del encuentro 01–02 ·\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#participacion \"Participación y datos del encuentro\"",
+    "msg": "pictures, effects and mocks cover 17% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-only",
+    "where": "section#faq \"Preguntas frecuentes del encuentro\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#proceso \"Proceso en 5 pasos del encuentro\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.grid.grid--top > div.tier-stack.span-6 > a.card.tier-card:nth-of-type(1) > h3 \"Empresa patrocinadora\"",
+    "msg": "the card title \"Empresa patrocinadora\" names no product, part, place or section (2 card titles like it) (and 1 more like it: \"Empresa expositora\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Reservar plaza\"",
+    "msg": "\"Reservar plaza\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Enviar solicitud\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--split / section#encuentro",
+    "msg": "177px between these sections, -33% against the median 265px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#talento / section#proceso",
+    "msg": "391px between these sections, +48% against the median 265px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#participacion / section#faq",
+    "msg": "138px between these sections, -48% against the median 265px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#booking / footer#contact",
+    "msg": "182px between these sections, -31% against the median 265px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#proceso / section#participacion",
+    "msg": "uneven space at the edge of a band: 113px outside its edge, 179px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-4:nth-of-type(1) > a:nth-of-type(2) \"Modalidades de empresaPatrocinadora o ex\"",
+    "msg": "\"Modalidades de empresaPatrocinadora o ex\" opens a section headed \"Participación y datos del encuentro\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav",
+    "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"reservar plaza\"",
+    "msg": "\"reservar plaza\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"01–02 · Necesidades y convocatoria Conoc\"",
+    "msg": "3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"03–04 · Validación y cruce de co\", \"05 · Speed Job Dating y seguimie\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#talento \"Talento y sectores del encuentro\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#encuentro / section#talento",
+    "msg": "476px between these sections, +35% against the median 352px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#faq / section#booking",
+    "msg": "455px between these sections, +29% against the median 352px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 119,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "section#booking \"Reservar plaza en Future Jobs Day 27\"",
+   "msg": "pictures, effects and mocks cover 11% of this section; a feature section needs a visual (about 25% or more)",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#booking \"Reservar plaza en Future Jobs Day 27\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "div.wrap > div.grid > article.card.card--open:nth-of-type(1) > h3 \"Profesionales en activo\"",
+   "msg": "\"Profesionales en activo\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"Recién titulados y super\", \"Profesionales en evoluci\")",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.wrap > div.grid > article.card.card--open:nth-of-type(1) > h3 \"Profesionales en activo\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#participacion \"Participación y datos del encuentro Info\"",
+   "msg": "the section's content does not fit it: its lowest content ends 874px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#participacion \"Participación y datos del encuentro Info\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "main#top > section.hero.hero--split / section#encuentro",
+   "msg": "116px between these sections, -67% against the median 352px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--split / section#encuentro"
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "phone-number",
+   "where": "div.contact-card > div.contact-card__meta > div.contact-card__links > a.link:nth-of-type(2) \"tel:+34672249134\"",
+   "msg": "a tel: link calls a number in a real dialable format: \"tel:+34672249134\"; a visitor can dial it and reach a stranger",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.contact-card > div.contact-card__meta > div.contact-card__links > a.link:nth-of-type(2) \"tel:+34672249134\""
+   ],
+   "reason": "Real client contact tel link for Pedro López Carreño (ENAE) supplied in existing index.html"
+  },
+  {
+   "check": "phone-number",
+   "where": "div.contact-card > div.contact-card__meta > div.contact-card__links > a.link:nth-of-type(2) \"672 249 134\"",
+   "msg": "a phone number after its label: \"672 249 134\"; a visitor can dial it and reach a stranger",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.contact-card > div.contact-card__meta > div.contact-card__links > a.link:nth-of-type(2) \"672 249 134\""
+   ],
+   "reason": "Real client contact phone number for Pedro López Carreño (ENAE) supplied in existing index.html"
+  }
+ ],
+ "warnCount": 22,
+ "at": "2026-12-02T09:23:30.416Z",
+ "openTold": true
+}

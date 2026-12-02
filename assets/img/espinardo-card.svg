@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180" role="img" aria-label="Sello editorial de acceso validado para Future Jobs Day 27 en el Edificio ENAE">
+  <rect width="600" height="180" rx="12" fill="#202221"/>
+  <g stroke="#E3DCD1" stroke-opacity="0.1" stroke-width="1">
+    <line x1="0" y1="60" x2="600" y2="60"/>
+    <line x1="0" y1="120" x2="600" y2="120"/>
+    <line x1="200" y1="0" x2="200" y2="180"/>
+    <line x1="400" y1="0" x2="400" y2="180"/>
+  </g>
+  <!-- Left isometric step icon -->
+  <g transform="translate(36 42)">
+    <polygon points="48,14 96,38 48,62 0,38" fill="#E3DCD1" stroke="#202221" stroke-width="1.5"/>
+    <polygon points="0,38 48,62 48,90 0,66" fill="#1F6F63" stroke="#202221" stroke-width="1.5"/>
+    <polygon points="96,38 48,62 48,90 96,66" fill="#9B2935" stroke="#202221" stroke-width="1.5"/>
+    <circle cx="48" cy="38" r="10" fill="#9B2935" stroke="#F7F4EE" stroke-width="2"/>
+  </g>
+  <!-- Right editorial event details -->
+  <text x="164" y="60" font-family="Ronzino, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="1.4" fill="#E8707D">VALIDACIÓN PREVIA · PLAZAS LIMITADAS</text>
+  <text x="164" y="96" font-family="Mattone, Arial Black, sans-serif" font-size="24" fill="#F7F4EE">Future Jobs Day 27</text>
+  <text x="164" y="126" font-family="Ronzino, Arial, sans-serif" font-size="14" fill="#E3DCD1">3 de marzo de 2027 · Edificio ENAE, Campus de Espinardo</text>
+  <text x="164" y="148" font-family="Ronzino, Arial, sans-serif" font-size="13" fill="#ABA79E">Agencia de Colocación Autorizada Nº 1400000046</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Diagrama de validación y cruce de competencias entre empresas y talento por ENAE">
+  <rect width="800" height="600" fill="#E3DCD1"/>
+  <!-- Subtle architectural grid lines -->
+  <g stroke="#202221" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="150" x2="800" y2="150"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="450" x2="800" y2="450"/>
+    <line x1="200" y1="0" x2="200" y2="600"/>
+    <line x1="400" y1="0" x2="400" y2="600"/>
+    <line x1="600" y1="0" x2="600" y2="600"/>
+  </g>
+  <!-- Connecting isometric trajectories -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <path d="M236 196 C305 196, 315 270, 358 292" stroke="#202221" stroke-dasharray="6 6"/>
+    <path d="M236 300 C295 300, 315 300, 356 300" stroke="#9B2935"/>
+    <path d="M236 404 C305 404, 315 330, 358 308" stroke="#202221" stroke-dasharray="6 6"/>
+    <path d="M444 292 C485 270, 495 196, 564 196" stroke="#1F6F63"/>
+    <path d="M444 300 C485 300, 505 300, 564 300" stroke="#9B2935"/>
+    <path d="M444 308 C485 330, 495 404, 564 404" stroke="#1F6F63"/>
+  </g>
+  <!-- Left column: Empresas cards -->
+  <g transform="translate(64 156)">
+    <rect width="172" height="80" rx="12" fill="#F7F4EE" stroke="#202221" stroke-width="1.5"/>
+    <rect x="16" y="18" width="44" height="6" rx="3" fill="#9B2935"/>
+    <text x="16" y="45" font-family="Ronzino, Arial, sans-serif" font-size="14" font-weight="700" fill="#202221">Empresas</text>
+    <text x="16" y="64" font-family="Ronzino, Arial, sans-serif" font-size="12" fill="#5D5D59">Vacantes y áreas</text>
+  </g>
+  <g transform="translate(64 260)">
+    <rect width="172" height="80" rx="12" fill="#F7F4EE" stroke="#202221" stroke-width="1.5"/>
+    <rect x="16" y="18" width="44" height="6" rx="3" fill="#1F6F63"/>
+    <text x="16" y="45" font-family="Ronzino, Arial, sans-serif" font-size="14" font-weight="700" fill="#202221">Competencias</text>
+    <text x="16" y="64" font-family="Ronzino, Arial, sans-serif" font-size="12" fill="#5D5D59">Perfiles clave</text>
+  </g>
+  <g transform="translate(64 364)">
+    <rect width="172" height="80" rx="12" fill="#F7F4EE" stroke="#202221" stroke-width="1.5"/>
+    <rect x="16" y="18" width="44" height="6" rx="3" fill="#202221"/>
+    <text x="16" y="45" font-family="Ronzino, Arial, sans-serif" font-size="14" font-weight="700" fill="#202221">Sectores</text>
+    <text x="16" y="64" font-family="Ronzino, Arial, sans-serif" font-size="12" fill="#5D5D59">10 áreas activas</text>
+  </g>
+  <!-- Center Hub: ENAE Isometric Validation Block -->
+  <g transform="translate(400 300)">
+    <!-- Isometric diamond base -->
+    <polygon points="0,-78 76,-34 0,10 -76,-34" fill="#F7F4EE" stroke="#202221" stroke-width="1.8"/>
+    <polygon points="-76,-34 0,10 0,78 -76,34" fill="#1F6F63" stroke="#202221" stroke-width="1.8"/>
+    <polygon points="76,-34 0,10 0,78 76,34" fill="#202221" stroke="#202221" stroke-width="1.8"/>
+    <!-- Crimson seal on top -->
+    <circle cx="0" cy="-34" r="22" fill="#9B2935" stroke="#F7F4EE" stroke-width="2"/>
+    <path d="M-8,-34 L-2,-28 L9,-40" fill="none" stroke="#F7F4EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="0" y="108" text-anchor="middle" font-family="Ronzino, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2" fill="#202221">VALIDACIÓN ENAE</text>
+  </g>
+  <!-- Right column: Validated Talent Matches -->
+  <g transform="translate(564 156)">
+    <rect width="172" height="80" rx="12" fill="#202221"/>
+    <circle cx="24" cy="24" r="5" fill="#1F6F63"/>
+    <text x="38" y="28" font-family="Ronzino, Arial, sans-serif" font-size="11" font-weight="500" fill="#E3DCD1">VALIDADO</text>
+    <text x="16" y="52" font-family="Ronzino, Arial, sans-serif" font-size="14" font-weight="700" fill="#F7F4EE">En activo</text>
+    <text x="16" y="69" font-family="Ronzino, Arial, sans-serif" font-size="12" fill="#B7B2A8">Experiencia directa</text>
+  </g>
+  <g transform="translate(564 260)">
+    <rect width="172" height="80" rx="12" fill="#202221"/>
+    <circle cx="24" cy="24" r="5" fill="#9B2935"/>
+    <text x="38" y="28" font-family="Ronzino, Arial, sans-serif" font-size="11" font-weight="500" fill="#E3DCD1">VALIDADO</text>
+    <text x="16" y="52" font-family="Ronzino, Arial, sans-serif" font-size="14" font-weight="700" fill="#F7F4EE">Titulados</text>
+    <text x="16" y="69" font-family="Ronzino, Arial, sans-serif" font-size="12" fill="#B7B2A8">Formación actual</text>
+  </g>
+  <g transform="translate(564 364)">
+    <rect width="172" height="80" rx="12" fill="#202221"/>
+    <circle cx="24" cy="24" r="5" fill="#E3DCD1"/>
+    <text x="38" y="28" font-family="Ronzino, Arial, sans-serif" font-size="11" font-weight="500" fill="#E3DCD1">VALIDADO</text>
+    <text x="16" y="52" font-family="Ronzino, Arial, sans-serif" font-size="14" font-weight="700" fill="#F7F4EE">En evolución</text>
+    <text x="16" y="69" font-family="Ronzino, Arial, sans-serif" font-size="12" fill="#B7B2A8">Siguiente paso</text>
+  </g>
+  <!-- Junction nodes -->
+  <circle cx="236" cy="196" r="5" fill="#202221"/>
+  <circle cx="236" cy="300" r="6" fill="#9B2935" stroke="#F7F4EE" stroke-width="2"/>
+  <circle cx="236" cy="404" r="5" fill="#202221"/>
+  <circle cx="564" cy="196" r="5" fill="#1F6F63"/>
+  <circle cx="564" cy="300" r="6" fill="#9B2935" stroke="#F7F4EE" stroke-width="2"/>
+  <circle cx="564" cy="404" r="5" fill="#1F6F63"/>
+</svg>

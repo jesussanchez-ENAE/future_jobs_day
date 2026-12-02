@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="es" data-type="service" data-radius="soft" data-buttons="arrow" data-motion="" class="m-enter mo-js m-enter-done mo-safe" data-tone="light" data-moments-ready="2" data-ready="1"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Future Jobs Day 27: encuentro de empleabilidad de ENAE en Murcia</title>
+<meta name="description" content="3 de marzo de 2027 en el Edificio ENAE, Campus de Espinardo. Empresas referentes y talento validado se reúnen en formato Speed Job Dating con plazas limitadas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Future Jobs Day 27 · Encuentro de empleabilidad de ENAE">
+<meta property="og:description" content="3 de marzo de 2027 · Edificio ENAE, Campus de Espinardo. Más de 200 empresas colaboradoras y talento validado en formato Speed Job Dating.">
+<meta property="og:image" content="assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#e3dcd1">
+<!-- <link rel="canonical" href="https://futurejobsday.enae.es/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+
+<style>
+@font-face {
+  font-family: 'Mattone';
+  src: url('assets/fonts/Mattone-Black.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ronzino';
+  src: url('assets/fonts/Ronzino-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ronzino';
+  src: url('assets/fonts/Ronzino-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --p-bg: #e3dcd1;
+  --p-surface: #f7f4ee;
+  --p-ink: #202221;
+  --p-muted: #52514c;
+  --p-accent: #9b2935;
+  --p-accent-ink: #f7f4ee;
+  --p-action: #9b2935;
+  --p-action-ink: #f7f4ee;
+  --p-inv-bg: #202221;
+  --p-inv-surface: #2b2d2b;
+  --p-inv-ink: #f0ebe2;
+  --p-inv-muted: #c2bdb3;
+  --p-inv-accent: #e8707d;
+  --p-inv-accent-ink: #202221;
+  --p-inv-action: #f7f4ee;
+  --p-inv-action-ink: #202221;
+  --font-display: 'Mattone', 'Arial Black', sans-serif;
+  --font-text: 'Ronzino', system-ui, -apple-system, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.67;
+  --t-h2: clamp(24px, 1.35vw + 18.5px, 38px);
+}
+.hero h1 { font-size: clamp(27px, 2.0vw + 19px, 47px); }
+
+/* Nav logo & touch target */
+.nav__logo { min-height: 44px; }
+.nav__logo img { display: block; height: 32px; width: auto; }
+.footer .nav__logo img { height: 36px; width: auto; }
+
+/* Hero visual framing for ENAE isometric campus illustration */
+.hero__media--campus {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.hero__media--campus > img {
+  object-fit: contain;
+  object-position: 50% 42%;
+  padding: clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px) 104px;
+}
+.hero__facts--inline {
+  margin-top: var(--s-6);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+  border-top: 1px solid var(--line);
+  padding-top: var(--s-4);
+}
+.hero__facts--inline dt { font-size: var(--t-label); color: var(--muted); font-weight: 500; }
+.hero__facts--inline dd { margin: 4px 0 0; font-size: var(--t-body); font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ly-float__count { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 500; }
+
+/* Section 2: picture-develops architectural staircase frame */
+.develop {
+  margin: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  height: min(540px, var(--ly-fit));
+  background: var(--p-bg);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+.develop > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: var(--s-5);
+}
+.audience-rows { list-style: none; margin: 0; padding: 0; }
+.audience-rows > li { padding: var(--s-4) 0; border-bottom: 1px solid var(--line); display: grid; gap: var(--s-2); }
+.audience-rows__tag { font-size: var(--t-label); font-weight: 500; color: var(--accent); }
+.audience-rows h3 { font-size: var(--t-card); line-height: 1.25; margin: 0; font-family: var(--font-display); color: var(--ink); }
+.audience-rows p { margin: 0; color: var(--ink); max-width: 52ch; }
+.audience-rows .link { justify-self: start; margin-top: var(--s-1); }
+
+/* Section 3: Talento profiles & aligned 10-sector grid */
+.profile-tile {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.profile-tile__art {
+  height: 196px;
+  border-radius: var(--r-md);
+  background: var(--p-bg);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 14px 0;
+  overflow: hidden;
+}
+.profile-tile__art img {
+  height: 172px;
+  width: auto;
+  max-width: 48%;
+  object-fit: contain;
+  display: block;
+}
+.profile-tile__art--single img { max-width: 80%; }
+.profile-tile h3 { font-family: var(--font-display); font-size: var(--t-card); line-height: 1.2; margin: 0; color: var(--ink); }
+.profile-tile p { margin: 0; color: var(--ink); font-size: var(--t-body); line-height: 1.45; }
+
+.sectors-block { margin-top: var(--s-5); display: grid; gap: var(--s-3); }
+.sectors-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+.sectors-grid li {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  font-size: var(--t-small);
+  line-height: 1.3;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+}
+
+/* Section 4: pinned-chapters custom framing for vector diagrams */
+#proceso .mo-pc__visual {
+  background: var(--p-bg);
+  border: 1px solid var(--line);
+}
+#proceso .mo-pc__visual > img {
+  object-fit: contain;
+  background: var(--p-bg);
+}
+#proceso .mo-pc__visual--dark,
+#proceso .mo-pc__visual--dark > img {
+  background: var(--p-inv-bg);
+}
+#proceso .mo-pc__visual--svg > img {
+  object-fit: cover;
+  object-position: 56% 78%;
+  padding: 0;
+}
+
+/* Section 5: Participación split (event facts + company tiers + visual) */
+#participacion .section-head { margin-bottom: var(--s-5); }
+#participacion .rows li { padding: 11px 0; }
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
+.tier-stack { display: grid; gap: var(--s-4); align-content: start; }
+.tier-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  text-decoration: none;
+  color: var(--ink);
+}
+.tier-card__tag { font-size: var(--t-label); font-weight: 500; color: var(--accent); }
+.tier-card h3 { font-family: var(--font-display); font-size: var(--t-card); line-height: 1.2; margin: 0; color: var(--ink); }
+.tier-card p { margin: 0; color: var(--ink); font-size: var(--t-body); line-height: 1.45; }
+.tier-card__cta { font-size: var(--t-small); font-weight: 500; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; margin-top: var(--s-1); }
+.campus-panel {
+  margin: var(--s-4) 0 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.campus-panel img {
+  display: block;
+  width: 100%;
+  height: 268px;
+  object-fit: cover;
+}
+
+/* Section 6: Open FAQ 2-column editorial grid (no full-width top rule) */
+.faq-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--s-5);
+}
+.faq__item {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+.faq__item h3 {
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: var(--t-lead);
+  line-height: 1.3;
+  margin: 0;
+  color: var(--ink);
+}
+.faq__item p {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  max-width: 52ch;
+}
+
+/* Section 7: Registration & direct contact */
+.booking-right { display: grid; gap: var(--s-3); align-content: start; }
+.seal-panel {
+  margin: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--p-inv-bg);
+}
+.seal-panel img {
+  display: block;
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+}
+.contact-card {
+  margin-top: var(--s-5);
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: start;
+}
+.contact-card__av {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+.contact-card__meta { display: grid; gap: 4px; }
+.contact-card__name { font-family: var(--font-display); font-size: var(--t-card); line-height: 1.2; color: var(--ink); }
+.contact-card__role { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s-2); }
+.contact-card__links { display: flex; flex-wrap: wrap; gap: var(--s-4); }
+.contact-card__links a { min-height: 44px; display: inline-flex; align-items: center; }
+
+.reg-form {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  padding: var(--s-4) var(--s-5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.mode-switch button {
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--t-small);
+  font-weight: 500;
+  cursor: pointer;
+}
+.mode-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--p-surface);
+}
+.form-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.reg-form .field { gap: 4px; }
+.reg-form .field label { font-size: var(--t-small); font-weight: 500; color: var(--ink); }
+.reg-form input,
+.reg-form select,
+.reg-form textarea {
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-text);
+  width: 100%;
+}
+.reg-form textarea { min-height: 52px; resize: vertical; }
+.reg-form [data-for] { display: none; }
+.reg-form [data-for].is-active { display: grid; }
+.reg-check {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--s-2);
+  align-items: start;
+  font-size: var(--t-small);
+  color: var(--ink);
+  line-height: 1.4;
+}
+.reg-check input { width: 20px; height: 20px; min-height: 20px; margin-top: 2px; accent-color: var(--accent); }
+.reg-form__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.reg-form__foot .btn { min-width: 210px; }
+
+/* Responsive tuning for tablet (640-1023) and phone (<640) */
+@media (max-width: 1023px) {
+  .hero__facts--inline { display: none; }
+  .hero__media--campus > img { padding: 16px 16px 84px; }
+  .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-5); }
+  .sectors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faq-cols { grid-template-columns: 1fr; row-gap: var(--s-4); }
+  .contact-card { margin-top: var(--s-4); }
+  .campus-panel img { height: 200px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #encuentro,
+  #talento,
+  #participacion,
+  #faq,
+  #booking { --h: 2; }
+}
+@media (max-width: 639px) {
+  .hero--split { padding-bottom: 64px; }
+  .hero__media--campus > img { padding: 8px 12px 68px; }
+  .ly-float { left: var(--s-3); right: var(--s-3); bottom: var(--s-3); width: auto; padding: 10px 12px; }
+  .develop { height: 470px; aspect-ratio: auto; }
+  #proceso:not(.is-live) { min-height: calc(2 * 100lvh); }
+  #proceso:not(.is-live) .mo-pc__visual > img { aspect-ratio: 4 / 3; max-height: 256px; }
+  .seal-panel img { height: 120px; }
+  .campus-panel img { height: 224px; }
+  .profile-tile__art { height: 196px; }
+  .profile-tile__art img { height: 170px; }
+  .faq-cols { row-gap: var(--s-6); }
+  .faq__item { padding-bottom: var(--s-6); }
+  .form-row2 { grid-template-columns: 1fr; }
+  .reg-form__foot .btn { width: 100%; }
+}
+</style>
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<link rel="stylesheet" href="http://127.0.0.1:5200/assets/moments/picture-develops/moment.css"><link rel="stylesheet" href="http://127.0.0.1:5200/assets/moments/pinned-chapters/moment.css"></head>
+<body>
+<!-- type: service
+     deal: hero split, nav nav-mega, close close-type, footer footer-columns, rhythm surface-pairs + dark-band, buttons arrow, mark client-logo
+     moments: picture-develops (#encuentro), pinned-chapters (#proceso) -->
+
+<header class="nav" data-m-nav="1">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="#top" aria-label="ENAE · Future Jobs Day 27">
+      <img src="assets/img/logo.svg" width="84" height="32" alt="ENAE International Business School">
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#encuentro">Encuentro <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><button class="nav__expand" type="button" aria-label="Show Encuentro links" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4">
+              <p class="t-label">Para empresas</p>
+              <a href="#encuentro">Empresas en el encuentro<span>Perfiles validados por área</span></a>
+              <a href="#participacion">Modalidades de empresa<span>Patrocinadora o expositora</span></a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label">Para talento</p>
+              <a href="#talento">Talento y sectores<span>Diez áreas profesionales activas</span></a>
+              <a href="#proceso">Speed Job Dating<span>Cinco pasos y seguimiento</span></a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label">Información práctica</p>
+              <a href="#faq">Preguntas frecuentes<span>Acceso, fecha y validación</span></a>
+              <a href="#booking">Reserva de plaza<span>Contacto con Empleo ENAE</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#talento">Talento</a></div>
+      <div class="nav__item"><a class="nav__link" href="#proceso">Proceso</a></div>
+      <div class="nav__item"><a class="nav__link" href="#participacion">Participación</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Preguntas</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#booking">Reservar plaza<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. HERO -->
+  <section class="hero hero--split is-still is-entered" data-enter="" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text span-6">
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>3 mar 2027 · Edificio ENAE · Plazas limitadas</p>
+          <h1 id="hero-h">Encuentro de empleabilidad Future Jobs Day 27</h1>
+          <p class="hero__lead">ENAE conecta a más de 200 empresas colaboradoras con talento validado en una jornada presencial con formato Speed Job Dating en Murcia.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#booking" data-pick="empresa">Reservar plaza<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a>
+            <a class="btn btn--secondary" href="#proceso">Ver el proceso</a>
+          </div>
+          <dl class="hero__facts--inline">
+            <div><dt>Red de empresas</dt><dd>+200 colaboradoras</dd></div>
+            <div><dt>Claustro ENAE</dt><dd>+150 docentes</dd></div>
+            <div><dt>Formato</dt><dd>Speed Job Dating</dd></div>
+          </dl>
+        </div>
+        <div class="hero__media hero__media--campus span-6 start-7">
+          <img src="assets/img/campus.webp" width="1000" height="879" alt="Ilustración isométrica del Edificio ENAE en el Campus de Espinardo rodeado de escaleras arquitectónicas" fetchpriority="high">
+          <div class="ly-float">
+            <div class="ly-float__row">
+              <span class="ly-live">Próxima edición</span>
+              <span class="ly-float__count" id="countdown-days">Faltan 91 días</span>
+            </div>
+            <div class="ly-float__title">Edificio ENAE · Acceso validado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ENCUENTRO (Empresas y talento + picture-develops) -->
+  <section class="section ground-surface" id="encuentro" style="--h: 1; --hm: 2" aria-labelledby="encuentro-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="encuentro-h">Encuentro para empresas y talento. <span class="muted">Validación previa por ENAE.</span></h2>
+          <p>Jornada de acceso restringido pensada para que cada entrevista responda a necesidades reales de contratación.</p>
+        </div>
+        <ul class="audience-rows">
+          <li>
+            <span class="audience-rows__tag">Para empresas</span>
+            <h3>Empresas en el encuentro</h3>
+            <p>Nos indicas qué perfiles buscas y para qué áreas. ENAE valida cada candidatura antes del Speed Job Dating y realiza seguimiento posterior.</p>
+            <a class="link" href="#booking" data-pick="empresa">Solicitar plaza para empresa</a>
+          </li>
+          <li>
+            <span class="audience-rows__tag">Para talento</span>
+            <h3>Talento en el encuentro</h3>
+            <p>Convocatoria dirigida a profesionales en activo, recién titulados y perfiles en evolución para entrevistarse directamente el día del encuentro.</p>
+            <a class="link" href="#booking" data-pick="talento">Enviar perfil profesional</a>
+          </li>
+        </ul>
+      </div>
+      <figure class="develop span-6 start-7 mo-pd mo-pd--film is-done" data-moment="picture-develops" data-moment-mounted="1">
+        <img src="assets/img/pattern-a.svg" width="330" height="580" alt="Escalera arquitectónica isométrica que simboliza la progresión profesional en ENAE" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. TALENTO Y SECTORES (Dark band) -->
+  <section class="section ground-inverse" id="talento" style="--h: 1; --hm: 2" aria-labelledby="talento-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="talento-h">Talento y sectores del encuentro</h2>
+        <p>Tres tipos de perfiles profesionales seleccionados por ENAE en diez áreas estratégicas de actividad.</p>
+      </div>
+      <div class="grid">
+        <article class="card card--open profile-tile span-4 m-nolift">
+          <div class="profile-tile__art" role="img" aria-label="Ilustración de profesionales en activo conversando">
+            <img src="assets/img/fig12.webp" width="150" height="502" alt="" loading="eager">
+            <img src="assets/img/fig13.webp" width="172" height="463" alt="" loading="eager">
+          </div>
+          <h3>Profesionales en activo</h3>
+          <p>Experiencia contrastada y capacidad de aportar en proyectos desde el primer día.</p>
+        </article>
+        <article class="card card--open profile-tile span-4 m-nolift">
+          <div class="profile-tile__art profile-tile__art--single" role="img" aria-label="Ilustración de perfil recién titulado">
+            <img src="assets/img/fig14.webp" width="160" height="499" alt="" loading="eager">
+          </div>
+          <h3>Recién titulados y superiores</h3>
+          <p>Formación reciente, actualizada y orientada a los retos actuales de la empresa.</p>
+        </article>
+        <article class="card card--open profile-tile span-4 m-nolift">
+          <div class="profile-tile__art" role="img" aria-label="Ilustración de profesionales en evolución">
+            <img src="assets/img/fig15.webp" width="173" height="504" alt="" loading="eager">
+            <img src="assets/img/fig16.webp" width="159" height="496" alt="" loading="eager">
+          </div>
+          <h3>Profesionales en evolución</h3>
+          <p>Perfiles con recorrido que buscan dar su siguiente paso profesional en nuevas áreas.</p>
+        </article>
+      </div>
+      <div class="sectors-block">
+        <p class="t-label muted">Sectores y áreas presentes</p>
+        <ul class="sectors-grid">
+          <li>Tecnología y Data Centers</li>
+          <li>Logística y Supply Chain</li>
+          <li>Marketing y Comunicación</li>
+          <li>Recursos Humanos</li>
+          <li>Finanzas y Dirección</li>
+          <li>Industria y Agribusiness</li>
+          <li>Comercial</li>
+          <li>Administración</li>
+          <li>Técnicos</li>
+          <li>Otros profesionales</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PROCESO (Dealt scroll moment: pinned-chapters, 2 screens live) -->
+  <section class="section ground-surface is-live" id="proceso" style="--h: 2; --mo-hold: 1;" data-moment="pinned-chapters" aria-labelledby="proceso-h" data-moment-mounted="1">
+    <div class="wrap mo-pc__grid" data-edge-free="">
+      <div class="mo-pc__text">
+        <h2 id="proceso-h">Proceso en 5 pasos del encuentro</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>01–02 · Necesidades y convocatoria</h3>
+            <p><span class="mo-pc__p-in">Conocemos qué perfiles busca cada empresa y para qué áreas. Abrimos la convocatoria dirigida a quienes encajan con esas posiciones.</span></p>
+            
+          </li>
+          <li class="mo-pc__step">
+            <h3>03–04 · Validación y cruce de competencias</h3>
+            <p><span class="mo-pc__p-in">ENAE valida cada inscripción de forma individual y cruza las competencias detectadas con las vacantes reales antes de la jornada.</span></p>
+            
+          </li>
+          <li class="mo-pc__step is-on">
+            <h3>05 · Speed Job Dating y seguimiento</h3>
+            <p><span class="mo-pc__p-in">Conversaciones directas el 3 de marzo de 2027 en el Edificio ENAE entre empresas y candidatos validados, con seguimiento posterior.</span></p>
+            
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"><figure class="mo-pc__visual mo-pc__visual--svg is-past">
+              <img src="assets/img/pattern-b.svg" width="595" height="842" alt="Escalera isométrica de cinco hitos conectados que representa el recorrido del encuentro" loading="eager">
+            </figure><figure class="mo-pc__visual is-past">
+              <img src="assets/img/matching-diagram.svg" width="800" height="600" alt="Esquema de validación y cruce de competencias entre empresas y talento por ENAE" loading="eager">
+            </figure><figure class="mo-pc__visual mo-pc__visual--dark is-on">
+              <img src="assets/img/speed-dating.svg" width="800" height="600" alt="Formato Speed Job Dating en mesas de entrevista directa y seguimiento posterior" loading="eager">
+            </figure></div>
+    </div>
+  </section>
+
+  <!-- 5. PARTICIPACION Y DATOS DEL ENCUENTRO -->
+  <section class="section" id="participacion" style="--h: 1; --hm: 2" aria-labelledby="participacion-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="participacion-h">Participación y datos del encuentro</h2>
+        <p>Información práctica de la edición 2027 y las dos modalidades disponibles para empresas.</p>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6">
+          <ul class="rows">
+            <li><span class="rows__name">Fecha<small>Jornada presencial de empleabilidad</small></span><span class="rows__value">3 de marzo de 2027</span></li>
+            <li><span class="rows__name">Lugar<small>Campus de Espinardo, Murcia</small></span><span class="rows__value">Edificio ENAE</span></li>
+            <li><span class="rows__name">Acceso<small>Inscripción previa y validación por ENAE</small></span><span class="rows__value">Plazas limitadas</span></li>
+            <li><span class="rows__name">Formato estrella<small>Entrevistas directas y seguimiento posterior</small></span><span class="rows__value">Speed Job Dating</span></li>
+          </ul>
+          <figure class="campus-panel">
+            <img src="assets/img/modalidades-campus.svg" width="640" height="340" alt="Ilustración arquitectónica del Campus de Espinardo con más de 200 empresas colaboradoras y 150 docentes en ENAE" loading="eager">
+          </figure>
+        </div>
+        <div class="tier-stack span-6 start-7">
+          <a class="card tier-card" href="#booking" data-pick="empresa" data-nivel="Empresa patrocinadora">
+            <span class="tier-card__tag">Modalidad de empresa</span>
+            <h3>Empresa patrocinadora</h3>
+            <p>Presencia principal de marca durante la jornada y acceso prioritario a las sesiones de Speed Job Dating con perfiles preseleccionados.</p>
+            <span class="tier-card__cta">Seleccionar modalidad patrocinadora<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></span>
+          </a>
+          <a class="card tier-card" href="#booking" data-pick="empresa" data-nivel="Empresa expositora">
+            <span class="tier-card__tag">Modalidad de empresa</span>
+            <h3>Empresa expositora</h3>
+            <p>Espacio de atención a candidatos en el Edificio ENAE y agenda de entrevistas directas cruzadas por competencias y sector.</p>
+            <span class="tier-card__cta">Seleccionar modalidad expositora<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PREGUNTAS FRECUENTES (Open editorial grid, no accordion height shift) -->
+  <section class="section ground-surface" id="faq" style="--h: 1; --hm: 2" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-h">Preguntas frecuentes del encuentro</h2>
+        <p>Lo esencial antes de solicitar plaza. Para consultas específicas, escribe a <a class="link" href="mailto:pedro.lopez@enae.es">pedro.lopez@enae.es</a>.</p>
+      </div>
+      <div class="faq faq-cols">
+        <article class="faq__item">
+          <h3>¿Cuándo y dónde es Future Jobs Day 27?</h3>
+          <p>El 3 de marzo de 2027 en el Edificio ENAE, Campus de Espinardo, Murcia.</p>
+        </article>
+        <article class="faq__item">
+          <h3>¿Hay plazas limitadas en el encuentro?</h3>
+          <p>Sí. El acceso es restringido con inscripción previa y validación por ENAE para garantizar la calidad de cada entrevista.</p>
+        </article>
+        <article class="faq__item">
+          <h3>¿Quién puede participar en Future Jobs Day 27?</h3>
+          <p>Empresas referentes junto a profesionales en activo, recién titulados, titulados superiores y profesionales en evolución.</p>
+        </article>
+        <article class="faq__item">
+          <h3>¿Cómo se valida la inscripción al encuentro?</h3>
+          <p>Primero recogemos las necesidades de las empresas, abrimos la convocatoria a perfiles afines y ENAE revisa cada candidatura.</p>
+        </article>
+        <article class="faq__item">
+          <h3>¿Qué es el Speed Job Dating?</h3>
+          <p>El formato central del evento: conversaciones directas entre empresas y candidatos validados por competencias, con seguimiento posterior.</p>
+        </article>
+        <article class="faq__item">
+          <h3>¿Qué sectores participan en el encuentro?</h3>
+          <p>Tecnología y Data Centers, Logística, Marketing, Recursos Humanos, Finanzas, Industria y Agribusiness, Comercial, Administración y perfiles técnicos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. INSCRIPCION Y CONTACTO DIRECTO -->
+  <section class="section" id="booking" style="--h: 1; --hm: 2" aria-labelledby="booking-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="booking-h">Reservar plaza en Future Jobs Day 27</h2>
+          <p>Cuéntanos si participas como empresa o como perfil profesional. El equipo de Empleo de ENAE valida cada solicitud antes del evento.</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card__av" aria-hidden="true">PL</div>
+          <div class="contact-card__meta">
+            <span class="contact-card__name">Pedro López Carreño</span>
+            <span class="contact-card__role">Responsable Empleo, RSC y Desarrollo · ENAE</span>
+            <div class="contact-card__links">
+              <a class="link" href="mailto:pedro.lopez@enae.es">pedro.lopez@enae.es</a>
+              <a class="link" href="tel:+34672249134">672 249 134</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-right span-6 start-7">
+        <figure class="seal-panel">
+          <img src="assets/img/espinardo-card.svg" width="600" height="180" alt="Sello institucional de acceso validado para Future Jobs Day 27 en el Edificio ENAE, Campus de Espinardo" loading="eager">
+        </figure>
+        <form class="form reg-form" id="fjd-form" action="mailto:pedro.lopez@enae.es" method="post" enctype="text/plain" data-fix="Revisa {n} campos marcados antes de enviar." novalidate="">
+        <div class="mode-switch" role="group" aria-label="Tipo de solicitud">
+          <button type="button" data-mode="empresa" aria-pressed="true">Soy empresa</button>
+          <button type="button" data-mode="talento" aria-pressed="false">Soy talento</button>
+        </div>
+
+        <div class="form-row2">
+          <div class="field">
+            <label for="f-nombre">Nombre y apellidos</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required="" aria-describedby="f-nombre-err">
+            <p class="field__error" id="f-nombre-err" hidden="">Escribe tu nombre completo.</p>
+          </div>
+          <div class="field">
+            <label for="f-email">Correo electrónico</label>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required="" aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden="">Escribe un correo electrónico válido con @.</p>
+          </div>
+        </div>
+
+        <div class="form-row2">
+          <div class="field">
+            <label for="f-tel">Teléfono de contacto</label>
+            <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="field is-active" data-for="empresa">
+            <label for="f-empresa">Nombre de la empresa</label>
+            <input id="f-empresa" name="empresa" type="text" autocomplete="organization">
+          </div>
+          <div class="field" data-for="talento">
+            <label for="f-perfil">Tipo de perfil</label>
+            <select id="f-perfil" name="perfil" disabled="">
+              <option>Profesional en activo</option>
+              <option>Recién titulado o titulado superior</option>
+              <option>Profesional en evolución</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row2">
+          <div class="field is-active" data-for="empresa">
+            <label for="f-nivel">Modalidad de participación</label>
+            <select id="f-nivel" name="modalidad">
+              <option>Empresa patrocinadora</option>
+              <option>Empresa expositora</option>
+              <option>Aún por definir</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-sector">Sector o área</label>
+            <select id="f-sector" name="sector">
+              <option>Tecnología y Data Centers</option>
+              <option>Logística y Supply Chain</option>
+              <option>Marketing y Comunicación</option>
+              <option>Recursos Humanos</option>
+              <option>Finanzas y Dirección</option>
+              <option>Industria y Agribusiness</option>
+              <option>Comercial</option>
+              <option>Administración</option>
+              <option>Técnicos</option>
+              <option>Otros profesionales</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-msg">Mensaje o perfiles buscados (opcional)</label>
+          <textarea id="f-msg" name="mensaje" rows="2"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="reg-check" for="f-ok">
+            <input id="f-ok" name="consentimiento" type="checkbox" required="" aria-describedby="f-ok-err">
+            <span>Acepto que ENAE trate mis datos para gestionar mi solicitud en Future Jobs Day 27.</span>
+          </label>
+          <p class="field__error" id="f-ok-err" hidden="">Marca la casilla para aceptar el tratamiento de datos.</p>
+        </div>
+
+        <div class="reg-form__foot">
+          <button class="btn btn--primary" type="submit">Enviar solicitud<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></button>
+          <p class="t-small muted">Se abrirá tu cliente de correo dirigido a Empleo ENAE.</p>
+        </div>
+        <p class="form__status" role="status" data-form-status=""></p>
+      </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER.CLOSING (One closing screen on paper surface, matching footer-columns deal & primary button look) -->
+<footer class="footer closing ground-surface" id="contact" style="--h: 1; --hm: 1" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Reserva tu plaza para el 3 de marzo de 2027</h2>
+        <p class="t-lead">Edificio ENAE, Campus de Espinardo · Acceso con inscripción previa y validación.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="#booking">Reservar plaza<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top" aria-label="ENAE · Volver arriba">
+            <img src="assets/img/logo.svg" width="94" height="36" alt="ENAE International Business School" loading="eager">
+          </a>
+          <p class="footer__lede">Encuentro de empleabilidad de ENAE Business School en el Campus de Espinardo, Murcia.</p>
+        </div>
+        <div class="span-3 start-7 footer__col">
+          <h3>Encuentro</h3>
+          <ul>
+            <li><a href="#encuentro">Empresas y talento</a></li>
+            <li><a href="#talento">Perfiles y sectores</a></li>
+            <li><a href="#proceso">Proceso en cinco pasos</a></li>
+          </ul>
+        </div>
+        <div class="span-3 footer__col">
+          <h3>Participación</h3>
+          <ul>
+            <li><a href="#participacion">Datos y modalidades</a></li>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+            <li><a href="#booking">Reserva de plaza</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>Future Jobs Day 27 · 3 de marzo de 2027 · Campus de Espinardo, Murcia</span>
+        <span>ENAE Business School · Agencia de Colocación Autorizada Nº 1400000046</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>
+(function () {
+  // Live day countdown in hero badge (3 Mar 2027 09:00 CET)
+  var target = new Date('2027-03-03T09:00:00+01:00').getTime();
+  var cd = document.getElementById('countdown-days');
+  if (cd) {
+    var days = Math.max(0, Math.ceil((target - Date.now()) / 86400000));
+    cd.textContent = days > 0 ? 'Faltan ' + days + ' días' : '3 mar 2027';
+  }
+
+  // Empresa / Talento segmented toggle & pre-selection from cards/CTAs
+  var form = document.getElementById('fjd-form');
+  if (!form) return;
+  function setMode(mode) {
+    form.querySelectorAll('[data-mode]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
+    });
+    form.querySelectorAll('[data-for]').forEach(function (field) {
+      var active = field.dataset.for === mode;
+      field.classList.toggle('is-active', active);
+      field.querySelectorAll('input, select').forEach(function (el) { el.disabled = !active; });
+    });
+  }
+  setMode('empresa');
+  form.querySelectorAll('[data-mode]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setMode(btn.dataset.mode); });
+  });
+  document.querySelectorAll('[data-pick]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      setMode(el.dataset.pick);
+      if (el.dataset.nivel && form.modalidad) form.modalidad.value = el.dataset.nivel;
+    });
+  });
+})();
+</script>
+
+
+</body></html>

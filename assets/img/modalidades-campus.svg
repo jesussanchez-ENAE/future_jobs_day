@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img" aria-label="Ilustración arquitectónica del Campus de Espinardo y el respaldo institucional de ENAE Business School">
+  <rect width="640" height="340" fill="#F7F4EE"/>
+  <!-- Architectural grid -->
+  <g stroke="#202221" stroke-opacity="0.07" stroke-width="1">
+    <line x1="0" y1="85" x2="640" y2="85"/>
+    <line x1="0" y1="170" x2="640" y2="170"/>
+    <line x1="0" y1="255" x2="640" y2="255"/>
+    <line x1="160" y1="0" x2="160" y2="340"/>
+    <line x1="320" y1="0" x2="320" y2="340"/>
+    <line x1="480" y1="0" x2="480" y2="340"/>
+  </g>
+  <!-- Left: Isometric architectural terrace + ENAE trees -->
+  <g transform="translate(36 42)">
+    <!-- Isometric ground platform -->
+    <polygon points="140,224 268,158 140,94 12,158" fill="#E3DCD1" stroke="#202221" stroke-width="1.5"/>
+    <polygon points="12,158 140,224 140,244 12,178" fill="#1F6F63" stroke="#202221" stroke-width="1.5"/>
+    <polygon points="268,158 140,224 140,244 268,178" fill="#202221" stroke="#202221" stroke-width="1.5"/>
+    <!-- Architectural pavilion steps -->
+    <polygon points="140,164 212,128 140,92 68,128" fill="#F7F4EE" stroke="#202221" stroke-width="1.5"/>
+    <polygon points="68,128 140,164 140,188 68,152" fill="#E3DCD1" stroke="#202221" stroke-width="1.5"/>
+    <polygon points="212,128 140,164 140,188 212,152" fill="#9B2935" stroke="#202221" stroke-width="1.5"/>
+    <!-- Geometric faceted tree 1 -->
+    <line x1="60" y1="146" x2="60" y2="104" stroke="#202221" stroke-width="2.5"/>
+    <polygon points="60,44 92,76 80,108 40,108 28,76" fill="#319686" stroke="#202221" stroke-width="1.5"/>
+    <polygon points="60,44 92,76 60,92" fill="#1F6F63"/>
+    <!-- Geometric faceted tree 2 -->
+    <line x1="216" y1="144" x2="216" y2="112" stroke="#202221" stroke-width="2"/>
+    <polygon points="216,66 240,90 232,114 200,114 192,90" fill="#319686" stroke="#202221" stroke-width="1.5"/>
+    <polygon points="216,66 240,90 216,102" fill="#1F6F63"/>
+    <!-- Date seal -->
+    <circle cx="140" cy="48" r="32" fill="#9B2935"/>
+    <text x="140" y="47" text-anchor="middle" font-family="Mattone, Arial Black, sans-serif" font-size="20" fill="#F7F4EE">03</text>
+    <text x="140" y="64" text-anchor="middle" font-family="Ronzino, Arial, sans-serif" font-size="10" font-weight="500" letter-spacing="1.2" fill="#F7F4EE">MAR 27</text>
+  </g>
+  <!-- Right: ENAE institutional scale indicators -->
+  <g transform="translate(332 54)">
+    <text x="0" y="18" font-family="Ronzino, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="1.2" fill="#9B2935">EDIFICIO ENAE · MURCIA</text>
+    <text x="0" y="52" font-family="Mattone, Arial Black, sans-serif" font-size="22" fill="#202221">Campus de</text>
+    <text x="0" y="78" font-family="Mattone, Arial Black, sans-serif" font-size="22" fill="#202221">Espinardo</text>
+    <line x1="0" y1="100" x2="268" y2="100" stroke="#202221" stroke-opacity="0.16" stroke-width="1"/>
+    <rect x="0" y="120" width="126" height="92" rx="10" fill="#E3DCD1" stroke="#202221" stroke-opacity="0.14"/>
+    <text x="16" y="158" font-family="Mattone, Arial Black, sans-serif" font-size="24" fill="#9B2935">+200</text>
+    <text x="16" y="180" font-family="Ronzino, Arial, sans-serif" font-size="12" fill="#202221">Empresas</text>
+    <text x="16" y="196" font-family="Ronzino, Arial, sans-serif" font-size="12" fill="#55544F">colaboradoras</text>
+    <rect x="142" y="120" width="126" height="92" rx="10" fill="#202221"/>
+    <text x="158" y="158" font-family="Mattone, Arial Black, sans-serif" font-size="24" fill="#F7F4EE">+150</text>
+    <text x="158" y="180" font-family="Ronzino, Arial, sans-serif" font-size="12" fill="#E3DCD1">Profesores</text>
+    <text x="158" y="196" font-family="Ronzino, Arial, sans-serif" font-size="12" fill="#ABA79E">internacionales</text>
+  </g>
+</svg>

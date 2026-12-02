@@ -1,0 +1,12 @@
+[
+  {
+    "check": "phone-number",
+    "target": "tel:+34672249134",
+    "reason": "Real client contact tel link for Pedro López Carreño (ENAE) supplied in existing index.html"
+  },
+  {
+    "check": "phone-number",
+    "target": "672 249 134",
+    "reason": "Real client contact phone number for Pedro López Carreño (ENAE) supplied in existing index.html"
+  }
+]
