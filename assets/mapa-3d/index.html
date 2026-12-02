@@ -431,6 +431,19 @@
     figcaption { flex-direction: column; align-items: stretch; gap: 12px; }
     .controls { justify-content: space-between; overflow-x: auto; }
   }
+
+  /* Modo integrado (ilustración): HUD mínimo, sin iconos ni marcos */
+  html.embed .location, html.embed .compass, html.embed .iso-bar, html.embed .label, html.embed .poi-card,
+  html.embed .poi-marker.facultad, html.embed .poi-marker.entrada, html.embed .poi-marker.sports,
+  html.embed .preset-btn[data-view="facultad"], html.embed .preset-btn[data-view="entrada"] { display: none !important; }
+  html.embed .hud-top { top: 12px; left: 15%; right: 12px; justify-content: flex-start; }
+  html.embed .presets-bar { background: transparent; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; gap: 6px; flex-wrap: nowrap; width: auto; overflow: visible; }
+  html.embed .preset-btn { font-size: 11px; font-weight: 600; letter-spacing: .02em; padding: 6px 12px; border: 1px solid rgba(32,34,33,.32); border-radius: 999px; color: #202221; background: rgba(243,236,224,.55); }
+  html.embed .preset-btn:hover { background: rgba(243,236,224,.95); }
+  html.embed .preset-btn.active { background: #202221; border-color: #202221; color: #f3ece0; }
+  html.embed .poi-dot { display: none; }
+  html.embed .poi-marker.enae .poi-pill { background: #9e2331; color: #f3ece0; border: 0; border-radius: 3px; padding: 5px 10px; font-size: 11px; box-shadow: 2px 2px 0 rgba(32,34,33,.85); }
+  html.embed .poi-marker.enae .poi-stem { width: 1.5px; height: 12px; background: #202221; }
 </style>
 </head>
 <body>
@@ -1474,8 +1487,43 @@ function buildCampus() {
 }
 
 buildCampus();
-const data = new Float32Array(V);
-const count = data.length / 10;
+/* Paleta del estilo ilustración: papel crema, verdigris, granate, malva y tinta carbón.
+   Cada color del modelo se traslada a su pareja manteniendo su variación propia. */
+const ILLUS = [[C.stone,'#e7dcc8'],[C.concrete,'#f1eae0'],[C.membrane,'#ebe2d2'],[C.terracotta,'#a42c37'],
+  [C.dark,'#232423'],[C.frame,'#282928'],[C.bronze,'#35312f'],[C.glass,'#252b2c'],[C.curtain,'#3b7b74'],
+  [C.column,'#efe6d6'],[C.white,'#f3ece0'],[C.red,'#9e2331'],[C.coral,'#c4586a'],[C.emerald,'#2f8f82'],
+  [C.slate,'#7f6c8d'],[C.gravel,'#cfc2af'],[C.plinth,'#e6dbc8'],[C.plinthEdge,'#cbbca6'],
+  [C.paving,'#ebe1cf'],[C.paving2,'#f1eae0'],[C.kerb,'#f1eae0'],
+  [C.asphalt,'#8c8199'],[C.asphaltLight,'#9d93aa'],[C.roadLine,'#f3ece0'],
+  [C.turf,'#3b8578'],[C.grass,'#86bbad'],[C.grass2,'#9cc9bc'],
+  [C.trunk,'#3e3431'],[C.pine,'#2b6d65'],[C.pine2,'#3c867c'],[C.jac,'#4f988e'],[C.jac2,'#66a89e'],
+  [C.cycas,'#2b6d65'],[C.ac,'#f1eae0']].map(([a,b]) => [a, hex(b)]);
+const illusCache = new Map();
+function illus(col) {
+  const key = col[0] + ',' + col[1] + ',' + col[2];
+  let r = illusCache.get(key);
+  if (r) return r;
+  let best = null, bd = 1e9;
+  for (const p of ILLUS) {
+    const d = (p[0][0]-col[0])**2 + (p[0][1]-col[1])**2 + (p[0][2]-col[2])**2;
+    if (d < bd) { bd = d; best = p; }
+  }
+  if (bd < .03) r = col.map((v, i) => Math.min(1, Math.max(0, v + best[1][i] - best[0][i])));
+  else {
+    const l = .3*col[0] + .59*col[1] + .11*col[2];
+    r = col.map((v, i) => Math.min(1, (v*.8 + l*.2) * [1.02, .99, .95][i]));
+  }
+  illusCache.set(key, r);
+  return r;
+}
+const nVert = V.length / 10;
+const data = new Float32Array(nVert * 13);
+for (let i = 0; i < nVert; i++) {
+  for (let k = 0; k < 10; k++) data[i*13 + k] = V[i*10 + k];
+  const c2 = illus([V[i*10+6], V[i*10+7], V[i*10+8]]);
+  data[i*13+10] = c2[0]; data[i*13+11] = c2[1]; data[i*13+12] = c2[2];
+}
+const count = nVert;
 
 /* ---------- WebGL 2.0 Engine ---------- */
 const canvas = document.querySelector('canvas');
@@ -1495,24 +1543,36 @@ layout(location=0) in vec3 aP;
 layout(location=1) in vec3 aN;
 layout(location=2) in vec3 aC;
 layout(location=3) in float aM;
+layout(location=4) in vec3 aC2;
 uniform mat4 uVP;
-out vec3 vP, vN, vC;
+out vec3 vP, vN, vC, vC2;
 out float vM;
 void main() {
-  vP = aP; vN = aN; vC = aC; vM = aM;
+  vP = aP; vN = aN; vC = aC; vC2 = aC2; vM = aM;
   gl_Position = uVP * vec4(aP, 1.0);
 }`;
 
 const FS = `#version 300 es
 precision highp float;
 precision highp sampler2DShadow;
-in vec3 vP, vN, vC;
+in vec3 vP, vN, vC, vC2;
 in float vM;
-out vec4 o;
+layout(location=0) out vec4 o;
+layout(location=1) out vec4 oN;
 uniform mat4 uL;
 uniform vec3 uF, uSun;
 uniform sampler2DShadow uS;
 uniform vec3 uBg;
+uniform int uStyle;
+
+float vn(vec3 p) {
+  vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+  float a = fract(sin(dot(i, vec3(1,57,113)))*43758.5), b = fract(sin(dot(i+vec3(1,0,0), vec3(1,57,113)))*43758.5),
+  c = fract(sin(dot(i+vec3(0,1,0), vec3(1,57,113)))*43758.5), d = fract(sin(dot(i+vec3(1,1,0), vec3(1,57,113)))*43758.5),
+  e = fract(sin(dot(i+vec3(0,0,1), vec3(1,57,113)))*43758.5), g = fract(sin(dot(i+vec3(1,0,1), vec3(1,57,113)))*43758.5),
+  h = fract(sin(dot(i+vec3(0,1,1), vec3(1,57,113)))*43758.5), k = fract(sin(dot(i+vec3(1,1,1), vec3(1,57,113)))*43758.5);
+  return mix(mix(mix(a,b,f.x),mix(c,d,f.x),f.y), mix(mix(e,g,f.x),mix(h,k,f.x),f.y), f.z);
+}
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float line(float x, float p, float w) { float f = fwidth(x); float d = abs(fract(x / p + 0.5) - 0.5) * p; return 1.0 - smoothstep(w, w + f, d); }
@@ -1520,9 +1580,11 @@ float line(float x, float p, float w) { float f = fwidth(x); float d = abs(fract
 void main() {
   vec3 N = normalize(vN);
   if (dot(N, uF) < 0.0) N = -N;
-  vec3 c = vC;
+  bool ill = uStyle == 1;
+  vec3 c = ill ? vC2 : vC;
   int m = int(vM + 0.5);
   float gloss = 0.0;
+  oN = vec4(N*.5+.5, float(m)/7.);
 
   if (m == 1) { // Sillería arquitectónica ENAE
     float y = mod(vP.y, 0.8);
@@ -1561,12 +1623,78 @@ void main() {
   }
 
   float d = ndl * sh;
+  if (ill) {
+    /* Ilustración editorial: aguada, pincel seco y grano de estampación */
+    float topFace = smoothstep(.65, .95, N.y);
+    float wash = vn(vP*.16)*.65 + vn(vP*.52)*.35;
+    float streak = vn(vec3(vP.x*.35, vP.y*2.2, vP.z*.35));
+    float paint = mix(wash, streak, .35*(1.-topFace));
+    c *= .92 + .13*paint;
+    float dry = (wash - .5)*.14;
+    float tone = smoothstep(.12+dry, .29+dry, d);
+    float grad = clamp((vP.y + 4.5)/16., 0., 1.);
+    float g = (hash(floor(gl_FragCoord.xy*.85)) - .5);
+    float gs = clamp(grad + g*.42, 0., 1.);
+    vec3 shade = c*mix(vec3(.45,.42,.47), vec3(.78,.73,.74), gs);
+    vec3 col = mix(shade, c*mix(.95,1.03,gs*.6+.2), tone);
+    col = mix(col, min(c*1.05 + vec3(.025,.02,.015), vec3(1.)), topFace*tone*.7);
+    float rim = tone*(1.-tone)*4.;
+    col *= 1. - .08*rim;
+    o = vec4(col, 1.);
+    return;
+  }
   vec3 amb = mix(vec3(0.68, 0.67, 0.65), vec3(0.82, 0.83, 0.84), N.y * 0.5 + 0.5);
   vec3 lit = c * (amb + vec3(0.42, 0.40, 0.36) * d);
   if (gloss > 0.0) {
     lit += 0.06 * pow(max(dot(N, normalize(uSun + uF)), 0.0), 32.0) * sh;
   }
   o = vec4(lit, 1.0);
+}`;
+
+/* Post-proceso de la ilustración: tinta en contornos, papel con fibras y grano */
+const QVS = `#version 300 es
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}`;
+const QFS = `#version 300 es
+precision highp float;
+uniform sampler2D uC,uN,uD;uniform vec2 uPx;uniform vec3 uPaper;uniform float uOpaque,uK;
+out vec4 o;
+float h(vec2 p){return fract(sin(dot(mod(p,256.),vec2(12.9898,78.233)))*43758.5453);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){
+  vec2 fc=gl_FragCoord.xy/uK,uv=gl_FragCoord.xy*uPx;
+  vec2 w=(vec2(vn(fc*.032),vn(fc*.032+17.))-.5)*uPx*.45*uK;
+  vec2 uw=uv+w;
+  vec4 nm0=texture(uN,uw);
+  float d0=texture(uD,uw).r;vec3 n0=nm0.xyz*2.-1.;float m0=nm0.a;
+  float e=0.,ao=0.;
+  for(int i=0;i<4;i++){
+    vec2 dir=i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):vec2(0,-1);
+    vec2 sp=uw+dir*uPx*uK*.58;
+    vec4 nm=texture(uN,sp);
+    float d=texture(uD,sp).r;vec3 n=nm.xyz*2.-1.;float m=nm.a;
+    e=max(e,smoothstep(.0018,.0042,abs(d-d0)));
+    if(d<1.&&d0<1.){
+      if(m0<.78&&m<.78) e=max(e,smoothstep(.10,.22,1.-dot(n,n0))*.88);
+      e=max(e,smoothstep(.06,.12,abs(m-m0))*.68);
+    }
+    float da=texture(uD,uw+dir*uPx*uK*2.4).r;
+    if(d0<1.&&da<d0-.0008) ao+=smoothstep(.0008,.012,d0-da);
+  }
+  vec4 sc=texture(uC,uv);
+  float cover=sc.a;
+  float fib=.972+.032*vn(fc*.011)+.016*vn(fc*.08)+.008*(h(floor(fc))-.5);
+  vec3 paper=uPaper*fib;
+  vec3 col=mix(paper,sc.rgb/max(cover,1e-4),cover);
+  col*=.972+.055*(.6*vn(fc*.55)+.4*h(floor(gl_FragCoord.xy)));
+  if(cover>.5){
+    col*=mix(1.,.982+.036*vn(fc*.011),.6);
+    col*=1.-min(.12,ao*.045);
+  }
+  float ink=clamp(e,0.,1.)*(.78+.16*vn(fc*.22));
+  col=mix(col,vec3(.14,.13,.13),ink*.86);
+  float a=uOpaque>.5?1.:max(cover,ink*.86);
+  o=vec4(col*a,a);
 }`;
 
 const SVS = `#version 300 es
@@ -1594,15 +1722,18 @@ function program(vs, fs) {
 
 const P = program(VS, FS);
 const SP = program(SVS, SFS);
+const QP = program(QVS, QFS);
+const STYLE = q.get('style') === 'maqueta' ? 0 : 1;
 
 const vao = gl.createVertexArray();
 gl.bindVertexArray(vao);
 gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
 gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-for (const [i, size, off] of [[0, 3, 0], [1, 3, 12], [2, 3, 24], [3, 1, 36]]) {
+for (const [i, size, off] of [[0, 3, 0], [1, 3, 12], [2, 3, 24], [3, 1, 36], [4, 3, 40]]) {
   gl.enableVertexAttribArray(i);
-  gl.vertexAttribPointer(i, size, gl.FLOAT, false, 40, off);
+  gl.vertexAttribPointer(i, size, gl.FLOAT, false, 52, off);
 }
+const quadVAO = gl.createVertexArray();
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 function ortho(R, U, F, c, sx, sy, sz) {
@@ -1652,7 +1783,9 @@ gl.disable(gl.POLYGON_OFFSET_FILL);
 gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
 const BG = hex(BGS[BGNAME] || '#f1efea');
-const setClear = transparent => transparent ? gl.clearColor(0, 0, 0, 0) : gl.clearColor(...BG, 1);
+const PAPER = hex(BGNAME === 'dark' ? '#24211f' : '#efe7da');
+let transparentOut = false;
+const setClear = transparent => { transparentOut = transparent; transparent ? gl.clearColor(0, 0, 0, 0) : gl.clearColor(...BG, 1); };
 setClear(BGNAME === 'transparent');
 
 gl.useProgram(P);
@@ -1662,6 +1795,36 @@ gl.uniform3fv(u('uSun'), SUN);
 gl.uniform1i(u('uS'), 0);
 gl.uniform3fv(u('uBg'), BG);
 const uVP = u('uVP'), uF = u('uF');
+gl.uniform1i(u('uStyle'), STYLE);
+gl.useProgram(QP);
+const qu = n => gl.getUniformLocation(QP, n);
+gl.uniform1i(qu('uC'), 1); gl.uniform1i(qu('uN'), 2); gl.uniform1i(qu('uD'), 3); gl.uniform3fv(qu('uPaper'), PAPER);
+const uPx = qu('uPx'), uOpaque = qu('uOpaque'), uK = qu('uK');
+gl.useProgram(P);
+
+/* Destino intermedio de la ilustración: color, normales y profundidad */
+let post = null;
+function ensurePost(W, H) {
+  if (post && post.W === W && post.H === H) return post;
+  if (post) { for (const t of post.tex) gl.deleteTexture(t); gl.deleteFramebuffer(post.fb); }
+  const mk = (unit, ifmt, filter) => {
+    const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, ifmt, W, H);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return t;
+  };
+  const tc = mk(1, gl.RGBA8, gl.LINEAR), tn = mk(2, gl.RGBA8, gl.NEAREST), td = mk(3, gl.DEPTH_COMPONENT32F, gl.NEAREST);
+  gl.activeTexture(gl.TEXTURE0);
+  const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tc, 0);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, tn, 0);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, td, 0);
+  gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  post = { W, H, fb, tex: [tc, tn, td] };
+  return post;
+}
 
 /* ---------- Cámara, Vistas y Navegación ---------- */
 const ISO_TILT = Math.asin(1 / Math.sqrt(3)); // 35,264° (proyección isométrica exacta)
@@ -1720,8 +1883,9 @@ const TMIN = 0.14, TMAX = 1.55;
 const clampZ = z => Math.min(8, Math.max(0.75, z));
 let yaw = num('yaw', initP.yaw);
 let tilt = Math.min(TMAX, Math.max(TMIN, num('tilt', initP.tilt)));
-let zoom = clampZ(num('zoom', initP.zoom));
-let tx = initP.tx, tz = initP.tz;
+const NARROW = q.has('embed') && q.has('zoom') && innerWidth < 700 ? 0.62 : 1; /* en móvil el plano completo cabe en ancho */
+let zoom = clampZ(num('zoom', initP.zoom) * NARROW);
+let tx = num('tx', initP.tx), tz = num('tz', initP.tz);
 
 let tYaw = yaw, tTilt = tilt, tZoom = zoom;
 let tTx = tx, tTz = tz;
@@ -1772,12 +1936,28 @@ function draw(size) {
   const center = [tx, (my1 + my0) / (2 * cp), tz];
 
   gl.viewport(0, 0, canvas.width, canvas.height);
-  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-
   curVP = ortho(R, U, F, center, scale * 2 / w, scale * 2 / h, 1 / 130);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.useProgram(P); gl.bindVertexArray(vao); gl.enable(gl.DEPTH_TEST);
   gl.uniformMatrix4fv(uVP, false, curVP);
   gl.uniform3fv(uF, F);
-  gl.drawArrays(gl.TRIANGLES, 0, count);
+  if (STYLE === 0) {
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, count);
+  } else {
+    const pp = ensurePost(canvas.width, canvas.height);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, pp.fb);
+    gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, 0]); gl.clearBufferfv(gl.COLOR, 1, [.5, .5, 1, 0]); gl.clearBufferfv(gl.DEPTH, 0, [1]);
+    gl.drawArrays(gl.TRIANGLES, 0, count);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.disable(gl.DEPTH_TEST);
+    gl.useProgram(QP); gl.bindVertexArray(quadVAO);
+    gl.uniform2f(uPx, 1 / canvas.width, 1 / canvas.height); gl.uniform1f(uOpaque, transparentOut ? 0 : 1); gl.uniform1f(uK, d);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    setClear(transparentOut);
+    gl.bindVertexArray(vao); gl.useProgram(P); gl.enable(gl.DEPTH_TEST);
+  }
 
   updatePoiMarkers();
 }

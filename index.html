@@ -157,14 +157,15 @@ article.card.profile-tile {
 }
 
 /* Section 4: Cómo funciona (escalera del dossier, 01 abajo -> 05 arriba) */
-.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; gap: clamp(12px, 2.4vh, 24px); margin-top: var(--s-5); }
-.steps li { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: var(--s-3); align-items: start; margin-left: calc(var(--i) * 18px); }
-.steps__n { font: 400 clamp(34px, 2.6vw, 44px)/.9 var(--font-display); color: var(--accent); letter-spacing: -0.02em; }
-.steps h3 { margin: 0; font: 500 var(--t-lead)/1.2 var(--font-text); color: var(--ink); }
-.steps p { margin: 4px 0 0; font-size: var(--t-small); line-height: 1.4; color: var(--muted); max-width: 36ch; }
-.stairs { position: relative; margin: 0; aspect-ratio: 4 / 3; max-height: 100%; overflow: hidden; align-self: end; }
-.stairs__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 82%; }
-.stairs__person { position: absolute; height: 42%; width: auto; right: 7%; bottom: 52%; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.stairs { position: relative; margin: 0; width: min(100%, calc(100svh - 150px)); aspect-ratio: 1; justify-self: end; align-self: center; container-type: inline-size; }
+.stairs__scene { position: absolute; inset: 0; }
+.stairs__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stairs__person { position: absolute; left: 82%; top: 6.5%; height: 37%; width: auto; }
+.steps li { position: absolute; left: var(--x); top: var(--y); width: 28cqw; display: grid; grid-template-columns: 8.4cqw minmax(0, 1fr); column-gap: 0.8cqw; align-items: start; }
+.steps__n { font: 400 3.5cqw/1 var(--font-display); color: var(--accent); letter-spacing: -0.02em; }
+.steps h3 { margin: 0; font: 500 clamp(12px, 2.5cqw, 18px)/1.15 var(--font-text); color: var(--ink); }
+.steps p { margin: .3em 0 0; font-size: clamp(10px, 1.7cqw, 12.5px); line-height: 1.35; color: var(--muted); }
 
 /* Section 5: Apunta la fecha + Illustrated 3D Campus Map */
 .accent-word { color: var(--accent); }
@@ -175,7 +176,8 @@ article.card.profile-tile {
   position: relative;
   margin: 0;
 }
-.campus-map-card__frame { display: block; width: 100%; height: min(600px, 66vh); min-height: 420px; border: 0; background: transparent; color-scheme: normal; }
+.campus-map-card { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, #000 0, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, #000 0, #000 88%, transparent 100%); mask-composite: intersect; }
+.campus-map-card__frame { display: block; width: 100%; height: min(600px, 68vh); min-height: 420px; border: 0; background: transparent; color-scheme: normal; }
 .campus-map-card__shield {
   position: absolute; inset: 0; z-index: 2; border: 0; padding: 0; cursor: pointer;
   background: transparent; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 72px;
@@ -421,7 +423,7 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 .poster__card--3 { --c: var(--accent); left: 32%; bottom: 0; }
 
 @media (max-width: 1023px) {
-  .stairs { margin-top: var(--s-5); }
+  .stairs { justify-self: center; width: min(100%, 680px); }
   main > .hero.poster-hero { height: auto; min-height: 100svh; }
   .poster { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); align-items: start; }
   .poster__title { --fs: clamp(40px, 7vw, 64px); }
@@ -463,10 +465,13 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 }
 @media (max-width: 639px) {
   :root { --hpadb: 64px; }
-  .steps { flex-direction: column; }
-  .steps li { margin-left: 0; grid-template-columns: 70px minmax(0, 1fr); }
+  .stairs { aspect-ratio: auto; container-type: normal; width: 100%; }
+  .stairs__scene { position: relative; inset: auto; aspect-ratio: 1; }
+  .steps { margin-top: var(--s-4); display: grid; gap: var(--s-3); }
+  .steps li { position: static; width: auto; grid-template-columns: 70px minmax(0, 1fr); }
   .steps__n { font-size: 30px; }
-  .stairs { margin-top: var(--s-5); }
+  .steps h3 { font-size: var(--t-lead); }
+  .steps p { font-size: var(--t-small); max-width: none; }
       .develop { height: 700px; aspect-ratio: auto; }
   .seal-panel img { height: 120px; }
   #participacion .section-head { margin-bottom: var(--s-2); }
@@ -653,30 +658,32 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
   <!-- 4. PROCESO ("Cómo funciona" del dossier: estático, una pantalla) -->
   <section class="section ground-surface" id="proceso" style="--h: 1" aria-labelledby="proceso-h">
     <div class="wrap grid grid--top">
-      <div class="span-5 steps-col">
+      <div class="span-4 steps-col">
         <div class="section-head">
           <h2 id="proceso-h">Cómo funciona el <span class="accent-word">encuentro</span>.</h2>
           <p>Cinco pasos, de lo que necesita tu empresa a la entrevista cara a cara.</p>
         </div>
+      </div>
+      <div class="stairs span-8 start-5">
+        <div class="stairs__scene" aria-hidden="true">
+          <img class="stairs__art" src="assets/img/escalera.svg" width="602" height="602" alt="" loading="lazy">
+          <img class="stairs__person" src="assets/img/persona-escalera.png" width="173" height="504" alt="" loading="lazy">
+        </div>
         <ol class="steps">
-          <li style="--i: 0"><span class="steps__n" aria-hidden="true">01</span><div><h3>Conocemos tus necesidades</h3><p>Qué perfiles buscas y para qué áreas.</p></div></li>
-          <li style="--i: 1"><span class="steps__n" aria-hidden="true">02</span><div><h3>Abrimos la convocatoria</h3><p>Dirigida a los perfiles que encajan contigo.</p></div></li>
-          <li style="--i: 2"><span class="steps__n" aria-hidden="true">03</span><div><h3>Seleccionamos el talento</h3><p>ENAE valida cada inscripción de forma individual.</p></div></li>
-          <li style="--i: 3"><span class="steps__n" aria-hidden="true">04</span><div><h3>Detectamos competencias</h3><p>Cruzamos competencias y vacantes reales antes de la jornada.</p></div></li>
-          <li style="--i: 4"><span class="steps__n" aria-hidden="true">05</span><div><h3>Conectamos y seguimos</h3><p>Speed Job Dating el 3 de marzo y seguimiento posterior.</p></div></li>
+          <li style="--x: 9%; --y: 66.5%"><span class="steps__n" aria-hidden="true">01</span><div><h3>Conocemos tus necesidades</h3><p>Qué perfiles buscas y para qué áreas.</p></div></li>
+          <li style="--x: 19.5%; --y: 54%"><span class="steps__n" aria-hidden="true">02</span><div><h3>Abrimos la convocatoria</h3><p>Dirigida a los perfiles que encajan contigo.</p></div></li>
+          <li style="--x: 27%; --y: 42.5%"><span class="steps__n" aria-hidden="true">03</span><div><h3>Seleccionamos el talento</h3><p>ENAE valida cada inscripción de forma individual.</p></div></li>
+          <li style="--x: 34.5%; --y: 30.5%"><span class="steps__n" aria-hidden="true">04</span><div><h3>Detectamos competencias</h3><p>Cruzamos competencias y vacantes reales antes de la jornada.</p></div></li>
+          <li style="--x: 43%; --y: 19%"><span class="steps__n" aria-hidden="true">05</span><div><h3>Conectamos y seguimos</h3><p>Speed Job Dating el 3 de marzo y seguimiento posterior.</p></div></li>
         </ol>
       </div>
-      <figure class="stairs span-7 start-6" aria-hidden="true">
-        <img class="stairs__bg" src="assets/img/pattern-b.svg" width="595" height="842" alt="" loading="lazy">
-        <img class="stairs__person" src="assets/img/fig16.webp" width="159" height="496" alt="" loading="lazy">
-      </figure>
     </div>
   </section>
 
   <!-- 5. APUNTA LA FECHA + PLANO ILUSTRADO DEL CAMPUS -->
   <section class="section" id="fecha" style="--h: 1; --hm: 1" aria-labelledby="fecha-h">
     <div class="wrap grid grid--center">
-      <div class="span-6">
+      <div class="span-5">
         <div class="section-head">
           <h2 id="fecha-h">Apunta la <span class="accent-word">fecha</span> del encuentro.</h2>
           <p>Ubicación del Edificio ENAE en el Campus Universitario de Espinardo y claves de la jornada presencial.</p>
@@ -689,8 +696,8 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
         </ul>
         <a class="btn btn--secondary fecha__route" href="https://www.google.com/maps/dir/?api=1&amp;destination=ENAE+Business+School+Campus+de+Espinardo+Murcia" target="_blank" rel="noopener">Cómo llegar al Edificio ENAE<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <figure class="campus-map-card span-6 start-7" data-map>
-        <iframe class="campus-map-card__frame" src="assets/mapa-3d/index.html?embed=1&amp;bg=transparent&amp;view=general&amp;zoom=1.1" title="Mapa 3D interactivo del Campus de Espinardo con la ubicación del Edificio ENAE" loading="lazy" tabindex="-1"></iframe>
+      <figure class="campus-map-card span-7 start-6" data-map>
+        <iframe class="campus-map-card__frame" src="assets/mapa-3d/index.html?embed=1&amp;bg=transparent&amp;view=general&amp;zoom=2.2&amp;tx=-9" title="Mapa 3D interactivo del Campus de Espinardo con la ubicación del Edificio ENAE" loading="lazy" tabindex="-1"></iframe>
         <button class="campus-map-card__shield" type="button" data-map-on aria-label="Activar el mapa 3D interactivo del campus">
           <span class="campus-map-card__hint"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2 4.8v6.4l6 3.3 6-3.3V4.8z"/><path d="M2 4.8 8 8l6-3.2M8 8v6.5"/></svg>Explorar el mapa 3D</span>
         </button>
