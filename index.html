@@ -405,7 +405,8 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 
 /* closing: the same countdown as the hero, one line of context and two text links (no big button) */
 /* the close now holds countdown + links: rows size to content (the generic 1fr row let it spill over the links) */
-footer.closing#contact > .wrap { grid-template-rows: auto auto; align-content: space-between; }
+footer.closing#contact > .wrap { grid-template-rows: auto auto; align-content: space-between; height: auto; }
+footer.closing#contact .closing__cta { min-height: auto; }
 .closing__count { display: grid; justify-items: start; gap: var(--s-3); margin-top: var(--s-5); }
 .closing__count .countdown { --cd-fs: clamp(32px, 4.2vw, 48px); }
 .closing__note { margin: 0; font: 600 13px/1.3 var(--font-text); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
