@@ -45,6 +45,13 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Ronzino';
+  src: url('assets/fonts/Ronzino-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --p-bg: #e3dcd1;
@@ -158,17 +165,39 @@ article.card.profile-tile {
 
 /* Section 4: Cómo funciona (escalera del dossier, 01 abajo -> 05 arriba) */
 .steps { list-style: none; margin: 0; padding: 0; }
-.stairs { position: relative; grid-row: 1; grid-column: 1 / -1; margin: 0; width: 100%; aspect-ratio: 1; container-type: inline-size; }
-main > #proceso.section { height: auto; min-height: 100svh; }
-main > #proceso.section > .wrap { height: auto; }
-#proceso .steps-col { grid-row: 1; grid-column: 1 / span 5; position: relative; z-index: 2; }
-.stairs__scene { position: absolute; inset: 0; }
+/* stacked (phone + tablet): title, the five steps, then the clean stair (no dots, no dashes) */
+.stairs { position: relative; margin: var(--s-5) 0 0; display: flex; flex-direction: column; }
+.stairs__scene { order: 2; position: relative; aspect-ratio: 1; margin-top: var(--s-5); }
 .stairs__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .stairs__person { position: absolute; left: 82%; top: 6.5%; height: 37%; width: auto; }
-.steps li { position: absolute; left: var(--x); top: var(--y); width: 28cqw; display: grid; grid-template-columns: 9.6cqw minmax(0, 1fr); column-gap: 1cqw; align-items: start; }
-.steps__n { font: 400 4.2cqw/.9 var(--font-display); color: var(--accent); letter-spacing: -0.02em; }
-.steps h3 { margin: 0; font: 600 clamp(12px, 2.1cqw, 30px)/1.15 var(--font-text); color: var(--ink); }
-.steps p { margin: .3em 0 0; max-width: 19cqw; font-size: clamp(10px, 1.4cqw, 20px); line-height: 1.35; color: var(--muted); }
+.stairs__shadow { position: absolute; left: 80.8%; top: 40.2%; width: 13.4%; height: 4.2%; border-radius: 50%; background: #000; opacity: .4; filter: blur(10px); }
+.steps { order: 1; display: grid; gap: var(--s-3); }
+.steps li { display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: start; }
+.steps__n { font: 400 30px/.94 var(--font-display); color: var(--accent); letter-spacing: -0.02em; }
+.steps h3 { margin: 0; font: 600 var(--t-lead)/1.15 var(--font-text); color: var(--ink); }
+.steps h3 br { display: none; }
+.steps p { margin: .3em 0 0; font-size: var(--t-small); line-height: 1.35; color: var(--muted); }
+/* desktop: the Figma frame (1920x1080) as a full-bleed 16:9 stage; every position is the frame's, in % */
+@media (min-width: 1024px) {
+  main > #proceso.section { height: auto; min-height: 0; padding: 0; overflow: clip; }
+  main > #proceso.section > .wrap { height: auto; }
+  main > #proceso.section > .wrap { position: relative; }
+  /* the title sits where the frame puts it (116, 112 of 1920), measured from the stage, not the wrap */
+  #proceso .steps-col { position: absolute; z-index: 2; left: calc(50% - min(50vw, 960px) + min(100vw, 1920px) * 116 / 1920); top: max(calc(var(--nav) + 20px), min(100vw, 1920px) * 112 / 1920); width: min(33vw, 640px); }
+  #proceso .section-head h2 { font-size: min(3.14vw, 60px); line-height: .94; }
+  #proceso .section-head p { margin-top: min(1.8vw, 34px); max-width: min(27vw, 517px); font-size: min(1.53vw, 29px); line-height: 1.1; color: var(--ink); }
+  .stairs { grid-row: 1; grid-column: 1 / -1; display: block; margin: 0 0 0 calc(50% - min(50vw, 960px)); width: min(100vw, 1920px); aspect-ratio: 16 / 9; container-type: inline-size; }
+  .stairs__scene { position: absolute; inset: 0; margin: 0; aspect-ratio: auto; }
+  .stairs__person { left: 70.05%; top: 7.48%; height: 39.72%; }
+  .stairs__shadow { left: 69.3%; top: 43.7%; width: 8.07%; height: 4.54%; filter: blur(.9cqw); }
+  .steps { position: absolute; inset: 0; display: block; }
+  .steps li { position: absolute; left: var(--x); top: var(--y); display: block; }
+  .steps li > div { position: absolute; left: var(--dx); top: var(--dy); width: max-content; }
+  .steps__n { display: block; font-size: 3.7cqw; }
+  .steps h3 { font: 600 clamp(14px, 1.42cqw, 28px)/1 var(--font-text); }
+  .steps h3 br { display: inline; }
+  .steps p { margin-top: .3cqw; width: var(--w); font-size: clamp(12px, .98cqw, 19px); line-height: 1.05; color: var(--ink); }
+}
 
 /* Section 5: Apunta la fecha + Illustrated 3D Campus Map */
 .accent-word { color: var(--accent); }
@@ -228,35 +257,26 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
   object-fit: cover;
 }
 
-/* Section 6: Open FAQ 2-column editorial grid (no full-width top rule) */
-.faq-cols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--gutter);
-  row-gap: var(--s-5);
-}
-.faq__item {
-  display: grid;
-  gap: var(--s-2);
-  align-content: start;
-  padding-bottom: var(--s-4);
-  border-bottom: 1px solid var(--line);
-}
-.faq__item h3 {
-  font-family: var(--font-text);
-  font-weight: 500;
-  font-size: var(--t-lead);
-  line-height: 1.3;
-  margin: 0;
-  color: var(--ink);
-}
-.faq__item p {
-  margin: 0;
-  color: var(--ink);
-  font-size: var(--t-body);
-  line-height: 1.5;
-  max-width: 52ch;
-}
+/* Section 6: FAQ as an accordion (native <details>, one open at a time), head left, list right */
+#faq .faq-head { grid-column: 1 / span 4; }
+.faq-list { grid-column: 6 / span 7; border-top: 1px solid var(--line-strong, var(--line)); }
+.faq__item { border-bottom: 1px solid var(--line-strong, var(--line)); }
+.faq__item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-4) 0; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item h3 { margin: 0; font: 500 var(--t-lead)/1.3 var(--font-text); color: var(--ink); transition: color .2s; }
+.faq__item summary:hover h3, .faq__item[open] h3 { color: var(--accent); }
+.faq__item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.faq__icon { position: relative; flex: none; width: 36px; height: 36px; border: 1px solid var(--line-strong, var(--line)); border-radius: 50%; transition: background .2s, border-color .2s, transform .3s; }
+.faq__icon::before, .faq__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); transition: transform .3s, background .2s; }
+.faq__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq__item[open] .faq__icon { background: var(--accent); border-color: var(--accent); transform: rotate(180deg); }
+.faq__item[open] .faq__icon::before { background: #f7f4ee; }
+.faq__item[open] .faq__icon::after { background: #f7f4ee; transform: translate(-50%, -50%) rotate(0deg); }
+.faq__item p { margin: 0; padding: 0 calc(36px + var(--s-3)) var(--s-5) 0; color: var(--muted); font-size: var(--t-body); line-height: 1.55; max-width: 60ch; }
+.faq__item::details-content { block-size: 0; overflow: clip; transition: block-size .35s ease, content-visibility .35s allow-discrete; }
+.faq__item[open]::details-content { block-size: auto; }
+:root { interpolate-size: allow-keywords; }
+@media (prefers-reduced-motion: reduce) { .faq__item::details-content, .faq__icon, .faq__icon::before, .faq__icon::after { transition: none; } }
 
 /* Section 7: Registration & direct contact */
 .booking-right { display: grid; gap: var(--s-3); align-content: start; }
@@ -366,81 +386,112 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 .reg-form__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); }
 .reg-form__foot .btn { min-width: 210px; }
 
-/* HERO = portada del dossier: papel beige, rótulo verde, "Day 27" con contorno, fecha burdeos,
-   círculo rosa detrás del campus isométrico y tres tarjetas 01/02/03 */
+/* HERO = the Figma hero frame (1544x870): green label, "Day 27" outlined, burgundy date box, the
+   Figma campus (circle, building, people, dashed links) and three tilted cards. On a desktop the
+   whole frame is one stage scaled to the screen; 1u = one Figma pixel. */
 .poster-hero {
-  --teal: #4e9384; --lilac: #7d7896;
+  --teal: #319686; --lilac: #7e7e98; --card-ink: #1e1e1e;
   background:
-    radial-gradient(60% 55% at 82% 46%, rgba(214, 150, 150, .26), transparent 70%),
-    radial-gradient(45% 40% at 10% 90%, rgba(255, 255, 255, .35), transparent 70%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .16 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    #e5ddd2;
+    #e3ddd1;
   overflow: hidden;
 }
-.poster { height: 100%; display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: var(--gutter); align-items: center; }
-.poster__copy { display: grid; justify-items: start; gap: clamp(14px, 2.4vh, 26px); }
+.poster__copy { display: grid; justify-items: start; gap: var(--s-4); }
 .poster__copy > * { margin: 0; }
-.poster__label {
-  background: var(--teal); color: #f7f4ee; text-transform: uppercase;
-  font: 500 clamp(15px, 1.25vw, 21px)/1.15 var(--font-text); letter-spacing: .01em;
-  padding: .7em 1em;
-}
-.poster__title { --fs: clamp(38px, min(4.6vw, 8.4vh), 76px); position: relative; display: inline-block; padding-bottom: calc(var(--fs) * .3); }
-.poster-hero h1 { font-family: var(--font-display); font-size: var(--fs); line-height: .98; letter-spacing: -0.02em; margin: 0; color: var(--ink); text-wrap: nowrap; }
+.poster__label { background: var(--teal); color: #fff; text-transform: uppercase; font: 500 clamp(17px, 4.6vw, 24px)/1.12 var(--font-text); padding: .5em .55em; }
+.poster__title { --fs: clamp(34px, 11vw, 64px); position: relative; }
+.poster-hero h1 { font-family: var(--font-display); font-size: var(--fs); line-height: 1.04; letter-spacing: -0.01em; margin: 0; color: var(--ink); text-wrap: nowrap; }
 .poster__l1, .poster__l2 { display: block; }
 .poster__l2 { color: var(--accent); }
-.poster__27 { color: transparent; -webkit-text-stroke: clamp(1.5px, .16vw, 2.5px) var(--accent); margin-left: .12em; }
-.poster__date {
-  position: absolute; left: calc(var(--fs) * 4.9); top: calc(var(--fs) * 1.06);
-  display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: center;
-  background: var(--accent); color: #f7f4ee; padding: 8px 14px 10px;
-}
-.poster__day { font: 500 clamp(32px, 3.2vw, 50px)/1 var(--font-text); letter-spacing: -0.02em; }
-.poster__month { font: 500 clamp(13px, 1vw, 17px)/1.1 var(--font-text); text-transform: uppercase; }
-.poster__place { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; white-space: nowrap; }
-.poster__place svg { width: 12px; height: 12px; flex: none; }
-.poster__tagline { font: 400 clamp(20px, 1.9vw, 30px)/1.2 var(--font-text); color: var(--ink); letter-spacing: -0.01em; }
-.poster__swash { position: relative; color: var(--accent); white-space: nowrap; }
-.poster__swash svg { position: absolute; left: -2%; bottom: -.32em; width: 104%; height: .4em; color: var(--accent); }
+.poster__27 { color: transparent; -webkit-text-stroke: max(1.5px, calc(var(--fs) * .028)) var(--accent); margin-left: .14em; }
+.poster__date { display: inline-grid; grid-template-columns: auto auto; column-gap: .3em; align-items: center; margin-top: var(--s-3); background: var(--accent); color: #fff; padding: .28em .4em .32em; font-size: 16px; box-shadow: .18em .18em 0 #6c1b24; }
+.poster__day { font: 700 3.2em/.9 var(--font-text); letter-spacing: -0.03em; }
+.poster__month { font: 700 1.36em/1 var(--font-text); text-transform: uppercase; }
+.poster__place { grid-column: 1 / -1; display: flex; align-items: center; gap: .4em; margin-top: .45em; padding-top: .45em; border-top: 1px solid rgba(255, 255, 255, .55); font-size: .75em; white-space: nowrap; }
+.poster__place svg { width: 1.05em; height: 1.05em; flex: none; }
+.poster__tagline { font: 500 clamp(24px, 6.4vw, 38px)/1 var(--font-text); color: var(--ink); letter-spacing: -0.02em; }
+.poster__swash { position: relative; white-space: nowrap; }
+.poster__swash em { font-style: normal; color: var(--accent); }
+.poster__swash svg { position: absolute; left: -1%; bottom: -.36em; width: 104%; height: .42em; color: var(--accent); overflow: visible; }
 .poster__limit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
-.poster__badge { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #f7f4ee; font: 400 clamp(13px, 1vw, 16px)/1 var(--font-display); text-transform: uppercase; padding: 10px 16px; letter-spacing: .01em; }
-.poster__sq { width: 10px; height: 10px; background: var(--accent); flex: none; }
+.poster__badge { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #f7f4ee; font: 400 14px/1 var(--font-display); text-transform: uppercase; padding: 9px 14px; letter-spacing: .01em; }
+.poster__sq { width: 9px; height: 9px; background: var(--accent); flex: none; }
 .poster__count { font-size: var(--t-small); font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
-.poster__copy > .btn-row { margin-top: 4px; }
 
-.poster__art { position: relative; height: 100%; min-height: 0; display: grid; place-items: center; }
-.poster__circle { position: absolute; width: min(92%, 86vh); aspect-ratio: 1; border-radius: 50%; right: -4%; top: 50%; transform: translateY(-54%); background: radial-gradient(circle at 40% 35%, #e9c4c2, #dba7a6); opacity: .85; }
-.poster__img { position: relative; width: 100%; max-height: 100%; object-fit: contain; }
-.poster__cards { list-style: none; margin: 0; padding: 0; }
-.poster__card {
-  position: absolute; width: clamp(150px, 13vw, 200px); display: grid; gap: 6px;
-  background: #f7f4ee; padding: 14px 16px 16px; box-shadow: 0 14px 30px rgba(32, 34, 33, .14);
-  font-size: 13px; line-height: 1.35; color: var(--ink);
+/* the art: the Figma frame from (60,150) to (1570,1475) as one picture; the cards on top, placed in
+   the same frame's numbers (% of that box) */
+.poster__art { position: relative; margin-top: var(--s-6); }
+.poster__img { display: block; width: 100%; height: auto; }
+.poster__cards { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: grid; gap: var(--s-3); }
+.poster__card { --c: var(--teal); container-type: inline-size; background: #f8f8f8; box-shadow: 0 4px 30px rgba(0, 0, 0, .18); color: var(--card-ink); }
+.poster__card-in { --k: min(calc(100cqw / 290), .8px); display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: calc(18.8 * var(--k)); padding: calc(30 * var(--k)) calc(24.9 * var(--k)) calc(32 * var(--k)); }
+.poster__ico { width: calc(61.5 * var(--k)); aspect-ratio: 1; background: var(--c); display: grid; place-items: center; }
+.poster__ico svg { width: 60%; height: 60%; }
+.poster__ico--2 svg { width: 66%; height: 66%; }
+.poster__ico--3 svg { width: 75%; height: 75%; }
+.poster__num { font: 700 calc(47.4 * var(--k))/.94 var(--font-text); color: var(--c); }
+.poster__card strong { grid-column: 1 / -1; margin-top: calc(22.7 * var(--k)); font: 700 calc(33.9 * var(--k))/.94 var(--font-text); letter-spacing: -0.01em; }
+.poster__card span.poster__desc { grid-column: 1 / -1; margin-top: calc(25.6 * var(--k)); font: 400 calc(23.4 * var(--k))/.98 var(--font-text); }
+.poster__card--2 { --c: var(--lilac); }
+.poster__card--3 { --c: var(--accent); }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .poster__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .poster__label { font-size: 26px; }
+  .poster__title { --fs: 76px; }
+  .poster__tagline { font-size: 40px; }
+  .poster__art { width: min(100%, 720px); justify-self: center; }
 }
-.poster__card strong { font-weight: 500; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.15; }
-.poster__num { display: flex; align-items: center; gap: 10px; font: 400 18px/1 var(--font-display); color: var(--c); }
-.poster__ico { width: 28px; height: 28px; display: grid; place-items: center; background: var(--c); }
-.poster__ico svg { width: 16px; height: 16px; fill: none; stroke: #f7f4ee; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-.poster__card--1 { --c: var(--teal); left: -2%; top: 52%; }
-.poster__card--2 { --c: var(--lilac); right: 0; top: 4%; }
-.poster__card--3 { --c: var(--accent); left: 32%; bottom: 0; }
-
 @media (max-width: 1023px) {
-  .stairs { justify-self: center; width: min(100%, 680px); }
+  .stairs__scene { width: min(100%, 680px); align-self: center; }
   main > .hero.poster-hero { height: auto; min-height: 100svh; }
-  .poster { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); align-items: start; }
-  .poster__title { --fs: clamp(40px, 7vw, 64px); }
-  .poster__art { height: auto; }
-  .poster__circle { width: 88%; right: 0; top: 46%; }
-  .poster__img { max-width: 560px; }
-  .poster__cards { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); width: 100%; margin-top: var(--s-4); }
-  .poster__card { position: static; width: auto; }
+  .poster { display: grid; }
+  .poster__card strong br, .poster__card .poster__desc br { display: none; }
 }
-@media (max-width: 639px) {
-  .poster__title { --fs: clamp(34px, 11vw, 46px); }
-  .poster__title { padding-bottom: 0; }
-  .poster__date { position: static; margin-top: var(--s-3); display: inline-grid; }
-  .poster__cards { grid-template-columns: minmax(0, 1fr); }
+
+@media (min-width: 1024px) {
+  main > .hero.poster-hero { padding: var(--nav) 0 0; display: grid; place-items: center; }
+  .poster-hero > .wrap { width: 100%; max-width: none; padding: 0; height: auto; display: flex; justify-content: center; }
+  /* the stage: the reference frame (1544x870) scaled to the screen under the header; 1u = 1 px of it */
+  .poster { --u: calc(100cqw / 1544); position: relative; display: block; width: min(100vw, (100svh - var(--nav)) * 1544 / 870); aspect-ratio: 1544 / 870; container-type: inline-size; }
+  .poster__copy { position: absolute; inset: 0; z-index: 2; display: block; pointer-events: none; }
+  .poster__copy > * { position: absolute; pointer-events: auto; }
+  .poster__label { left: calc(88 * var(--u)); top: calc(118 * var(--u)); width: calc(581 * var(--u)); box-sizing: border-box; font: 500 calc(44.8 * var(--u)) / calc(46.5 * var(--u)) var(--font-text); padding: calc(30 * var(--u)) 0 calc(14 * var(--u)) calc(20.5 * var(--u)); }
+  .poster__title { position: static; }
+  .poster-hero h1 { position: absolute; left: calc(93.9 * var(--u)); top: calc(267.9 * var(--u)); font-size: calc(70.9 * var(--u)); line-height: calc(78.5 * var(--u)); letter-spacing: 0; }
+  .poster__27 { margin-left: .12em; -webkit-text-stroke-width: calc(2.4 * var(--u)); }
+  .poster__date { position: absolute; display: block; left: calc(466 * var(--u)); top: calc(353 * var(--u)); width: calc(202 * var(--u)); height: calc(83 * var(--u)); margin: 0; padding: 0; font-size: var(--u); box-shadow: calc(2 * var(--u)) calc(2 * var(--u)) 0 #33302b; }
+  .poster__date > span { position: absolute; line-height: 1; white-space: nowrap; }
+  .poster__day { left: calc(16.8 * var(--u)); top: calc(.4 * var(--u)); font-size: calc(51.9 * var(--u)); letter-spacing: 0; }
+  .poster__month { left: calc(79 * var(--u)); top: calc(5.2 * var(--u)); font-size: calc(20 * var(--u)); line-height: calc(22 * var(--u)) !important; }
+  .poster__place { left: calc(18 * var(--u)); right: calc(16 * var(--u)); top: calc(52 * var(--u)); margin: 0; padding-top: calc(9 * var(--u)); gap: calc(4 * var(--u)); border-top-width: max(1px, var(--u)); font: 500 calc(10.2 * var(--u)) / 1 var(--font-text); }
+  .poster__place svg { width: calc(11 * var(--u)); height: calc(11 * var(--u)); }
+  .poster__tagline { left: calc(96.3 * var(--u)); top: calc(468.7 * var(--u)); font: 700 calc(38 * var(--u)) / calc(37 * var(--u)) var(--font-text); letter-spacing: 0; }
+  .poster__swash svg { left: -1.5%; width: 111%; bottom: -.59em; height: .63em; }
+  .poster__limit { left: calc(96 * var(--u)); top: calc(598 * var(--u)); }
+  .poster-hero .btn-row { left: calc(96 * var(--u)); top: calc(650 * var(--u)); }
+  .poster__limit { gap: calc(16 * var(--u)); }
+  .poster__badge { gap: calc(10 * var(--u)); padding: calc(10 * var(--u)) calc(15 * var(--u)); font-size: calc(15 * var(--u)); }
+  .poster__sq { width: calc(9 * var(--u)); height: calc(9 * var(--u)); }
+  .poster__count { font-size: calc(15 * var(--u)); }
+  .poster-hero .btn-row { gap: calc(16 * var(--u)); }
+  .poster-hero .btn-row .btn { height: calc(50 * var(--u)); padding: 0 calc(24 * var(--u)); gap: calc(9 * var(--u)); font-size: calc(17 * var(--u)); }
+  /* the art at the place the reference puts it (471, -55), 1080 wide */
+  .poster__art { position: absolute; margin: 0; left: calc(471 * var(--u)); top: calc(-55 * var(--u)); width: calc(1080 * var(--u)); aspect-ratio: 1510 / 1325; }
+  .poster__img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .poster__cards { position: absolute; inset: 0; margin: 0; display: block; }
+  .poster__card { position: absolute; left: var(--x); top: var(--y); width: 19.205%; aspect-ratio: 1; transform-origin: 0 0; transform: rotate(var(--r)); box-shadow: 0 calc(4 * 100cqw / 290) calc(30 * 100cqw / 290) rgba(0, 0, 0, .25); }
+  .poster__card-in { --k: calc(100cqw / 290); position: absolute; inset: 0; display: block; padding: 0; }
+  .poster__card-in > * { position: absolute; margin: 0 !important; white-space: nowrap; }
+  .poster__ico { left: calc(24.9 * var(--k)); top: calc(30 * var(--k)); }
+  .poster__ico svg { position: absolute; left: calc(13 * var(--k)); top: calc(13 * var(--k)); width: calc(35.1 * var(--k)); height: calc(35.1 * var(--k)); }
+  .poster__ico--2 svg { left: calc(10.6 * var(--k)); top: calc(10.6 * var(--k)); width: calc(40.4 * var(--k)); height: calc(40.4 * var(--k)); }
+  .poster__ico--3 svg { left: calc(7.7 * var(--k)); top: calc(7.7 * var(--k)); width: calc(46.1 * var(--k)); height: calc(46.1 * var(--k)); }
+  .poster__num { left: calc(105.2 * var(--k)); top: calc(38.7 * var(--k)); line-height: .94; }
+  .poster__card strong { left: calc(24.9 * var(--k)); top: calc(114.2 * var(--k)); line-height: .94; letter-spacing: 0; }
+  .poster__card span.poster__desc { left: calc(24.9 * var(--k)); top: calc(203.5 * var(--k)); line-height: .94; }
+  .poster__card--1 { --x: 1.788%; --y: 58.22%; --r: -16.29deg; }
+  .poster__card--3 { --x: 42.09%; --y: 66.26%; --r: 7.24deg; }
+  .poster__card--2 { --x: 66.01%; --y: 12.38%; --r: 14.14deg; }
 }
 
 
@@ -453,7 +504,8 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 @media (max-width: 1023px) {
   .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-5); }
   .sectors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .faq-cols { grid-template-columns: 1fr; row-gap: var(--s-4); }
+  #faq .faq-head, .faq-list { grid-column: 1 / -1; }
+  .faq-list { margin-top: var(--s-5); }
   .contact-card { margin-top: var(--s-4); }
   .campus-map-card { margin-top: var(--s-4); }
   .campus-panel img { height: 240px; }
@@ -468,14 +520,6 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 }
 @media (max-width: 639px) {
   :root { --hpadb: 64px; }
-  #proceso .steps-col, .stairs { grid-row: auto; grid-column: 1 / -1; }
-  .stairs { aspect-ratio: auto; container-type: normal; width: 100%; display: flex; flex-direction: column; }
-  .stairs__scene { order: 2; position: relative; inset: auto; aspect-ratio: 1; margin-top: var(--s-5); }
-  .steps { order: 1; margin-top: var(--s-4); display: grid; gap: var(--s-3); }
-  .steps li { position: static; width: auto; grid-template-columns: 70px minmax(0, 1fr); }
-  .steps__n { font-size: 30px; }
-  .steps h3 { font-size: var(--t-lead); }
-  .steps p { font-size: var(--t-small); max-width: none; }
       .develop { height: 700px; aspect-ratio: auto; }
   .seal-panel img { height: 120px; }
   #participacion .section-head { margin-bottom: var(--s-2); }
@@ -487,8 +531,6 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
   article.card.profile-tile { padding: var(--s-3); gap: var(--s-2); }
   .profile-tile__art { height: 164px; }
   .profile-tile__art img { height: 142px; }
-  .faq-cols { row-gap: var(--s-8); }
-  .faq__item { gap: var(--s-3); padding-bottom: 56px; }
   .form-row2 { grid-template-columns: 1fr; }
   .reg-form__foot .btn { width: 100%; }
 }
@@ -555,12 +597,12 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
     <div class="wrap">
       <div class="hero-text poster">
         <div class="poster__copy">
-          <p class="poster__label">Encuentro de <br>empleabilidad ENAE</p>
+          <p class="poster__label">Encuentro de <br>empleabilidad de ENAE</p>
           <div class="poster__title">
             <h1 id="hero-h" data-enter-whole><span class="poster__l1">Future Jobs</span> <span class="poster__l2">Day <span class="poster__27">27</span></span></h1>
-            <p class="poster__date"><span class="poster__day">14</span><span class="poster__month">Abril <br>2027</span><span class="poster__place"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11s4-3.6 4-6.4A4 4 0 0 0 2 4.6C2 7.4 6 11 6 11Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="4.7" r="1.4" fill="currentColor"/></svg>Edificio ENAE · Campus de Espinardo</span></p>
+            <p class="poster__date"><span class="poster__day">14</span><span class="poster__month">Abril <br>2027</span><span class="poster__place"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11s4-3.6 4-6.4A4 4 0 0 0 2 4.6C2 7.4 6 11 6 11Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="4.7" r="1.4" fill="currentColor"/></svg>Campus de Espinardo, Murcia</span></p>
           </div>
-          <p class="poster__tagline">El lugar donde <br>el talento <span class="poster__swash">se encuentra.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C50 3 120 2 198 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></p>
+          <p class="poster__tagline">El lugar donde el <br>talento <span class="poster__swash">se <em>encuentra.</em><svg viewBox="0 0 250 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 21C50 12 110 5 160 3.5S230 2 247 3.2" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></span></p>
           <p class="poster__limit"><span class="poster__badge"><span class="poster__sq" aria-hidden="true"></span>Plazas limitadas</span><span class="poster__count" id="countdown-days">14 abr 2027</span></p>
           <div class="btn-row">
             <a class="btn btn--primary" href="#signup" data-pick="empresa">Reservar plaza<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -568,12 +610,11 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
           </div>
         </div>
         <div class="poster__art">
-          <span class="poster__circle" aria-hidden="true"></span>
-          <img class="poster__img" src="assets/img/campus.webp" width="1000" height="879" alt="Ilustración isométrica del Edificio ENAE en el Campus de Espinardo rodeado de escaleras por las que suben profesionales" fetchpriority="high">
+          <img class="poster__img" src="assets/img/hero-campus.webp" srcset="assets/img/hero-campus-1100.webp 1100w, assets/img/hero-campus.webp 2200w" sizes="(min-width: 1024px) 70vw, 100vw" width="2200" height="1931" alt="Ilustración isométrica del Edificio ENAE en el Campus de Espinardo, con escaleras por las que suben y se encuentran profesionales" fetchpriority="high">
           <ul class="poster__cards">
-            <li class="poster__card poster__card--1"><span class="poster__num"><span class="poster__ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="6" cy="5.5" r="2.2"/><path d="M2 13c.4-2.4 2-3.6 4-3.6s3.6 1.2 4 3.6"/><circle cx="11" cy="6" r="1.8"/><path d="M11 9.6c1.6 0 2.7 1 3 3"/></svg></span>01</span><strong>Talento seleccionado</strong><span>Formación, experiencia y proyección.</span></li>
-            <li class="poster__card poster__card--2"><span class="poster__num"><span class="poster__ico" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="3" y="2.5" width="10" height="11" rx=".5"/><path d="M6 5.5h1M9 5.5h1M6 8h1M9 8h1M7 13.5v-2.5h2v2.5"/></svg></span>02</span><strong>Empresas referentes</strong><span>Necesidades reales de talento.</span></li>
-            <li class="poster__card poster__card--3"><span class="poster__num"><span class="poster__ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2.2-2.2a2.6 2.6 0 0 0-3.7-3.7l-.8.8"/><path d="M9.4 6.6a2.6 2.6 0 0 0-3.7 0L3.5 8.8a2.6 2.6 0 0 0 3.7 3.7l.8-.8"/></svg></span>03</span><strong>Conexiones de valor</strong><span>Competencias que encajan con tu empresa.</span></li>
+            <li class="poster__card poster__card--1"><div class="poster__card-in"><span class="poster__ico"><svg aria-hidden="true" viewBox="0 0 35.08 35.08"><g transform="matrix(1.00000 0.00000 0.00000 1.00000 0.000 0.000)"><g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 7.894 7.017)"><path fill="#ffffff" d="M8.77 4.39L7.63 4.39C7.63 6.18 6.18 7.63 4.39 7.63L4.39 8.77L4.39 9.91C7.44 9.91 9.91 7.44 9.91 4.39L8.77 4.39ZM4.39 8.77L4.39 7.63C2.59 7.63 1.14 6.18 1.14 4.39L0 4.39L-1.14 4.39C-1.14 7.44 1.33 9.91 4.39 9.91L4.39 8.77ZM0 4.39L1.14 4.39C1.14 2.59 2.59 1.14 4.39 1.14L4.39 0L4.39 -1.14C1.33 -1.14 -1.14 1.33 -1.14 4.39L0 4.39ZM4.39 0L4.39 1.14C6.18 1.14 7.63 2.59 7.63 4.39L8.77 4.39L9.91 4.39C9.91 1.33 7.44 -1.14 4.39 -1.14L4.39 0Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 3.508 19.296)"><path fill="#ffffff" d="M-1.14 9.65C-1.14 10.28 -0.63 10.79 0 10.79C0.63 10.79 1.14 10.28 1.14 9.65L0 9.65L-1.14 9.65ZM16.4 9.65C16.4 10.28 16.91 10.79 17.54 10.79C18.17 10.79 18.68 10.28 18.68 9.65L17.54 9.65L16.4 9.65ZM0 9.65L1.14 9.65C1.14 6.58 1.84 4.5 3.04 3.18C4.21 1.88 6.05 1.14 8.77 1.14L8.77 0L8.77 -1.14C5.64 -1.14 3.09 -0.27 1.35 1.64C-0.38 3.54 -1.14 6.28 -1.14 9.65L0 9.65ZM8.77 0L8.77 1.14C11.49 1.14 13.33 1.88 14.51 3.18C15.7 4.5 16.4 6.58 16.4 9.65L17.54 9.65L18.68 9.65C18.68 6.28 17.92 3.54 16.19 1.64C14.45 -0.27 11.9 -1.14 8.77 -1.14L8.77 0Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 21.927 9.648)"><path fill="#ffffff" d="M7.02 3.51L5.88 3.51C5.88 4.82 4.82 5.88 3.51 5.88L3.51 7.02L3.51 8.16C6.08 8.16 8.16 6.08 8.16 3.51L7.02 3.51ZM3.51 7.02L3.51 5.88C2.2 5.88 1.14 4.82 1.14 3.51L0 3.51L-1.14 3.51C-1.14 6.08 0.94 8.16 3.51 8.16L3.51 7.02ZM0 3.51L1.14 3.51C1.14 2.2 2.2 1.14 3.51 1.14L3.51 0L3.51 -1.14C0.94 -1.14 -1.14 0.94 -1.14 3.51L0 3.51ZM3.51 0L3.51 1.14C4.82 1.14 5.88 2.2 5.88 3.51L7.02 3.51L8.16 3.51C8.16 0.94 6.08 -1.14 3.51 -1.14L3.51 0Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 22.804 20.970)"><path fill="#ffffff" d="M-0.13 -1.05C-0.75 -0.98 -1.2 -0.42 -1.13 0.21C-1.06 0.83 -0.5 1.28 0.13 1.21L0 0.08L-0.13 -1.05ZM8.53 8.2C8.65 8.81 9.25 9.21 9.87 9.09C10.49 8.97 10.89 8.37 10.77 7.75L9.65 7.97L8.53 8.2ZM0 0.08L0.13 1.21C2.54 0.94 4.33 1.43 5.64 2.5C6.97 3.59 7.97 5.42 8.53 8.2L9.65 7.97L10.77 7.75C10.15 4.68 8.97 2.27 7.08 0.73C5.17 -0.83 2.72 -1.37 -0.13 -1.05L0 0.08Z"/></g></g></g></svg></span><span class="poster__num">01</span><strong>Talento <br>seleccionado</strong><span class="poster__desc">Formación, experiencia <br>y proyección.</span></div></li>
+            <li class="poster__card poster__card--2"><div class="poster__card-in"><span class="poster__ico poster__ico--2"><svg aria-hidden="true" viewBox="0 0 40.37 40.37"><g transform="matrix(1.00000 0.00000 0.00000 1.00000 0.000 0.000)"><g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 6.055 4.037)"><path fill="#ffffff" d="M-1.31 31.29C-1.31 32.01 -0.72 32.6 0 32.6C0.72 32.6 1.31 32.01 1.31 31.29L0 31.29L-1.31 31.29ZM0 5.05L-0.44 3.81C-0.96 4 -1.31 4.49 -1.31 5.05L0 5.05ZM14.13 0L15.44 0C15.44 -0.43 15.23 -0.83 14.89 -1.07C14.54 -1.32 14.09 -1.38 13.69 -1.24L14.13 0ZM12.82 31.29C12.82 32.01 13.4 32.6 14.13 32.6C14.85 32.6 15.44 32.01 15.44 31.29L14.13 31.29L12.82 31.29ZM0 31.29L1.31 31.29L1.31 5.05L0 5.05L-1.31 5.05L-1.31 31.29L0 31.29ZM0 5.05L0.44 6.28L14.57 1.24L14.13 0L13.69 -1.24L-0.44 3.81L0 5.05ZM14.13 0L12.82 0L12.82 31.29L14.13 31.29L15.44 31.29L15.44 0L14.13 0Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 20.185 15.138)"><path fill="#ffffff" d="M0 -1.31C-0.72 -1.31 -1.31 -0.72 -1.31 0C-1.31 0.72 -0.72 1.31 0 1.31L0 0L0 -1.31ZM14.13 0L15.44 0C15.44 -0.72 14.85 -1.31 14.13 -1.31L14.13 0ZM12.82 20.18C12.82 20.91 13.4 21.5 14.13 21.5C14.85 21.5 15.44 20.91 15.44 20.18L14.13 20.18L12.82 20.18ZM0 0L0 1.31L14.13 1.31L14.13 0L14.13 -1.31L0 -1.31L0 0ZM14.13 0L12.82 0L12.82 20.18L14.13 20.18L15.44 20.18L15.44 0L14.13 0Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 3.028 13.120)"><path fill="#ffffff" d="M8.07 -1.31C7.35 -1.31 6.76 -0.72 6.76 0C6.76 0.72 7.35 1.31 8.07 1.31L8.07 0L8.07 -1.31ZM12.11 1.31C12.84 1.31 13.42 0.72 13.42 0C13.42 -0.72 12.84 -1.31 12.11 -1.31L12.11 0L12.11 1.31ZM8.07 4.74C7.35 4.74 6.76 5.33 6.76 6.06C6.76 6.78 7.35 7.37 8.07 7.37L8.07 6.06L8.07 4.74ZM12.11 7.37C12.84 7.37 13.42 6.78 13.42 6.06C13.42 5.33 12.84 4.74 12.11 4.74L12.11 6.06L12.11 7.37ZM8.07 10.8C7.35 10.8 6.76 11.39 6.76 12.11C6.76 12.84 7.35 13.42 8.07 13.42L8.07 12.11L8.07 10.8ZM12.11 13.42C12.84 13.42 13.42 12.84 13.42 12.11C13.42 11.39 12.84 10.8 12.11 10.8L12.11 12.11L12.11 13.42ZM22.2 6.76C21.48 6.76 20.89 7.35 20.89 8.07C20.89 8.8 21.48 9.39 22.2 9.39L22.2 8.07L22.2 6.76ZM26.24 9.39C26.96 9.39 27.55 8.8 27.55 8.07C27.55 7.35 26.96 6.76 26.24 6.76L26.24 8.07L26.24 9.39ZM22.2 12.82C21.48 12.82 20.89 13.4 20.89 14.13C20.89 14.85 21.48 15.44 22.2 15.44L22.2 14.13L22.2 12.82ZM26.24 15.44C26.96 15.44 27.55 14.85 27.55 14.13C27.55 13.4 26.96 12.82 26.24 12.82L26.24 14.13L26.24 15.44ZM0 20.89C-0.72 20.89 -1.31 21.48 -1.31 22.2C-1.31 22.93 -0.72 23.52 0 23.52L0 22.2L0 20.89ZM34.31 23.52C35.04 23.52 35.63 22.93 35.63 22.2C35.63 21.48 35.04 20.89 34.31 20.89L34.31 22.2L34.31 23.52ZM8.07 0L8.07 1.31L12.11 1.31L12.11 0L12.11 -1.31L8.07 -1.31L8.07 0ZM8.07 6.06L8.07 7.37L12.11 7.37L12.11 6.06L12.11 4.74L8.07 4.74L8.07 6.06ZM8.07 12.11L8.07 13.42L12.11 13.42L12.11 12.11L12.11 10.8L8.07 10.8L8.07 12.11ZM22.2 8.07L22.2 9.39L26.24 9.39L26.24 8.07L26.24 6.76L22.2 6.76L22.2 8.07ZM22.2 14.13L22.2 15.44L26.24 15.44L26.24 14.13L26.24 12.82L22.2 12.82L22.2 14.13ZM0 22.2L0 23.52L34.31 23.52L34.31 22.2L34.31 20.89L0 20.89L0 22.2Z"/></g></g></g></svg></span><span class="poster__num">02</span><strong>Empresas <br>referentes</strong><span class="poster__desc">Necesidades <br>reales de talento.</span></div></li>
+            <li class="poster__card poster__card--3"><div class="poster__card-in"><span class="poster__ico poster__ico--3"><svg aria-hidden="true" viewBox="0 0 46.14 46.14"><g transform="matrix(1.00000 0.00000 0.00000 1.00000 0.000 0.000)"><g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 19.608 19.608)"><path fill="#ffffff" d="M-1.06 5.86C-1.65 6.45 -1.65 7.4 -1.06 7.98C-0.47 8.57 0.47 8.57 1.06 7.98L0 6.92L-1.06 5.86ZM7.98 1.06C8.57 0.47 8.57 -0.47 7.98 -1.06C7.4 -1.65 6.45 -1.65 5.86 -1.06L6.92 0L7.98 1.06ZM0 6.92L1.06 7.98L7.98 1.06L6.92 0L5.86 -1.06L-1.06 5.86L0 6.92Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 10.858 21.915)"><path fill="#ffffff" d="M6.35 1.06C6.94 0.47 6.94 -0.47 6.35 -1.06C5.76 -1.65 4.81 -1.65 4.23 -1.06L5.29 0L6.35 1.06ZM0.68 4.61L-0.38 3.55C-0.5 3.67 -0.6 3.81 -0.68 3.97L0.68 4.61ZM9.9 13.84L10.55 15.19C10.7 15.12 10.84 15.02 10.96 14.9L9.9 13.84ZM15.58 10.29C16.16 9.7 16.16 8.75 15.58 8.17C14.99 7.58 14.04 7.58 13.46 8.17L14.52 9.23L15.58 10.29ZM5.29 0L4.23 -1.06L-0.38 3.55L0.68 4.61L1.74 5.67L6.35 1.06L5.29 0ZM0.68 4.61L-0.68 3.97C-1.43 5.54 -1.67 7.3 -1.38 9.02L0.1 8.77L1.58 8.51C1.39 7.41 1.55 6.27 2.03 5.26L0.68 4.61ZM0.1 8.77L-1.38 9.02C-1.08 10.74 -0.26 12.32 0.97 13.55L2.03 12.49L3.09 11.43C2.29 10.64 1.77 9.62 1.58 8.51L0.1 8.77ZM2.03 12.49L0.97 13.55C2.2 14.78 3.78 15.6 5.5 15.89L5.75 14.42L6 12.94C4.9 12.75 3.88 12.22 3.09 11.43L2.03 12.49ZM5.75 14.42L5.5 15.89C7.21 16.19 8.98 15.94 10.55 15.19L9.9 13.84L9.26 12.49C8.25 12.97 7.11 13.13 6 12.94L5.75 14.42ZM9.9 13.84L10.96 14.9L15.58 10.29L14.52 9.23L13.46 8.17L8.84 12.78L9.9 13.84Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 20.761 9.705)"><path fill="#ffffff" d="M8.17 13.46C7.58 14.04 7.58 14.99 8.17 15.58C8.75 16.16 9.7 16.16 10.29 15.58L9.23 14.52L8.17 13.46ZM13.84 9.9L14.9 10.96C15.02 10.84 15.12 10.7 15.19 10.55L13.84 9.9ZM4.61 0.68L3.97 -0.68C3.81 -0.6 3.67 -0.5 3.55 -0.38L4.61 0.68ZM-1.06 4.23C-1.65 4.81 -1.65 5.76 -1.06 6.35C-0.47 6.94 0.47 6.94 1.06 6.35L0 5.29L-1.06 4.23ZM9.23 14.52L10.29 15.58L14.9 10.96L13.84 9.9L12.78 8.84L8.17 13.46L9.23 14.52ZM13.84 9.9L15.19 10.55C15.94 8.98 16.19 7.21 15.89 5.5L14.42 5.75L12.94 6C13.13 7.11 12.97 8.25 12.49 9.26L13.84 9.9ZM14.42 5.75L15.89 5.5C15.6 3.78 14.78 2.2 13.55 0.97L12.49 2.03L11.43 3.09C12.22 3.88 12.75 4.9 12.94 6L14.42 5.75ZM12.49 2.03L13.55 0.97C12.32 -0.26 10.74 -1.08 9.02 -1.38L8.77 0.1L8.51 1.58C9.62 1.77 10.64 2.29 11.43 3.09L12.49 2.03ZM8.77 0.1L9.02 -1.38C7.3 -1.67 5.54 -1.43 3.97 -0.68L4.61 0.68L5.26 2.03C6.27 1.55 7.41 1.39 8.51 1.58L8.77 0.1ZM4.61 0.68L3.55 -0.38L-1.06 4.23L0 5.29L1.06 6.35L5.67 1.74L4.61 0.68Z"/></g></g></g></svg></span><span class="poster__num">03</span><strong>Conexiones <br>de valor</strong><span class="poster__desc">Afinidad entre <br>perfil y empresa.</span></div></li>
           </ul>
         </div>
       </div>
@@ -670,15 +711,16 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
       </div>
       <div class="stairs span-12">
         <div class="stairs__scene" aria-hidden="true">
-          <picture><source media="(max-width: 639px)" srcset="assets/img/escalera-limpia.svg"><img class="stairs__art" src="assets/img/escalera.svg" width="602" height="602" alt="" loading="lazy"></picture>
+          <picture><source media="(min-width: 1024px)" srcset="assets/img/escalera-hero.svg"><img class="stairs__art" src="assets/img/escalera-limpia.svg" width="602" height="602" alt="" loading="lazy"></picture>
+          <span class="stairs__shadow"></span>
           <img class="stairs__person" src="assets/img/persona-escalera.png" width="173" height="504" alt="" loading="lazy">
         </div>
         <ol class="steps">
-          <li style="--x: 9%; --y: 66.5%"><span class="steps__n" aria-hidden="true">01</span><div><h3>Conocemos tus necesidades</h3><p>Qué perfiles buscas y para qué áreas.</p></div></li>
-          <li style="--x: 19.5%; --y: 54%"><span class="steps__n" aria-hidden="true">02</span><div><h3>Abrimos la convocatoria</h3><p>Dirigida a los perfiles que encajan contigo.</p></div></li>
-          <li style="--x: 27%; --y: 42.5%"><span class="steps__n" aria-hidden="true">03</span><div><h3>Seleccionamos el talento</h3><p>ENAE valida cada inscripción de forma individual.</p></div></li>
-          <li style="--x: 34.5%; --y: 29.5%"><span class="steps__n" aria-hidden="true">04</span><div><h3>Detectamos competencias</h3><p>Cruzamos competencias y vacantes reales antes de la jornada.</p></div></li>
-          <li style="--x: 41.5%; --y: 17%"><span class="steps__n" aria-hidden="true">05</span><div><h3>Conectamos y seguimos</h3><p>Speed Job Dating el 14 de abril y seguimiento posterior.</p></div></li>
+          <li style="--x: 8.745%; --y: 76.3%; --dx: 6.72cqw; --dy: 0cqw; --w: 8.7cqw"><span class="steps__n" aria-hidden="true">01</span><div><h3>Conocemos tus<br> necesidades</h3><p>Qué perfiles buscas y para qué áreas.</p></div></li>
+          <li style="--x: 14.79%; --y: 59.35%; --dx: 6.88cqw; --dy: .52cqw; --w: 10.2cqw"><span class="steps__n" aria-hidden="true">02</span><div><h3>Abrimos la<br> convocatoria</h3><p>Dirigida a los perfiles que encajan contigo.</p></div></li>
+          <li style="--x: 19.53%; --y: 44.66%; --dx: 7.01cqw; --dy: 0cqw; --w: 13.54cqw"><span class="steps__n" aria-hidden="true">03</span><div><h3>Seleccionamos<br> el talento</h3><p>ENAE valida cada inscripción de forma individual.</p></div></li>
+          <li style="--x: 30.98%; --y: 28.81%; --dx: 7.89cqw; --dy: .1cqw; --w: 11.3cqw"><span class="steps__n" aria-hidden="true">04</span><div><h3>Detectamos<br> competencias</h3><p>Cruzamos competencias y vacantes reales antes de la jornada.</p></div></li>
+          <li style="--x: 46.14%; --y: 20.07%; --dx: 7.78cqw; --dy: .09cqw; --w: 13.85cqw"><span class="steps__n" aria-hidden="true">05</span><div><h3>Conectamos<br> y seguimos</h3><p>Speed Job Dating el 14 de abril y seguimiento posterior.</p></div></li>
         </ol>
       </div>
     </div>
@@ -742,36 +784,38 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 
   <!-- 7. PREGUNTAS FRECUENTES (Open editorial grid, no accordion height shift) -->
   <section class="section" id="faq" style="--h: 1; --hm: 2" aria-labelledby="faq-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="faq-h">Preguntas frecuentes del encuentro</h2>
-        <p>Lo esencial antes de solicitar plaza. Para consultas específicas, escribe a <a class="link" href="mailto:pedro.lopez@enae.es">pedro.lopez@enae.es</a>.</p>
+    <div class="wrap grid grid--top">
+      <div class="faq-head">
+        <div class="section-head">
+          <h2 id="faq-h">Preguntas frecuentes del encuentro</h2>
+          <p>Lo esencial antes de solicitar plaza. Para consultas específicas, escribe a <a class="link" href="mailto:pedro.lopez@enae.es">pedro.lopez@enae.es</a>.</p>
+        </div>
       </div>
-      <div class="faq faq-cols">
-        <article class="faq__item">
-          <h3>¿Cuándo y dónde es Future Jobs Day 27?</h3>
+      <div class="faq-list">
+        <details class="faq__item" name="faq" open>
+          <summary><h3>¿Cuándo y dónde es Future Jobs Day 27?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
           <p>El 14 de abril de 2027 en el Edificio ENAE, Campus de Espinardo, Murcia.</p>
-        </article>
-        <article class="faq__item">
-          <h3>¿Hay plazas limitadas en el encuentro?</h3>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary><h3>¿Hay plazas limitadas en el encuentro?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
           <p>Sí. El acceso es restringido con inscripción previa y validación por ENAE para garantizar la calidad de cada entrevista.</p>
-        </article>
-        <article class="faq__item">
-          <h3>¿Quién puede participar en Future Jobs Day 27?</h3>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary><h3>¿Quién puede participar en Future Jobs Day 27?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
           <p>Empresas referentes junto a profesionales en activo, recién titulados, titulados superiores y profesionales en evolución.</p>
-        </article>
-        <article class="faq__item">
-          <h3>¿Cómo se valida la inscripción al encuentro?</h3>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary><h3>¿Cómo se valida la inscripción al encuentro?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
           <p>Primero recogemos las necesidades de las empresas, abrimos la convocatoria a perfiles afines y ENAE revisa cada candidatura.</p>
-        </article>
-        <article class="faq__item">
-          <h3>¿Qué es el Speed Job Dating?</h3>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary><h3>¿Qué es el Speed Job Dating?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
           <p>El formato central del evento: conversaciones directas entre empresas y candidatos validados por competencias, con seguimiento posterior.</p>
-        </article>
-        <article class="faq__item">
-          <h3>¿Qué sectores participan en el encuentro?</h3>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary><h3>¿Qué sectores participan en el encuentro?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
           <p>Tecnología y Data Centers, Logística, Marketing, Recursos Humanos, Finanzas, Industria y Agribusiness, Comercial, Administración y perfiles técnicos.</p>
-        </article>
+        </details>
       </div>
     </div>
   </section>
