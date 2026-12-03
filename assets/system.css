@@ -220,7 +220,8 @@ p { text-wrap: pretty; }
    section keeps at least its screens and grows past them rather than overlap the next. */
 main > :is(section, .section), footer.closing {
   position: relative; box-sizing: border-box;
-  height: calc(var(--h, 1) * 100vh); height: calc(var(--h, 1) * 100svh);
+  /* at least its screens, never less: content a screen cannot hold makes the section taller instead of spilling over the next one */
+  height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
   padding: var(--padt) 0 calc(var(--padb) + var(--bar));
 }
 main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap { position: relative; z-index: 1; height: 100%; }
