@@ -7,7 +7,7 @@
 <meta name="description" content="14 de abril de 2027 en el Edificio ENAE, Campus de Espinardo. Empresas referentes y talento validado se reúnen en formato Speed Job Dating con plazas limitadas.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Future Jobs Day 27 · Encuentro de empleabilidad de ENAE">
-<meta property="og:description" content="14 de abril de 2027 · Edificio ENAE, Campus de Espinardo. Más de 200 empresas colaboradoras y talento validado en formato Speed Job Dating.">
+<meta property="og:description" content="14 de abril de 2027 · Edificio ENAE, Campus de Espinardo. Empresas referentes y talento validado en formato Speed Job Dating.">
 <meta property="og:image" content="assets/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -84,32 +84,33 @@
 .nav__logo { min-height: 44px; }
 .nav__logo img { display: block; height: 32px; width: auto; }
 .footer .nav__logo img { height: 36px; width: auto; }
+.footer.ground-inverse .nav__logo img { filter: brightness(0) invert(1); }   /* the logo is dark on transparent */
 
 
-/* Section 2: picture-develops architectural staircase frame */
-.develop {
-  margin: 0;
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  height: min(540px, var(--ly-fit));
-  background: var(--p-bg);
-  border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
+/* Section 2: two doors (empresas / talento), each card one link */
+.doors { margin-top: var(--s-6); row-gap: var(--s-5); }
+.door { position: relative; gap: var(--s-3); padding: var(--s-4); color: var(--ink); text-decoration: none; background: var(--surface); border-color: var(--line-strong);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.door__art { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 10px; height: clamp(190px, 21vw, 260px); overflow: hidden; border-radius: var(--r-md); background: var(--p-bg); padding: 14px 14px 0; }
+.door__art img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; transition: transform .35s var(--ease); }
+.door__art--people img { height: 94%; min-width: 0; flex: 0 1 auto; }
+/* the first door shows a piece of the isometric scene: the building and its stairs */
+.door__art .door__scene { position: absolute; left: 50%; top: 50%; height: auto; width: min(130%, 720px); max-width: none; transform: translate(-50%, -70%); }
+.door__tag { font-size: var(--t-label); font-weight: 500; color: var(--accent); }
+.door > h3 { margin: 0; font-weight: 600; }
+.door > p { margin: 0; }
+.door__cta { align-self: flex-start; margin-top: auto; pointer-events: none; }
+.door:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+@media (hover: hover) {
+  .door:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(32, 34, 33, .13); }
+  .door:hover .door__art--people img { transform: translateY(-4px); }
+  .door:hover .door__art .door__scene { transform: translate(-48%, -70%); }
 }
-.develop > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: var(--s-5);
+@media (prefers-reduced-motion: reduce) {
+  .door, .door__art img { transition: none; }
+  .door:hover, .door:hover .door__art img { transform: none; }
+  .door:hover .door__art .door__scene { transform: translate(-50%, -70%); }
 }
-.audience-rows { list-style: none; margin: 0; padding: 0; }
-.audience-rows > li { padding: var(--s-4) 0; border-bottom: 1px solid var(--line); display: grid; gap: var(--s-2); }
-.audience-rows__tag { font-size: var(--t-label); font-weight: 500; color: var(--accent); }
-.audience-rows h3 { font-size: var(--t-card); line-height: 1.25; margin: 0; font-family: var(--font-display); color: var(--ink); }
-.audience-rows p { margin: 0; color: var(--ink); max-width: 52ch; }
-.audience-rows .link { justify-self: start; margin-top: var(--s-1); }
 
 /* Section 3: Talento profiles & aligned 10-sector grid */
 article.card.profile-tile {
@@ -140,7 +141,7 @@ article.card.profile-tile {
   display: block;
 }
 .profile-tile__art--single img { max-width: 80%; }
-.profile-tile h3 { font-family: var(--font-display); font-size: var(--t-card); line-height: 1.2; margin: 0; color: var(--ink); }
+.profile-tile h3 { font: 600 var(--t-card)/1.2 var(--font-text); letter-spacing: -0.01em; margin: 0; color: var(--ink); }
 .profile-tile p { margin: 0; color: var(--ink); font-size: var(--t-body); line-height: 1.45; }
 
 .sectors-block { margin-top: var(--s-5); display: grid; gap: var(--s-3); }
@@ -196,7 +197,7 @@ article.card.profile-tile {
   .steps__n { display: block; font-size: 3.7cqw; }
   .steps h3 { font: 600 clamp(14px, 1.42cqw, 28px)/1 var(--font-text); }
   .steps h3 br { display: inline; }
-  .steps p { margin-top: .3cqw; width: var(--w); font-size: clamp(12px, .98cqw, 19px); line-height: 1.05; color: var(--ink); }
+  .steps p { margin-top: .3cqw; width: var(--w); font-size: clamp(14px, .98cqw, 19px); line-height: 1.1; color: var(--ink); }
 }
 
 /* Section 5: Apunta la fecha + Illustrated 3D Campus Map */
@@ -234,13 +235,13 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
   gap: var(--s-2);
   padding: var(--s-5);
   border-radius: var(--r-lg);
-  background: var(--p-bg);
+  background: var(--card);
   border: 1px solid var(--line-strong);
   text-decoration: none;
   color: var(--ink);
 }
 .tier-card__tag { font-size: var(--t-label); font-weight: 500; color: var(--accent); }
-.tier-card h3 { font-family: var(--font-display); font-size: var(--t-card); line-height: 1.2; margin: 0; color: var(--ink); }
+.tier-card h3 { font: 600 var(--t-card)/1.2 var(--font-text); letter-spacing: -0.01em; margin: 0; color: var(--ink); }
 .tier-card p { margin: 0; color: var(--ink); font-size: var(--t-body); line-height: 1.45; }
 .tier-card__cta { font-size: var(--t-small); font-weight: 500; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; margin-top: var(--s-1); }
 .campus-panel {
@@ -258,8 +259,8 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 }
 
 /* Section 6: FAQ as an accordion (native <details>, one open at a time), head left, list right */
-#faq .faq-head { grid-column: 1 / span 4; }
-.faq-list { grid-column: 6 / span 7; border-top: 1px solid var(--line-strong, var(--line)); }
+#faq .faq-head { grid-column: 3 / span 8; }
+.faq-list { grid-column: 3 / span 8; margin-top: var(--s-5); border-top: 1px solid var(--line-strong, var(--line)); }
 .faq__item { border-bottom: 1px solid var(--line-strong, var(--line)); }
 .faq__item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-4) 0; }
 .faq__item summary::-webkit-details-marker { display: none; }
@@ -316,7 +317,8 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
   place-items: center;
 }
 .contact-card__meta { display: grid; gap: 4px; }
-.contact-card__name { font-family: var(--font-display); font-size: var(--t-card); line-height: 1.2; color: var(--ink); }
+.contact-card__name { font: 600 var(--t-card)/1.2 var(--font-text); letter-spacing: -0.01em; color: var(--ink); }
+.footer__lede { font: 500 var(--t-lead)/1.3 var(--font-text); letter-spacing: -0.01em; }
 .contact-card__role { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s-2); }
 .contact-card__links { display: flex; flex-wrap: wrap; gap: var(--s-4); }
 .contact-card__links a { min-height: 44px; display: inline-flex; align-items: center; }
@@ -383,8 +385,31 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
   line-height: 1.4;
 }
 .reg-check input { width: 20px; height: 20px; min-height: 20px; margin-top: 2px; accent-color: var(--accent); }
+.field__hint { margin: 0; font: 400 var(--t-small)/1.4 var(--font-text); color: var(--muted); }
+.reg-form input[type="file"] { min-height: 44px; padding: 8px 10px; font-size: 14px; }
+.reg-form:not([data-live]) [data-needs-endpoint] { display: none; }
+.reg-form [type="submit"][aria-busy="true"] { position: relative; opacity: .85; cursor: progress; }
+.reg-form [type="submit"][aria-busy="true"]::after { content: ""; width: 14px; height: 14px; margin-left: 10px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: fjd-spin .7s linear infinite; }
+@keyframes fjd-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .reg-form [type="submit"][aria-busy="true"]::after { animation: none; border-right-color: currentColor; } }
+.form__status .link { margin-left: .4em; }
+.form-done { display: grid; justify-items: start; gap: var(--s-3); background: var(--p-bg); border: 1px solid var(--line-strong); border-radius: var(--r-lg); padding: var(--s-5); }
+.form-done[hidden] { display: none; }
+.form-done:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+.form-done h3 { margin: 0; font: 600 var(--t-lead)/1.15 var(--font-text); color: var(--ink); }
+.form-done p { margin: 0; color: var(--ink); }
+.form-done__tick { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--p-accent); }
+.form-done__tick svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .reg-form__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); }
 .reg-form__foot .btn { min-width: 210px; }
+
+/* closing: the same countdown as the hero, one line of context and two text links (no big button) */
+/* the close now holds countdown + links: rows size to content (the generic 1fr row let it spill over the links) */
+footer.closing#contact > .wrap { grid-template-rows: auto auto; align-content: space-between; }
+.closing__count { display: grid; justify-items: start; gap: var(--s-3); margin-top: var(--s-5); }
+.closing__count .countdown { --cd-fs: clamp(32px, 4.2vw, 48px); }
+.closing__note { margin: 0; font: 600 13px/1.3 var(--font-text); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.closing__who { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
 
 /* HERO = the Figma hero frame (1544x870): green label, "Day 27" outlined, burgundy date box, the
    Figma campus (circle, building, people, dashed links) and three tilted cards. On a desktop the
@@ -398,25 +423,42 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 }
 .poster__copy { display: grid; justify-items: start; gap: var(--s-4); }
 .poster__copy > * { margin: 0; }
-.poster__label { background: var(--teal); color: #fff; text-transform: uppercase; font: 500 clamp(17px, 4.6vw, 24px)/1.12 var(--font-text); padding: .5em .55em; }
+/* kicker: no box, just the text face in capitals with tracking (the green box was one voice too many) */
+.poster__label { color: var(--accent); text-transform: uppercase; font: 600 14px/1.3 var(--font-text); letter-spacing: .08em; }
+.poster__label br { display: none; }
 .poster__title { --fs: clamp(34px, 11vw, 64px); position: relative; }
 .poster-hero h1 { font-family: var(--font-display); font-size: var(--fs); line-height: 1.04; letter-spacing: -0.01em; margin: 0; color: var(--ink); text-wrap: nowrap; }
 .poster__l1, .poster__l2 { display: block; }
 .poster__l2 { color: var(--accent); }
+/* the "27" is a year, not a day: it reads as '27 (apostrophe in the markup). Discarded alternative: keep "27"
+   without the apostrophe but smaller and on the baseline of "Day" (it broke the two-line lockup) */
 .poster__27 { color: transparent; -webkit-text-stroke: max(1.5px, calc(var(--fs) * .028)) var(--accent); margin-left: .14em; }
-.poster__date { display: inline-grid; grid-template-columns: auto auto; column-gap: .3em; align-items: center; margin-top: var(--s-3); background: var(--accent); color: #fff; padding: .28em .4em .32em; font-size: 16px; box-shadow: .18em .18em 0 #6c1b24; }
-.poster__day { font: 700 3.2em/.9 var(--font-text); letter-spacing: -0.03em; }
-.poster__month { font: 700 1.36em/1 var(--font-text); text-transform: uppercase; }
-.poster__place { grid-column: 1 / -1; display: flex; align-items: center; gap: .4em; margin-top: .45em; padding-top: .45em; border-top: 1px solid rgba(255, 255, 255, .55); font-size: .75em; white-space: nowrap; }
-.poster__place svg { width: 1.05em; height: 1.05em; flex: none; }
+/* the date as one clean data line under the title (replaces the burgundy stamp) */
+.poster__date { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .6em; margin-top: var(--s-2); color: var(--ink); font: 500 17px/1.3 var(--font-text); }
+.poster__date svg { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.poster__date time { font-weight: 700; }
+.poster__sep { color: var(--accent); }
+@media (max-width: 639px) { .poster__sep { display: none; } .poster__place { flex-basis: 100%; } }
 .poster__tagline { font: 500 clamp(24px, 6.4vw, 38px)/1 var(--font-text); color: var(--ink); letter-spacing: -0.02em; }
 .poster__swash { position: relative; white-space: nowrap; }
 .poster__swash em { font-style: normal; color: var(--accent); }
 .poster__swash svg { position: absolute; left: -1%; bottom: -.36em; width: 104%; height: .42em; color: var(--accent); overflow: visible; }
-.poster__limit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
-.poster__badge { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #f7f4ee; font: 400 14px/1 var(--font-display); text-transform: uppercase; padding: 9px 14px; letter-spacing: .01em; }
+.poster__limit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); }
+/* "Plazas limitadas": a small tag beside the countdown (two short lines), not a black box */
+.poster__badge { display: inline-flex; align-items: center; gap: 8px; max-width: 8.5em; color: var(--ink); font: 600 13px/1.2 var(--font-text); text-transform: uppercase; letter-spacing: .08em; }
 .poster__sq { width: 9px; height: 9px; background: var(--accent); flex: none; }
-.poster__count { font-size: var(--t-small); font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+/* countdown: days / hours / minutes, big numbers over small labels. Reusable (hero and footer): data-countdown holds
+   the target, the script fills the [data-cd] numbers once a minute */
+.countdown { display: inline-flex; align-items: flex-start; font-variant-numeric: tabular-nums; }
+.countdown__unit { display: grid; justify-items: start; gap: 4px; padding: 0 12px; border-left: 1px solid var(--line-strong); }
+.countdown__unit:first-child { padding-left: 0; border-left: 0; }
+.countdown__unit b { min-width: 2ch; font: 400 var(--cd-fs, 32px)/1 var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
+.countdown__unit small { font: 500 13px/1.2 var(--font-text); color: var(--muted); }
+.countdown.is-over b { color: var(--accent); }
+/* the two doors: the secondary keeps its outline on every width (system.css turns it into a link on phones) */
+.poster-hero .btn-row > .btn--outline { background: transparent; border: 1.5px solid var(--ink); text-decoration: none; }
+.poster-hero .btn-row > .btn--outline:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); border-color: var(--ink); }
+.poster__more { justify-self: start; margin-top: var(--s-2); font-size: var(--t-small); }
 
 /* the art: the Figma frame from (60,150) to (1570,1475) as one picture; the cards on top, placed in
    the same frame's numbers (% of that box) */
@@ -436,7 +478,8 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 .poster__card--3 { --c: var(--accent); }
 @media (min-width: 640px) and (max-width: 1023px) {
   .poster__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .poster__label { font-size: 26px; }
+  .poster__label { font-size: 15px; }
+  .poster__date { font-size: 18px; }
   .poster__title { --fs: 76px; }
   .poster__tagline { font-size: 40px; }
   .poster__art { width: min(100%, 720px); justify-self: center; }
@@ -455,26 +498,23 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
   .poster { --u: calc(100cqw / 1544); position: relative; display: block; width: min(100vw, (100svh - var(--nav)) * 1544 / 870); aspect-ratio: 1544 / 870; container-type: inline-size; }
   .poster__copy { position: absolute; inset: 0; z-index: 2; display: block; pointer-events: none; }
   .poster__copy > * { position: absolute; pointer-events: auto; }
-  .poster__label { left: calc(88 * var(--u)); top: calc(118 * var(--u)); width: calc(581 * var(--u)); box-sizing: border-box; font: 500 calc(44.8 * var(--u)) / calc(46.5 * var(--u)) var(--font-text); padding: calc(30 * var(--u)) 0 calc(14 * var(--u)) calc(20.5 * var(--u)); }
+  .poster__label { left: calc(96 * var(--u)); top: calc(168 * var(--u)); font-size: clamp(14px, calc(15 * var(--u)), 15px); white-space: nowrap; }
   .poster__title { position: static; }
-  .poster-hero h1 { position: absolute; left: calc(93.9 * var(--u)); top: calc(267.9 * var(--u)); font-size: calc(70.9 * var(--u)); line-height: calc(78.5 * var(--u)); letter-spacing: 0; }
+  .poster-hero h1 { position: absolute; left: calc(93.9 * var(--u)); top: calc(204 * var(--u)); font-size: calc(70.9 * var(--u)); line-height: calc(78.5 * var(--u)); letter-spacing: 0; }
   .poster__27 { margin-left: .12em; -webkit-text-stroke-width: calc(2.4 * var(--u)); }
-  .poster__date { position: absolute; display: block; left: calc(466 * var(--u)); top: calc(353 * var(--u)); width: calc(202 * var(--u)); height: calc(83 * var(--u)); margin: 0; padding: 0; font-size: var(--u); box-shadow: calc(2 * var(--u)) calc(2 * var(--u)) 0 #33302b; }
-  .poster__date > span { position: absolute; line-height: 1; white-space: nowrap; }
-  .poster__day { left: calc(16.8 * var(--u)); top: calc(.4 * var(--u)); font-size: calc(51.9 * var(--u)); letter-spacing: 0; }
-  .poster__month { left: calc(79 * var(--u)); top: calc(5.2 * var(--u)); font-size: calc(20 * var(--u)); line-height: calc(22 * var(--u)) !important; }
-  .poster__place { left: calc(18 * var(--u)); right: calc(16 * var(--u)); top: calc(52 * var(--u)); margin: 0; padding-top: calc(9 * var(--u)); gap: calc(4 * var(--u)); border-top-width: max(1px, var(--u)); font: 500 calc(10.2 * var(--u)) / 1 var(--font-text); }
-  .poster__place svg { width: calc(11 * var(--u)); height: calc(11 * var(--u)); }
-  .poster__tagline { left: calc(96.3 * var(--u)); top: calc(468.7 * var(--u)); font: 700 calc(38 * var(--u)) / calc(37 * var(--u)) var(--font-text); letter-spacing: 0; }
+  /* no text under 13px: the hero scales with the stage (--u), so small sizes get a floor */
+  .poster__date { position: absolute; left: calc(96 * var(--u)); top: calc(378 * var(--u)); font-size: clamp(16px, calc(18 * var(--u)), 18px); white-space: nowrap; }
+  .poster__tagline { left: calc(96.3 * var(--u)); top: calc(446 * var(--u)); font: 700 calc(38 * var(--u)) / calc(37 * var(--u)) var(--font-text); letter-spacing: 0; }
   .poster__swash svg { left: -1.5%; width: 111%; bottom: -.59em; height: .63em; }
-  .poster__limit { left: calc(96 * var(--u)); top: calc(598 * var(--u)); }
-  .poster-hero .btn-row { left: calc(96 * var(--u)); top: calc(650 * var(--u)); }
-  .poster__limit { gap: calc(16 * var(--u)); }
-  .poster__badge { gap: calc(10 * var(--u)); padding: calc(10 * var(--u)) calc(15 * var(--u)); font-size: calc(15 * var(--u)); }
-  .poster__sq { width: calc(9 * var(--u)); height: calc(9 * var(--u)); }
-  .poster__count { font-size: calc(15 * var(--u)); }
+  /* countdown + tag stay left of card 01 (24px+ of air); if they do not fit side by side the tag drops under */
+  .poster__limit { left: calc(96 * var(--u)); top: calc(574 * var(--u)); max-width: calc(420 * var(--u)); gap: calc(8 * var(--u)) calc(22 * var(--u)); }
+  .poster-hero .countdown { --cd-fs: clamp(26px, calc(32 * var(--u)), 32px); }
+  .poster-hero .btn-row { left: calc(96 * var(--u)); top: calc(692 * var(--u)); }
   .poster-hero .btn-row { gap: calc(16 * var(--u)); }
-  .poster-hero .btn-row .btn { height: calc(50 * var(--u)); padding: 0 calc(24 * var(--u)); gap: calc(9 * var(--u)); font-size: calc(17 * var(--u)); }
+  /* narrow stage: the tag wraps under the countdown, so the buttons step down with it */
+  @container (max-width: 1260px) { .poster-hero .btn-row { top: calc(722 * var(--u)); } .poster-hero .poster__more { top: calc(782 * var(--u)); } }
+  .poster__more { left: calc(96 * var(--u)); top: calc(754 * var(--u)); font-size: max(14px, calc(16 * var(--u))); }
+  .poster-hero .btn-row .btn { height: max(40px, calc(50 * var(--u))); padding: 0 calc(24 * var(--u)); gap: calc(9 * var(--u)); font-size: max(14px, calc(17 * var(--u))); }
   /* the art at the place the reference puts it (471, -55), 1080 wide */
   .poster__art { position: absolute; margin: 0; left: calc(471 * var(--u)); top: calc(-55 * var(--u)); width: calc(1080 * var(--u)); aspect-ratio: 1510 / 1325; }
   .poster__img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -488,8 +528,8 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
   .poster__ico--3 svg { left: calc(7.7 * var(--k)); top: calc(7.7 * var(--k)); width: calc(46.1 * var(--k)); height: calc(46.1 * var(--k)); }
   .poster__num { left: calc(105.2 * var(--k)); top: calc(38.7 * var(--k)); line-height: .94; }
   .poster__card strong { left: calc(24.9 * var(--k)); top: calc(114.2 * var(--k)); line-height: .94; letter-spacing: 0; }
-  .poster__card span.poster__desc { left: calc(24.9 * var(--k)); top: calc(203.5 * var(--k)); line-height: .94; }
-  .poster__card--1 { --x: 1.788%; --y: 58.22%; --r: -16.29deg; }
+  .poster__card span.poster__desc { left: calc(24.9 * var(--k)); top: calc(203.5 * var(--k)); font-size: max(13px, calc(23.4 * var(--k))); line-height: 1.02; }
+  .poster__card--1 { --x: 4.6%; --y: 58.22%; --r: -16.29deg; }
   .poster__card--3 { --x: 42.09%; --y: 66.26%; --r: 7.24deg; }
   .poster__card--2 { --x: 66.01%; --y: 12.38%; --r: 14.14deg; }
 }
@@ -502,7 +542,6 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 
 /* Responsive tuning for tablet (640-1023) and phone (<640) */
 @media (max-width: 1023px) {
-  .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-5); }
   .sectors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #faq .faq-head, .faq-list { grid-column: 1 / -1; }
   .faq-list { margin-top: var(--s-5); }
@@ -511,7 +550,6 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
   .campus-panel img { height: 240px; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
-  #encuentro,
   #talento,
   #fecha,
   #participacion,
@@ -520,7 +558,6 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 }
 @media (max-width: 639px) {
   :root { --hpadb: 64px; }
-      .develop { height: 700px; aspect-ratio: auto; }
   .seal-panel img { height: 120px; }
   #participacion .section-head { margin-bottom: var(--s-2); }
   #participacion .campus-panel { margin-top: var(--s-2); }
@@ -540,12 +577,11 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 </head>
 <body>
 <!-- type: service
      deal: hero split, nav nav-mega, close close-type, footer footer-columns, rhythm surface-pairs + dark-band, buttons arrow, mark client-logo
-     moments: picture-develops (#encuentro) -->
+     moments: none -->
 
 <header class="nav">
   <div class="wrap nav__bar">
@@ -599,15 +635,23 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
         <div class="poster__copy">
           <p class="poster__label">Encuentro de <br>empleabilidad de ENAE</p>
           <div class="poster__title">
-            <h1 id="hero-h" data-enter-whole><span class="poster__l1">Future Jobs</span> <span class="poster__l2">Day <span class="poster__27">27</span></span></h1>
-            <p class="poster__date"><span class="poster__day">14</span><span class="poster__month">Abril <br>2027</span><span class="poster__place"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11s4-3.6 4-6.4A4 4 0 0 0 2 4.6C2 7.4 6 11 6 11Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="4.7" r="1.4" fill="currentColor"/></svg>Campus de Espinardo, Murcia</span></p>
+            <h1 id="hero-h" data-enter-whole><span class="poster__l1">Future Jobs</span> <span class="poster__l2">Day <span class="poster__27">&rsquo;27</span></span></h1>
+            <p class="poster__date"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><time datetime="2027-04-14">14 abril 2027</time><span class="poster__sep" aria-hidden="true">·</span><span class="poster__place">Campus de Espinardo, Murcia</span></p>
           </div>
           <p class="poster__tagline">El lugar donde el <br>talento <span class="poster__swash">se <em>encuentra.</em><svg viewBox="0 0 250 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 21C50 12 110 5 160 3.5S230 2 247 3.2" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></span></p>
-          <p class="poster__limit"><span class="poster__badge"><span class="poster__sq" aria-hidden="true"></span>Plazas limitadas</span><span class="poster__count" id="countdown-days">14 abr 2027</span></p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="#signup" data-pick="empresa">Reservar plaza<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-            <a class="btn btn--secondary" href="#proceso">Ver el proceso</a>
+          <div class="poster__limit">
+            <div class="countdown" data-countdown="2027-04-14T09:00:00+02:00" role="group" aria-label="Cuenta atrás hasta el 14 de abril de 2027 a las 9:00">
+              <span class="countdown__unit"><b data-cd="d">–</b><small>días</small></span>
+              <span class="countdown__unit"><b data-cd="h">–</b><small>horas</small></span>
+              <span class="countdown__unit"><b data-cd="m">–</b><small>minutos</small></span>
+            </div>
+            <span class="poster__badge"><span class="poster__sq" aria-hidden="true"></span>Plazas limitadas</span>
           </div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#signup?tipo=empresa" data-pick="empresa">Soy empresa · Participar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary btn--outline" href="#signup?tipo=talento" data-pick="talento">Soy talento · Enviar mi perfil<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          </div>
+          <a class="link poster__more" href="#proceso">Ver el proceso</a>
         </div>
         <div class="poster__art">
           <img class="poster__img" src="assets/img/hero-campus.webp" srcset="assets/img/hero-campus-1100.webp 1100w, assets/img/hero-campus.webp 2200w" sizes="(min-width: 1024px) 70vw, 100vw" width="2200" height="1931" alt="Ilustración isométrica del Edificio ENAE en el Campus de Espinardo, con escaleras por las que suben y se encuentran profesionales" fetchpriority="high">
@@ -621,32 +665,37 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
     </div>
   </section>
 
-  <!-- 2. ENCUENTRO (Empresas y talento + picture-develops) -->
-  <section class="section ground-surface" id="encuentro" style="--h: 1; --hm: 2" aria-labelledby="encuentro-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="encuentro-h">Encuentro para empresas y talento. <span class="muted">Validación previa por ENAE.</span></h2>
-          <p>Jornada de acceso restringido pensada para que cada entrevista responda a necesidades reales de contratación.</p>
-        </div>
-        <ul class="audience-rows">
-          <li>
-            <span class="audience-rows__tag">Para empresas</span>
-            <h3>Empresas en el encuentro</h3>
-            <p>Nos indicas qué perfiles buscas y para qué áreas. ENAE valida cada candidatura antes del Speed Job Dating y realiza seguimiento posterior.</p>
-            <a class="link" href="#signup" data-pick="empresa">Solicitar plaza para empresa</a>
-          </li>
-          <li>
-            <span class="audience-rows__tag">Para talento</span>
-            <h3>Talento en el encuentro</h3>
-            <p>Convocatoria dirigida a profesionales en activo, recién titulados y perfiles en evolución para entrevistarse directamente el día del encuentro.</p>
-            <a class="link" href="#signup" data-pick="talento">Enviar perfil profesional</a>
-          </li>
-        </ul>
+  <!-- 2. ENCUENTRO (dos puertas: empresas y talento) -->
+  <section class="section ground-surface" id="encuentro" style="--h: 1; --hm: 1" aria-labelledby="encuentro-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="encuentro-h">Encuentro para empresas y talento. <span class="muted">Validación previa por ENAE.</span></h2>
+        <p>Jornada de acceso restringido pensada para que cada entrevista responda a necesidades reales de contratación.</p>
       </div>
-      <figure class="develop span-6 start-7" data-moment="picture-develops">
-        <img src="assets/img/pattern-a.svg" width="330" height="580" alt="Escalera arquitectónica isométrica que simboliza la progresión profesional en ENAE" loading="lazy">
-      </figure>
+      <div class="grid doors">
+        <a class="card door m-nolift span-6" href="#signup?tipo=empresa" data-pick="empresa" aria-labelledby="door-e-h door-e-cta">
+          <span class="door__art" aria-hidden="true">
+            <img class="door__scene" src="assets/img/hero-campus-1100.webp" width="1100" height="966" alt="" loading="lazy">
+          </span>
+          <span class="door__tag">Para empresas</span>
+          <h3 id="door-e-h">Empresas en el encuentro</h3>
+          <p>Nos indicas qué perfiles buscas y para qué áreas. ENAE valida cada candidatura antes del Speed Job Dating y realiza seguimiento posterior.</p>
+          <span class="btn btn--primary door__cta" id="door-e-cta">Solicitar plaza para empresa<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span>
+        </a>
+        <a class="card door m-nolift span-6 start-7" href="#signup?tipo=talento" data-pick="talento" aria-labelledby="door-t-h door-t-cta">
+          <span class="door__art door__art--people" aria-hidden="true">
+            <img src="assets/img/fig12.webp" width="150" height="502" alt="" loading="lazy">
+            <img src="assets/img/fig13.webp" width="172" height="463" alt="" loading="lazy">
+            <img src="assets/img/fig14.webp" width="160" height="499" alt="" loading="lazy">
+            <img src="assets/img/fig15.webp" width="173" height="504" alt="" loading="lazy">
+            <img src="assets/img/fig16.webp" width="159" height="496" alt="" loading="lazy">
+          </span>
+          <span class="door__tag">Para talento</span>
+          <h3 id="door-t-h">Talento en el encuentro</h3>
+          <p>Convocatoria dirigida a profesionales en activo, recién titulados y perfiles en evolución para entrevistarse directamente el día del encuentro.</p>
+          <span class="btn btn--secondary btn--outline door__cta" id="door-t-cta">Enviar perfil profesional<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -752,7 +801,7 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
   </section>
 
   <!-- 6. PARTICIPACION PARA EMPRESAS -->
-  <section class="section ground-surface" id="participacion" style="--h: 1; --hm: 1" aria-labelledby="participacion-h">
+  <section class="section ground-inverse" id="participacion" style="--h: 1; --hm: 1" aria-labelledby="participacion-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-6">
@@ -761,7 +810,7 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
             <p>Dos formatos pensados para posicionar tu marca y mantener entrevistas directas con perfiles validados por ENAE.</p>
           </div>
           <figure class="campus-panel">
-            <img src="assets/img/modalidades-campus.svg" width="640" height="340" alt="Ilustración arquitectónica del Campus de Espinardo con más de 200 empresas colaboradoras y 150 docentes en ENAE" loading="lazy">
+            <img src="assets/img/modalidades-campus.svg" width="640" height="340" alt="Ilustración arquitectónica del Campus de Espinardo con el sello de la jornada del 14 de abril de 2027" loading="lazy">
           </figure>
         </div>
         <div class="tier-stack span-6 start-7">
@@ -846,7 +895,7 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
           <img src="assets/img/espinardo-card.svg" width="600" height="180" alt="Sello institucional de acceso validado para Future Jobs Day 27 en el Edificio ENAE, Campus de Espinardo" loading="lazy">
         </figure>
         <form class="form reg-form" id="fjd-form" action="mailto:pedro.lopez@enae.es" method="post" enctype="text/plain" data-fix="Revisa {n} campos marcados antes de enviar." data-sending="Enviando tu solicitud…" data-sent="Solicitud enviada. El equipo de Empleo ENAE te responderá tras validarla." data-failed="No se ha podido enviar. Tus datos siguen aquí; inténtalo de nuevo." novalidate>
-        <!-- TODO: añade data-endpoint="https://…" (Formspree/Netlify/PHP) a este <form>: con él se envía por fetch y se muestra la confirmación; sin él se abre el correo (mailto). -->
+        <!-- Envío: pon la URL del servicio de formularios en FORM_ENDPOINT (script al final de la página). Sin ella el formulario abre el correo (mailto) y el adjunto de CV queda oculto. -->
         <div class="mode-switch" role="group" aria-label="Tipo de solicitud">
           <button type="button" data-mode="empresa" aria-pressed="true">Soy empresa</button>
           <button type="button" data-mode="talento" aria-pressed="false">Soy talento</button>
@@ -868,11 +917,13 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
         <div class="form-row2">
           <div class="field">
             <label for="f-tel">Teléfono de contacto</label>
-            <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel">
+            <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\s\(\)\.\-]{9,}" aria-describedby="f-tel-err">
+            <p class="field__error" id="f-tel-err" hidden>Escribe un teléfono válido (mínimo 9 cifras) o déjalo en blanco.</p>
           </div>
           <div class="field is-active" data-for="empresa">
             <label for="f-empresa">Nombre de la empresa</label>
-            <input id="f-empresa" name="empresa" type="text" autocomplete="organization">
+            <input id="f-empresa" name="empresa" type="text" autocomplete="organization" required aria-describedby="f-empresa-err">
+            <p class="field__error" id="f-empresa-err" hidden>Escribe el nombre de tu empresa.</p>
           </div>
           <div class="field" data-for="talento">
             <label for="f-perfil">Tipo de perfil</label>
@@ -910,6 +961,20 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
           </div>
         </div>
 
+        <div class="form-row2" data-for="talento">
+          <div class="field">
+            <label for="f-linkedin">LinkedIn (opcional)</label>
+            <input id="f-linkedin" name="linkedin" type="url" inputmode="url" autocomplete="url" placeholder="https://www.linkedin.com/in/…" aria-describedby="f-linkedin-err">
+            <p class="field__error" id="f-linkedin-err" hidden>Escribe una dirección web completa que empiece por https://</p>
+          </div>
+          <div class="field" data-needs-endpoint>
+            <label for="f-cv">Adjuntar CV (opcional)</label>
+            <input id="f-cv" name="cv" type="file" accept="application/pdf,.pdf" aria-describedby="f-cv-hint f-cv-err">
+            <p class="field__hint" id="f-cv-hint">Solo PDF, máximo 5 MB.</p>
+            <p class="field__error" id="f-cv-err" hidden></p>
+          </div>
+        </div>
+
         <div class="field">
           <label for="f-msg">Mensaje o perfiles buscados (opcional)</label>
           <textarea id="f-msg" name="mensaje" rows="2"></textarea>
@@ -925,24 +990,38 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 
         <div class="reg-form__foot">
           <button class="btn btn--primary" type="submit">Enviar solicitud<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
-          <p class="t-small muted">Se abrirá tu cliente de correo dirigido a Empleo ENAE.</p>
+          <p class="t-small muted" id="f-mailnote">Se abrirá tu cliente de correo dirigido a Empleo ENAE.</p>
         </div>
         <p class="form__status" role="status" data-form-status></p>
       </form>
+      <div class="form-done" id="fjd-done" tabindex="-1" role="group" aria-labelledby="fjd-done-h" hidden>
+        <span class="form-done__tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span>
+        <h3 id="fjd-done-h">Solicitud enviada</h3>
+        <p>El equipo de Empleo ENAE te responderá tras validarla. Si necesitas algo más, escribe a <a class="link" href="mailto:pedro.lopez@enae.es">pedro.lopez@enae.es</a>.</p>
+        <button class="btn btn--secondary" type="button" data-again>Enviar otra solicitud</button>
+      </div>
       </div>
     </div>
   </section>
 </main>
 
 <!-- FOOTER.CLOSING (One closing screen on paper ground, alternating cleanly after white #signup) -->
-<footer class="footer closing" id="contact" style="--h: 1; --hm: 1" aria-labelledby="close-h">
+<footer class="footer closing ground-inverse" id="contact" style="--h: 1; --hm: 1" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Reserva tu plaza para el 14 de abril de 2027</h2>
         <p class="t-lead">Edificio ENAE, Campus de Espinardo · Acceso con inscripción previa y validación.</p>
       </div>
-      <a class="btn btn--primary btn--xl" href="#signup">Reservar plaza<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div class="closing__count">
+        <div class="countdown" data-countdown="2027-04-14T09:00:00+02:00" role="group" aria-label="Cuenta atrás hasta el 14 de abril de 2027 a las 9:00">
+          <span class="countdown__unit"><b data-cd="d">–</b><small>días</small></span>
+          <span class="countdown__unit"><b data-cd="h">–</b><small>horas</small></span>
+          <span class="countdown__unit"><b data-cd="m">–</b><small>minutos</small></span>
+        </div>
+        <p class="closing__note">Plazas limitadas · Validación previa por ENAE</p>
+        <p class="closing__who"><a class="link" href="#signup?tipo=empresa">Soy empresa</a><a class="link" href="#signup?tipo=talento">Soy talento</a></p>
+      </div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -994,13 +1073,28 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
 <script type="module" src="assets/layout/layout.js"></script>
 <script>
 (function () {
-  // Live day countdown in hero badge (14 Abr 2027 09:00 CEST)
-  var target = new Date('2027-04-14T09:00:00+02:00').getTime();
-  var cd = document.getElementById('countdown-days');
-  if (cd) {
-    var days = Math.max(0, Math.ceil((target - Date.now()) / 86400000));
-    cd.textContent = days > 0 ? 'Faltan ' + days + ' días' : '14 abr 2027';
-  }
+  // URL del servicio de formularios (Formspree, Netlify Forms, un endpoint PHP propio…) o del backend de ENAE.
+  // Mientras esté vacía, el formulario sigue abriendo el correo (mailto) y el adjunto de CV permanece oculto.
+  // También puede ponerse como data-endpoint="https://…" en <form id="fjd-form">.
+  const FORM_ENDPOINT = '';
+
+  // Cuenta atrás (días / horas / minutos) hasta el 14 abr 2027 09:00 Europe/Madrid (CEST, +02:00).
+  // Reutilizable: cualquier [data-countdown] con la fecha objetivo. Se actualiza una vez por minuto.
+  document.querySelectorAll('[data-countdown]').forEach(function (el) {
+    var target = new Date(el.dataset.countdown).getTime();
+    var out = { d: el.querySelector('[data-cd="d"]'), h: el.querySelector('[data-cd="h"]'), m: el.querySelector('[data-cd="m"]') };
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+    function tick() {
+      var ms = Math.max(0, target - Date.now());
+      out.d.textContent = pad(Math.floor(ms / 864e5));
+      out.h.textContent = pad(Math.floor(ms % 864e5 / 36e5));
+      out.m.textContent = pad(Math.floor(ms % 36e5 / 6e4));
+      el.classList.toggle('is-over', ms === 0);
+    }
+    tick();
+    setInterval(tick, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
+  });
 
   // Mapa 3D: se activa con un clic para no secuestrar el scroll de la página
   var map = document.querySelector('[data-map]');
@@ -1016,7 +1110,10 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
   // Empresa / Talento segmented toggle & pre-selection from cards/CTAs
   var form = document.getElementById('fjd-form');
   if (!form) return;
+  // El nombre de empresa solo es obligatorio en modo empresa (un campo desactivado no se valida).
+  var empresa = document.getElementById('f-empresa');
   function setMode(mode) {
+    if (empresa) empresa.required = mode === 'empresa';
     form.querySelectorAll('[data-mode]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
     });
@@ -1026,16 +1123,92 @@ main > #participacion .section-head { margin-bottom: var(--s-4); }
       field.querySelectorAll('input, select').forEach(function (el) { el.disabled = !active; });
     });
   }
+  // Con endpoint el envío es por fetch (system.js); sin él, mailto de respaldo.
+  var endpoint = (FORM_ENDPOINT || form.dataset.endpoint || '').trim();
+  var live = /^https?:\/\//.test(endpoint) || endpoint.charAt(0) === '/';
+  if (live) {
+    form.dataset.endpoint = endpoint;
+    form.setAttribute('data-live', '');
+    var note = document.getElementById('f-mailnote');
+    if (note) note.hidden = true;
+  }
+
   setMode('empresa');
   form.querySelectorAll('[data-mode]').forEach(function (btn) {
     btn.addEventListener('click', function () { setMode(btn.dataset.mode); });
   });
+  // CV: solo PDF y hasta 5 MB. El aviso lo pinta system.js junto al campo (aria-describedby="f-cv-err").
+  var cv = document.getElementById('f-cv');
+  if (cv) {
+    var checkCv = function () {
+      var f = cv.files && cv.files[0];
+      var msg = '';
+      if (f && !/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') msg = 'El CV debe ser un archivo PDF.';
+      else if (f && f.size > 5 * 1024 * 1024) msg = 'El CV no puede superar 5 MB.';
+      cv.setCustomValidity(msg);
+    };
+    cv.addEventListener('input', checkCv);
+    cv.addEventListener('change', checkCv);
+    form.addEventListener('reset', function () { cv.setCustomValidity(''); });
+  }
+
+  // Éxito: la confirmación ocupa el sitio del formulario y recibe el foco.
+  var done = document.getElementById('fjd-done');
+  var status = form.querySelector('[data-form-status]');
+  form.addEventListener('form:sent', function () {
+    form.hidden = true;
+    if (done) { done.hidden = false; done.focus(); }
+  });
+  if (done) {
+    done.querySelector('[data-again]').addEventListener('click', function () {
+      done.hidden = true;
+      form.hidden = false;
+      form.querySelector('input:not([disabled])').focus();
+    });
+  }
+  // Error: el aviso de system.js lleva a mano "Reintentar" y la dirección de correo.
+  form.addEventListener('form:failed', function () {
+    if (!status) return;
+    var retry = document.createElement('button');
+    retry.type = 'button'; retry.className = 'link'; retry.textContent = 'Reintentar';
+    retry.addEventListener('click', function () { form.requestSubmit(); });
+    var mail = document.createElement('a');
+    mail.className = 'link'; mail.href = 'mailto:pedro.lopez@enae.es'; mail.textContent = 'o escribe a pedro.lopez@enae.es';
+    status.append(' ', retry, ' ', mail);
+    retry.focus();
+  });
+
   document.querySelectorAll('[data-pick]').forEach(function (el) {
     el.addEventListener('click', function () {
       setMode(el.dataset.pick);
       if (el.dataset.nivel && form.modalidad) form.modalidad.value = el.dataset.nivel;
     });
   });
+
+  // Enlaces #signup?tipo=empresa|talento: eligen la pestaña del formulario, llevan a #signup y ponen el foco
+  // en el primer campo. Reutiliza setMode (la misma lógica que los botones "Soy empresa / Soy talento").
+  function applyTipo(hash) {
+    var m = /^#signup\?(?:[^#]*&)?tipo=(empresa|talento)(?:&[^#]*)?$/.exec(hash || '');
+    if (!m) return false;
+    setMode(m[1]);
+    if (done && !done.hidden) { done.hidden = true; form.hidden = false; }
+    var target = document.getElementById('signup');
+    if (target) target.scrollIntoView();
+    var first = form.querySelector('input:not([disabled])');
+    if (first) first.focus({ preventScroll: true });
+    return true;
+  }
+  // El hash lleva "?", así que el navegador no encontraría el id: se gestiona aquí (también si ya estás en ese hash).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#signup?"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var href = a.getAttribute('href');
+    if (applyTipo(href)) { e.preventDefault(); history.pushState(null, '', href); }
+  });
+  window.addEventListener('hashchange', function () { applyTipo(location.hash); });
+  // Al cargar, cuando ya está montado el layout (las alturas de sección se fijan después del primer pintado).
+  function onLoad() { requestAnimationFrame(function () { applyTipo(location.hash); }); }
+  if (document.readyState === 'complete') onLoad(); else window.addEventListener('load', onLoad);
 })();
 </script>
 </body>

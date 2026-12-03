@@ -245,7 +245,8 @@ function openNow() {
    as it is typed in. With data-endpoint (the client's form address) the form is sent by fetch: "Sending" shows after
    300ms, then data-sent once the address answers 2xx, else data-failed; the button is held only while it sends.
    Without data-endpoint the browser sends it its own way (a mailto: stand-in opens the mail app) and no success line
-   is ever shown. Paste is never blocked. */
+   is ever shown. Paste is never blocked. The form also fires form:sending, form:sent and form:failed so a page can
+   show its own confirmation or retry panel. */
 function forms() {
   document.querySelectorAll('form.form').forEach(form => {
     form.noValidate = true;
@@ -293,12 +294,13 @@ function forms() {
       const button = form.querySelector('[type="submit"]');
       const wait = setTimeout(() => say(form.dataset.sending || 'Sending'), 300);
       if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+      form.dispatchEvent(new CustomEvent('form:sending'));
       try {
         const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
-        clearTimeout(wait); form.reset(); say(form.dataset.sent || 'Sent.');
+        clearTimeout(wait); form.reset(); say(form.dataset.sent || 'Sent.'); form.dispatchEvent(new CustomEvent('form:sent'));
       } catch {
-        clearTimeout(wait); say(form.dataset.failed || 'Not sent: the connection failed. Your words are still here; try again.');
+        clearTimeout(wait); say(form.dataset.failed || 'Not sent: the connection failed. Your words are still here; try again.'); form.dispatchEvent(new CustomEvent('form:failed'));
       } finally {
         if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
       }

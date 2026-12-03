@@ -3,7 +3,7 @@
   <!-- Architectural frame -->
   <rect x="44" y="44" width="712" height="512" rx="16" fill="#2B2D2B" stroke="#E3DCD1" stroke-opacity="0.18" stroke-width="1.5"/>
   <!-- Top header bar inside card -->
-  <text x="80" y="96" font-family="Ronzino, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6" fill="#E3DCD1" fill-opacity="0.72">FORMATO ESTRELLA · 3 DE MARZO DE 2027</text>
+  <text x="80" y="96" font-family="Ronzino, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6" fill="#E3DCD1" fill-opacity="0.72">FORMATO ESTRELLA · 14 DE ABRIL DE 2027</text>
   <text x="80" y="138" font-family="Mattone, Arial Black, sans-serif" font-size="34" fill="#F7F4EE">Speed Job Dating</text>
   <rect x="598" y="84" width="122" height="32" rx="16" fill="#9B2935"/>
   <text x="659" y="105" text-anchor="middle" font-family="Ronzino, Arial, sans-serif" font-size="13" font-weight="500" fill="#F7F4EE">Edificio ENAE</text>
