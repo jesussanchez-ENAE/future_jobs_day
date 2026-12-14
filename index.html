@@ -229,6 +229,8 @@ article.card.profile-tile {
   .stairs__person { left: 70.05%; top: 7.48%; height: 39.72%; }
   .stairs__shadow { left: 69.3%; top: 43.7%; width: 8.07%; height: 4.54%; filter: blur(.9cqw); }
   .steps { position: absolute; inset: 0; display: block; }
+  /* stair, character, dots and step texts move right together (same amount, so they stay aligned) to clear the title block */
+  .stairs__scene, .steps { translate: 6cqw 0; }
   .steps li { position: absolute; left: var(--x); top: var(--y); display: block; }
   .steps li > div { position: absolute; left: var(--dx); top: var(--dy); width: max-content; }
   .steps__n { display: block; font-size: 3.7cqw; }
