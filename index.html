@@ -95,8 +95,37 @@
 .door__art { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 10px; height: clamp(190px, 21vw, 260px); overflow: hidden; border-radius: var(--r-md); background: var(--p-bg); padding: 14px 14px 0; }
 .door__art img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; transition: transform .35s var(--ease); }
 .door__art--people img { height: 94%; min-width: 0; flex: 0 1 auto; }
-/* the first door shows a piece of the isometric scene: the building and its stairs */
-.door__art .door__scene { position: absolute; left: 50%; top: 50%; height: auto; width: min(130%, 720px); max-width: none; transform: translate(-50%, -70%); }
+/* the first door: the company's request (profiles + areas) and the candidates ENAE validates for it.
+   A 540x250 composition drawn in --u units, so it scales with the box (container query units) and never crops */
+.door__art--brief { display: block; padding: 0; container-type: size; }
+.brief { --u: min(calc(100cqw / 540), calc(100cqh / 250)); position: absolute; left: 50%; top: 50%; width: calc(540 * var(--u)); height: calc(250 * var(--u)); translate: -50% -50%; font-family: var(--font-text); }
+.brief > * { position: absolute; display: block; }
+.brief__card { left: calc(34 * var(--u)); top: calc(22 * var(--u)); width: calc(236 * var(--u)); padding: calc(16 * var(--u)) calc(18 * var(--u)) calc(14 * var(--u)); border-radius: calc(16 * var(--u));
+  background: var(--p-surface); box-shadow: 0 calc(14 * var(--u)) calc(30 * var(--u)) calc(-14 * var(--u)) rgba(32, 34, 33, .35), inset 0 0 0 1px rgba(255, 255, 255, .8); rotate: -4deg; transition: rotate .35s var(--ease), translate .35s var(--ease); }
+.brief__card > span { display: block; }
+.brief__eyebrow { display: flex !important; align-items: center; gap: calc(7 * var(--u)); font-size: calc(10.5 * var(--u)); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--p-muted); }
+.brief__eyebrow i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: calc(2 * var(--u)); background: var(--p-accent); }
+.brief__title { margin-top: calc(9 * var(--u)); font: 400 calc(23 * var(--u))/1.02 var(--font-display); letter-spacing: -.02em; color: var(--p-ink); }
+.brief__chips { display: flex !important; flex-wrap: wrap; gap: calc(6 * var(--u)); margin-top: calc(14 * var(--u)); }
+.brief__chips b { padding: calc(5 * var(--u)) calc(8 * var(--u)); white-space: nowrap; border-radius: 99px; font-size: calc(11 * var(--u)); font-weight: 600; line-height: 1; color: #fff; }
+.brief__chip--a { background: var(--p-accent); } .brief__chip--b { background: #24786b; } .brief__chip--c { background: #595974; }
+.brief__meta { display: flex !important; justify-content: space-between; margin-top: calc(13 * var(--u)); padding-top: calc(10 * var(--u)); border-top: 1px dashed color-mix(in oklab, var(--p-ink) 28%, transparent); font-size: calc(11 * var(--u)); color: var(--p-muted); }
+.brief__meta span:first-child { font-weight: 600; color: var(--p-ink); }
+.brief__link { inset: 0; width: 100%; height: 100%; overflow: visible; }
+.brief__link path { fill: none; stroke: var(--p-ink); stroke-width: 2; stroke-dasharray: 6 4.5; }
+.brief__link circle { fill: var(--p-accent); stroke: #fff; stroke-width: 2.5; }
+.brief__list { left: calc(300 * var(--u)); top: calc(42 * var(--u)); width: calc(212 * var(--u)); display: grid !important; gap: calc(9 * var(--u)); rotate: 3deg; transition: rotate .35s var(--ease), translate .35s var(--ease); }
+.brief__row { display: flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(9 * var(--u)) calc(10 * var(--u)); border-radius: calc(12 * var(--u)); background: var(--p-surface); box-shadow: 0 calc(8 * var(--u)) calc(18 * var(--u)) calc(-10 * var(--u)) rgba(32, 34, 33, .3); }
+.brief__row:nth-child(2) { translate: calc(14 * var(--u)) 0; } .brief__row:nth-child(3) { translate: calc(4 * var(--u)) 0; }
+.brief__av { flex: none; display: grid; place-items: center; width: calc(32 * var(--u)); height: calc(32 * var(--u)); border-radius: 50%; font-size: calc(11 * var(--u)); font-weight: 700; color: #fff; }
+.brief__av--1 { background: var(--p-accent); } .brief__av--2 { background: #24786b; } .brief__av--3 { background: #595974; }
+.brief__who { display: grid; min-width: 0; line-height: 1.15; white-space: nowrap; }
+.brief__who b { font-size: calc(12.5 * var(--u)); font-weight: 600; color: var(--p-ink); }
+.brief__who small { font-size: calc(10.5 * var(--u)); color: var(--p-muted); }
+.brief__ok { margin-left: auto; display: inline-flex; align-items: center; gap: calc(3 * var(--u)); padding: calc(4 * var(--u)) calc(7 * var(--u)); border-radius: 99px; background: color-mix(in oklab, #24786b 14%, #fff); font-size: calc(10 * var(--u)); font-weight: 600; color: #1d6358; }
+.brief__ok svg { width: calc(11 * var(--u)); height: calc(11 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.brief__seal { left: calc(234 * var(--u)); top: calc(8 * var(--u)); width: calc(58 * var(--u)); height: calc(58 * var(--u)); display: grid !important; place-items: center; border-radius: 50%; background: var(--p-ink); color: var(--p-surface);
+  font: 400 calc(10 * var(--u))/1.05 var(--font-display); text-align: center; letter-spacing: .02em; rotate: -12deg; box-shadow: 0 0 0 calc(4 * var(--u)) var(--p-bg); }
 .door__tag { font-size: var(--t-label); font-weight: 500; color: var(--accent); }
 .door > h3 { margin: 0; font-weight: 600; }
 .door > p { margin: 0; }
@@ -105,12 +134,14 @@
 @media (hover: hover) {
   .door:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(32, 34, 33, .13); }
   .door:hover .door__art--people img { transform: translateY(-4px); }
-  .door:hover .door__art .door__scene { transform: translate(-48%, -70%); }
+  .door:hover .brief__card { rotate: -6deg; translate: calc(-4 * var(--u)) calc(-3 * var(--u)); }
+  .door:hover .brief__list { rotate: 4deg; translate: calc(4 * var(--u)) calc(-3 * var(--u)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .door, .door__art img { transition: none; }
   .door:hover, .door:hover .door__art img { transform: none; }
-  .door:hover .door__art .door__scene { transform: translate(-50%, -70%); }
+  .brief__card, .brief__list { transition: none; }
+  .door:hover .brief__card { rotate: -4deg; translate: none; } .door:hover .brief__list { rotate: 3deg; translate: none; }
 }
 
 /* Section 3: Talento profiles & aligned 10-sector grid */
@@ -630,8 +661,23 @@ footer.closing#contact .closing__cta { min-height: auto; }
       </div>
       <div class="grid doors">
         <a class="card door m-nolift span-6" href="#signup?tipo=empresa" data-pick="empresa" aria-labelledby="door-e-h door-e-cta">
-          <span class="door__art" aria-hidden="true">
-            <img class="door__scene" src="assets/img/hero-campus-1100.webp" width="1100" height="966" alt="" loading="lazy">
+          <!-- la empresa pide perfiles y áreas; ENAE le devuelve candidaturas validadas (sin repetir el edificio del hero) -->
+          <span class="door__art door__art--brief" aria-hidden="true">
+            <span class="brief">
+              <span class="brief__card">
+                <span class="brief__eyebrow"><i></i>Solicitud de empresa</span>
+                <span class="brief__title">Buscamos<br>3 perfiles</span>
+                <span class="brief__chips"><b class="brief__chip--a">Comercial</b><b class="brief__chip--b">Data &amp; BI</b><b class="brief__chip--c">Operaciones</b></span>
+                <span class="brief__meta"><span>Mesa 07</span><span>14 abr · 10:30</span></span>
+              </span>
+              <svg class="brief__link" viewBox="0 0 540 250"><path d="M262 150C300 160 292 86 318 74"/><circle cx="262" cy="150" r="5.5"/></svg>
+              <span class="brief__list">
+              <span class="brief__row"><span class="brief__av brief__av--1">AL</span><span class="brief__who"><b>Perfil 01</b><small>Comercial</small></span><span class="brief__ok"><svg viewBox="0 0 12 12"><path d="M2.6 6.3 5 8.6l4.4-5"/></svg>Validada</span></span>
+              <span class="brief__row"><span class="brief__av brief__av--2">JM</span><span class="brief__who"><b>Perfil 02</b><small>Data &amp; BI</small></span><span class="brief__ok"><svg viewBox="0 0 12 12"><path d="M2.6 6.3 5 8.6l4.4-5"/></svg>Validada</span></span>
+              <span class="brief__row"><span class="brief__av brief__av--3">SR</span><span class="brief__who"><b>Perfil 03</b><small>Operaciones</small></span><span class="brief__ok"><svg viewBox="0 0 12 12"><path d="M2.6 6.3 5 8.6l4.4-5"/></svg>Validada</span></span>
+              </span>
+              <span class="brief__seal">ENAE<br>valida</span>
+            </span>
           </span>
           <span class="door__tag">Para empresas</span>
           <h3 id="door-e-h">Empresas en el encuentro</h3>
