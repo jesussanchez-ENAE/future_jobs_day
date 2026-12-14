@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/orbit-hero/orbit-hero.css?v=3">
 
 <style>
 @font-face {
@@ -233,21 +234,6 @@ article.card.profile-tile {
     border: max(2px, .16cqw) solid var(--accent); transform: translate(var(--rx, 0cqw), var(--ry, 0cqw)); transition: transform .8s cubic-bezier(.3, .7, .2, 1); animation: proceso-ring 2.2s ease-out infinite; }
 }
 @keyframes proceso-ring { from { box-shadow: 0 0 0 0 rgb(155 41 53 / .45); } to { box-shadow: 0 0 0 1.6cqw rgb(155 41 53 / 0); } }
-
-/* 5.2 Living hero. Parallax (fine pointer only) uses the independent `translate` property so it never fights the card rotation;
-   the float is a slow transform loop per card (out of phase). Both off under prefers-reduced-motion; the float also pauses off-screen. */
-@media (prefers-reduced-motion: no-preference) {
-  .poster-hero .poster__card { animation: poster-float var(--fl, 5s) ease-in-out var(--fd, 0s) infinite; }
-  .poster-hero .poster__card--1 { --fl: 5s;   --fd: 0s; }
-  .poster-hero .poster__card--2 { --fl: 6s;   --fd: -2.2s; }
-  .poster-hero .poster__card--3 { --fl: 4.4s; --fd: -1.1s; }
-  .poster-hero.is-idle .poster__card { animation-play-state: paused; }
-}
-@keyframes poster-float { 0%, 100% { transform: rotate(var(--r, 0deg)) translateY(0); } 50% { transform: rotate(var(--r, 0deg)) translateY(-4px); } }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .poster-hero .poster__img { translate: calc(var(--mx, 0) * -6px) calc(var(--my, 0) * -6px); }   /* the scene: ±6px, against the pointer */
-  .poster-hero .poster__card { translate: calc(var(--mx, 0) * 12px) calc(var(--my, 0) * 12px); }  /* cards 01-03: ±12px, with it (nearer) */
-}
 
 /* 5.5 Micro-interactions. Buttons (150ms background, arrow +3px) and links already live in motion.css/system.css: nothing duplicated.
    Section entrance: fade + 12px rise, once, 400ms (JS marks only blocks that start below the fold, so nothing flashes and no-JS shows all).
@@ -481,143 +467,16 @@ footer.closing#contact .closing__cta { min-height: auto; }
 .closing__note { margin: 0; font: 600 13px/1.3 var(--font-text); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .closing__who { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
 
-/* HERO = the Figma hero frame (1544x870): green label, "Day 27" outlined, burgundy date box, the
-   Figma campus (circle, building, people, dashed links) and three tilted cards. On a desktop the
-   whole frame is one stage scaled to the screen; 1u = one Figma pixel. */
-.poster-hero {
-  --teal: #319686; --lilac: #7e7e98; --card-ink: #1e1e1e;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .16 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    #e3ddd1;
-  overflow: clip;
-}
-.poster__copy { display: grid; justify-items: start; gap: var(--s-4); }
-.poster__copy > * { margin: 0; }
-/* the label: the green box of Frame_2, white capitals in the text face */
-.poster__label { display: inline-block; background: var(--teal); color: #fff; text-transform: uppercase; font: 700 clamp(15px, 4.4vw, 22px)/1.18 var(--font-text); letter-spacing: .005em; padding: .6em .8em; }
-.poster__label br { display: none; }
-.poster__title { --fs: clamp(34px, 11vw, 64px); position: relative; }
-.poster-hero h1 { font-family: var(--font-display); font-size: var(--fs); line-height: 1.04; letter-spacing: -0.01em; margin: 0; color: var(--ink); text-wrap: nowrap; }
-.poster__l1, .poster__l2 { display: block; }
-.poster__l2 { color: var(--accent); }
-/* the "27" is a year, not a day: it reads as '27 (apostrophe in the markup). Discarded alternative: keep "27"
-   without the apostrophe but smaller and on the baseline of "Day" (it broke the two-line lockup) */
-.poster__27 { color: transparent; -webkit-text-stroke: max(1.5px, calc(var(--fs) * .028)) var(--accent); margin-left: .14em; }
-/* the date block of Frame_2: burgundy, "14" big beside ABRIL / 2027, a thin rule, then pin + place (no text under 12px) */
-.poster__date { display: grid; justify-items: start; width: fit-content; min-width: 0; background: var(--accent); color: #fff; padding: 10px 18px 9px; box-shadow: 3px 3px 0 #641922; }
-.poster__when { display: flex; align-items: center; gap: .3em; padding-bottom: 7px; width: 100%; border-bottom: 1px solid rgb(255 255 255 / .55); }
-.poster__day { font: 700 clamp(44px, 12vw, 58px)/1 var(--font-text); letter-spacing: -.03em; }
-.poster__my { display: grid; font: 700 clamp(19px, 5vw, 24px)/1.02 var(--font-text); letter-spacing: .01em; }
-.poster__place { display: flex; align-items: center; gap: 7px; padding-top: 7px; font: 500 14px/1.25 var(--font-text); white-space: nowrap; }
-.poster__place svg { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.poster__tagline { font: 500 clamp(24px, 6.4vw, 38px)/1 var(--font-text); color: var(--ink); letter-spacing: -0.02em; }
-.poster__swash { position: relative; white-space: nowrap; }
-.poster__swash em { font-style: normal; color: var(--accent); }
-.poster__swash svg { position: absolute; left: -1%; bottom: -.36em; width: 104%; height: .42em; color: var(--accent); overflow: visible; }
-.poster__limit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); }
-/* "Plazas limitadas": a small tag beside the countdown (two short lines), not a black box */
-.poster__badge { display: inline-flex; align-items: center; gap: 8px; max-width: 8.5em; color: var(--ink); font: 600 13px/1.2 var(--font-text); text-transform: uppercase; letter-spacing: .08em; }
-.poster__sq { width: 9px; height: 9px; background: var(--accent); flex: none; }
-/* countdown: days / hours / minutes, big numbers over small labels. Reusable (hero and footer): data-countdown holds
-   the target, the script fills the [data-cd] numbers once a minute */
+/* countdown: days / hours / minutes, big numbers over small labels. Reusable (hero and footer) */
 .countdown { display: inline-flex; align-items: flex-start; font-variant-numeric: tabular-nums; }
-.countdown__unit { display: grid; justify-items: start; gap: 4px; padding: 0 12px; border-left: 1px solid var(--line-strong); }
+.countdown__unit { display: grid; justify-items: start; gap: 2px; padding: 0 12px; border-left: 1px solid var(--line-strong); }
 .countdown__unit:first-child { padding-left: 0; border-left: 0; }
 .countdown__unit b { min-width: 2ch; font: 400 var(--cd-fs, 32px)/1 var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
-.countdown__unit small { font: 500 13px/1.2 var(--font-text); color: var(--muted); }
+.countdown__unit small { font: 500 12px/1.2 var(--font-text); color: var(--muted); }
 .countdown.is-over b { color: var(--accent); }
-/* the two doors: the secondary keeps its outline on every width (system.css turns it into a link on phones) */
-.poster-hero .btn-row > .btn--outline { background: transparent; border: 1.5px solid var(--ink); text-decoration: none; }
-.poster-hero .btn-row > .btn--outline:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); border-color: var(--ink); }
-.poster__more { justify-self: start; margin-top: var(--s-2); font-size: var(--t-small); }
-.poster__cta { display: grid; justify-items: start; gap: var(--s-4); }
-.poster__cta > * { margin: 0; }
 
-/* the art: the Figma frame from (60,150) to (1570,1475) as one picture; the cards on top, placed in
-   the same frame's numbers (% of that box) */
-.poster__art { position: relative; margin-top: var(--s-6); }
-.poster__img { display: block; width: 100%; height: auto; }
-.poster__cards { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: grid; gap: var(--s-3); }
-.poster__card { --c: var(--teal); container-type: inline-size; background: #f8f8f8; box-shadow: 0 4px 30px rgba(0, 0, 0, .18); color: var(--card-ink); }
-.poster__card-in { --k: min(calc(100cqw / 290), .8px); display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: calc(18.8 * var(--k)); padding: calc(30 * var(--k)) calc(24.9 * var(--k)) calc(32 * var(--k)); }
-.poster__ico { width: calc(61.5 * var(--k)); aspect-ratio: 1; background: var(--c); display: grid; place-items: center; }
-.poster__ico svg { width: 60%; height: 60%; }
-.poster__ico--2 svg { width: 66%; height: 66%; }
-.poster__ico--3 svg { width: 75%; height: 75%; }
-.poster__num { font: 700 calc(47.4 * var(--k))/.94 var(--font-text); color: var(--c); }
-.poster__card strong { grid-column: 1 / -1; margin-top: calc(22.7 * var(--k)); font: 700 calc(33.9 * var(--k))/.94 var(--font-text); letter-spacing: -0.01em; }
-.poster__card span.poster__desc { grid-column: 1 / -1; margin-top: calc(25.6 * var(--k)); font: 400 calc(23.4 * var(--k))/.98 var(--font-text); }
-.poster__card--2 { --c: var(--lilac); }
-.poster__card--3 { --c: var(--accent); }
-@media (min-width: 640px) and (max-width: 1023px) {
-  .poster__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .poster__title { --fs: 76px; }
-  .poster__tagline { font-size: 40px; }
-  .poster__art { width: min(100%, 720px); justify-self: center; }
-}
 @media (max-width: 1023px) {
   .stairs__scene { width: min(100%, 680px); align-self: center; }
-  main > .hero.poster-hero { height: auto; min-height: 100svh; }
-  .poster { display: grid; }
-  .poster__card strong br, .poster__card .poster__desc br { display: none; }
-}
-/* phone: cards 01-03 as compact rows (icon left, number / title / line right), not three full squares before the first content */
-@media (max-width: 639px) {
-  .poster__cards { margin-top: var(--s-3); gap: var(--s-2); }
-  .poster__card-in { --k: .56px; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; padding: 14px 16px; align-items: start; }
-  .poster__ico { grid-row: 1 / span 3; width: 48px; align-self: center; }
-  .poster__num { font-size: 20px; line-height: 1; }
-  .poster__card strong { grid-column: 2; margin-top: 0; font-size: 19px; line-height: 1.1; }
-  .poster__card span.poster__desc { grid-column: 2; margin-top: 0; font-size: 14px; line-height: 1.3; color: var(--p-muted); }
-}
-
-@media (min-width: 1024px) {
-  /* the stage: Frame_2 (1920x1080), 1u = one px of it. It fills the width and is never shorter than the window when
-     the window is 16:9 or wider; on a taller window it scales up to 10% past the width (the right bleed is cropped)
-     so the hero stays close to the fold. The fixed nav (72px) floats over the top of the stage, it does not shrink it. */
-  .poster-hero { --u: max(calc(100vw / 1920), min(calc(100svh / 1080), calc(110vw / 1920))); }
-  main > .hero.poster-hero { padding: 0; display: block; height: calc(1080 * var(--u)); min-height: 0; }
-  .poster-hero > .wrap { width: 100%; max-width: none; padding: 0; height: auto; display: block; }
-  .poster { position: relative; display: block; width: calc(1920 * var(--u)); height: calc(1080 * var(--u)); container-type: inline-size; }
-  .poster__copy { position: absolute; inset: 0; z-index: 2; display: block; pointer-events: none; }
-  .poster__copy > *, .poster__cta { pointer-events: auto; }
-  .poster__copy > * { position: absolute; }
-  .poster__label { display: block; left: calc(99 * var(--u)); top: calc(140 * var(--u)); width: calc(727 * var(--u)); height: calc(174 * var(--u)); box-sizing: border-box; padding: calc(28 * var(--u)) calc(27 * var(--u)); font-size: calc(52 * var(--u)); line-height: calc(59 * var(--u)); letter-spacing: 0; white-space: nowrap; }
-  .poster__label br { display: inline; }
-  .poster__title { position: static; }
-  .poster-hero h1 { position: absolute; left: calc(110 * var(--u)); top: calc(330 * var(--u)); font-size: calc(88 * var(--u)); line-height: calc(108 * var(--u)); letter-spacing: 0; }
-  .poster__27 { margin-left: -.03em; -webkit-text-stroke-width: calc(2.6 * var(--u)); }
-  .poster__date { position: absolute; left: calc(570 * var(--u)); top: calc(430 * var(--u)); width: calc(257 * var(--u)); min-width: 0; height: calc(111 * var(--u)); box-sizing: border-box; padding: calc(8 * var(--u)) calc(20 * var(--u)) calc(7 * var(--u)); box-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 #641922; }
-  .poster__when { gap: calc(14 * var(--u)); padding-bottom: calc(8 * var(--u)); }
-  .poster__day { font-size: calc(66 * var(--u)); }
-  .poster__my { font-size: calc(27 * var(--u)); }
-  .poster__place { gap: calc(8 * var(--u)); padding-top: calc(8 * var(--u)); font-size: max(12px, calc(14 * var(--u))); }
-  .poster__tagline { left: calc(111 * var(--u)); top: calc(575 * var(--u)); font: 700 calc(45 * var(--u)) / calc(44 * var(--u)) var(--font-text); letter-spacing: 0; }
-  .poster__swash svg { left: -15%; width: 128%; bottom: -.55em; height: .55em; }
-  /* the free zone under the tagline, left of card 01 (x 99-600, y 710-1000): countdown + tag, the two doors stacked, the link */
-  .poster__cta { position: absolute; left: calc(99 * var(--u)); top: calc(722 * var(--u)); width: calc(480 * var(--u)); gap: calc(18 * var(--u)); }
-  .poster__limit { gap: calc(8 * var(--u)) calc(22 * var(--u)); }
-  .poster-hero .countdown { --cd-fs: clamp(26px, calc(40 * var(--u)), 48px); }
-  .poster-hero .btn-row { flex-direction: column; align-items: flex-start; gap: calc(14 * var(--u)); }
-  .poster-hero .btn-row .btn { height: max(42px, calc(54 * var(--u))); padding: 0 calc(26 * var(--u)); gap: calc(9 * var(--u)); font-size: max(14px, calc(18 * var(--u))); }
-  .poster__more { font-size: max(14px, calc(17 * var(--u))); margin: 0; }
-  /* the scene: scale 1.22 of the 1100px artwork, circle centred at (1438, 340) r 400, bleeding right, bottom and top */
-  .poster__art { position: absolute; margin: 0; left: calc(586 * var(--u)); top: calc(-68 * var(--u)); width: calc(1343 * var(--u)); aspect-ratio: 1510 / 1325; }
-  .poster__img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .poster__cards { position: absolute; inset: 0; margin: 0; display: block; }
-  .poster__card { position: absolute; left: var(--x); top: var(--y); width: 19.205%; aspect-ratio: 1; transform-origin: 0 0; transform: rotate(var(--r)); box-shadow: 0 calc(3.5 * var(--u)) calc(26 * var(--u)) rgba(0, 0, 0, .25); }
-  .poster__card-in { --k: calc(100cqw / 290); position: absolute; inset: 0; display: block; padding: 0; }
-  .poster__card-in > * { position: absolute; margin: 0 !important; white-space: nowrap; }
-  .poster__ico { left: calc(24.9 * var(--k)); top: calc(30 * var(--k)); }
-  .poster__ico svg { position: absolute; left: calc(13 * var(--k)); top: calc(13 * var(--k)); width: calc(35.1 * var(--k)); height: calc(35.1 * var(--k)); }
-  .poster__ico--2 svg { left: calc(10.6 * var(--k)); top: calc(10.6 * var(--k)); width: calc(40.4 * var(--k)); height: calc(40.4 * var(--k)); }
-  .poster__ico--3 svg { left: calc(7.7 * var(--k)); top: calc(7.7 * var(--k)); width: calc(46.1 * var(--k)); height: calc(46.1 * var(--k)); }
-  .poster__num { left: calc(105.2 * var(--k)); top: calc(38.7 * var(--k)); line-height: .94; }
-  .poster__card strong { left: calc(24.9 * var(--k)); top: calc(114.2 * var(--k)); line-height: .94; letter-spacing: 0; }
-  .poster__card span.poster__desc { left: calc(24.9 * var(--k)); top: calc(203.5 * var(--k)); font-size: max(13px, calc(23.4 * var(--k))); line-height: 1.02; }
-  .poster__card--1 { --x: 1.03%; --y: 58.05%; --r: -16.29deg; }
-  .poster__card--3 { --x: 41.79%; --y: 66.09%; --r: 7.24deg; }
-  .poster__card--2 { --x: 65.64%; --y: 11.8%; --r: 14.14deg; }
 }
 
 .footer ul.footer__social, .footer__legal-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
@@ -673,7 +532,7 @@ footer.closing#contact .closing__cta { min-height: auto; }
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 </head>
-<body>
+<body class="p-orbit">
 <!-- type: service
      deal: hero split, nav nav-mega, close close-type, footer footer-columns, rhythm surface-pairs + dark-band, buttons arrow, mark client-logo
      moments: none -->
@@ -701,44 +560,63 @@ footer.closing#contact .closing__cta { min-height: auto; }
 </header>
 
 <main id="top">
-  <!-- 1. HERO (portada del dossier Future Jobs Day 27) -->
-  <section class="hero poster-hero" data-enter aria-labelledby="hero-h">
-    <div class="wrap">
-      <div class="hero-text poster">
-        <div class="poster__copy">
-          <p class="poster__label">Encuentro de <br>empleabilidad de ENAE</p>
-          <div class="poster__title">
-            <h1 id="hero-h" data-enter-whole><span class="poster__l1">Future Jobs</span> <span class="poster__l2">Day <span class="poster__27">&rsquo;27</span></span></h1>
-            <div class="poster__date">
-              <time class="poster__when" datetime="2027-04-14"><b class="poster__day">14</b> <span class="poster__my"><span>ABRIL</span> <span>2027</span></span></time>
-              <span class="poster__place"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s5-4.3 5-8.2a5 5 0 0 0-10 0c0 3.9 5 8.2 5 8.2z"/><circle cx="8" cy="6.3" r="1.8"/></svg>Campus de Espinardo, Murcia</span>
-            </div>
-          </div>
-          <p class="poster__tagline">El lugar donde el <br>talento <span class="poster__swash">se <em>encuentra.</em><svg viewBox="0 0 250 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 21C50 12 110 5 160 3.5S230 2 247 3.2" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></span></p>
-          <div class="poster__cta">
-          <div class="poster__limit">
-            <div class="countdown" data-countdown="2027-04-14T09:00:00+02:00" role="group" aria-label="Cuenta atrás hasta el 14 de abril de 2027 a las 9:00">
-              <span class="countdown__unit"><b data-cd="d">–</b><small>días</small></span>
-              <span class="countdown__unit"><b data-cd="h">–</b><small>horas</small></span>
-              <span class="countdown__unit"><b data-cd="m">–</b><small>minutos</small></span>
-            </div>
-            <span class="poster__badge"><span class="poster__sq" aria-hidden="true"></span>Plazas limitadas</span>
-          </div>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="#signup?tipo=empresa" data-pick="empresa">Soy empresa · Participar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-            <a class="btn btn--secondary btn--outline" href="#signup?tipo=talento" data-pick="talento">Soy talento · Enviar mi perfil<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          </div>
-          <a class="link poster__more" href="#proceso">Ver el proceso</a>
-          </div>
+  <!-- 1. HERO ORBITAL. Titular: "Encuentro de empleabilidad de ENAE"; "Future Jobs Day '27" pasa a antetítulo -->
+  <section class="oh" id="inicio" aria-labelledby="hero-h">
+    <div class="oh-scene" aria-hidden="true">
+      <div class="oh-stage">
+        <div class="oh-abs scene"><div class="world">
+          <img class="campus" src="assets/img/hero-orbit-1100.webp" srcset="assets/img/hero-orbit-1100.webp 1100w, assets/img/hero-orbit.webp 2200w" sizes="(min-width: 900px) 40vw, 90vw" width="1100" height="966" alt="" fetchpriority="high">
+          <!-- de cada persona marcada a su tarjeta: el trazo va sobre el campus y por detrás de los paneles delanteros del anillo -->
+          <svg class="lines" viewBox="0 0 1440 960">
+            <path class="base" d="M638.5 713C560 770 240 668 222 502"/>
+            <path class="base" d="M917.5 695.5C990 724 1166 700 1172 616"/>
+            <path class="pulse" d="M638.5 713C560 770 240 668 222 502"/>
+            <path class="pulse r" d="M917.5 695.5C990 724 1166 700 1172 616"/>
+          </svg>
+          <div class="ringwrap"><div class="orb"><div class="spin"></div></div></div>
+        </div></div>
+        <div class="oh-card cardL"><div class="float">
+          <span class="wave"><b></b><b></b><b></b><b></b><b></b></span>
+          <h4>Speed Job Dating,<br>cara a cara.</h4>
+          <p>Empresas y talento<br>en una misma jornada.</p>
+        </div></div>
+        <div class="oh-card cardR"><div class="float">
+          <span class="stack"><i style="background-image:url(assets/img/fig12.webp)"></i><i style="background-image:url(assets/img/fig13.webp)"></i><i style="background-image:url(assets/img/fig14.webp)"></i><i style="background-image:url(assets/img/fig16.webp)"></i><i class="plus">+</i></span>
+          <h4>Talento validado<br>por ENAE.</h4>
+          <p>Cada candidatura,<br>revisada una a una.</p>
+        </div></div>
+        <div class="oh-abs oh-badge">
+          <svg class="rot" viewBox="0 0 96 96"><defs><path id="oh-circ" d="M48 48m-38 0a38 38 0 1 1 76 0a38 38 0 1 1 -76 0"/></defs>
+            <text><textPath href="#oh-circ" textLength="236">FUTURE JOBS DAY ’27 • 14 · 04 · 2027 —</textPath></text></svg>
+          <svg class="star" viewBox="-15 -15 30 30"><path d="M0-15C1-4 3-1.6 13 0C3 1.6 1 4 0 15C-1 4-3 1.6-13 0C-3-1.6-1-4 0-15Z" fill="currentColor"/></svg>
         </div>
-        <div class="poster__art">
-          <img class="poster__img" src="assets/img/hero-campus.webp" srcset="assets/img/hero-campus-1100.webp 1100w, assets/img/hero-campus.webp 2200w" sizes="(min-width: 1024px) 70vw, 100vw" width="2200" height="1931" alt="Ilustración isométrica del Edificio ENAE en el Campus de Espinardo, con escaleras por las que suben y se encuentran profesionales" fetchpriority="high">
-          <ul class="poster__cards">
-            <li class="poster__card poster__card--1"><div class="poster__card-in"><span class="poster__ico"><svg aria-hidden="true" viewBox="0 0 35.08 35.08"><g transform="matrix(1.00000 0.00000 0.00000 1.00000 0.000 0.000)"><g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 7.894 7.017)"><path fill="#ffffff" d="M8.77 4.39L7.63 4.39C7.63 6.18 6.18 7.63 4.39 7.63L4.39 8.77L4.39 9.91C7.44 9.91 9.91 7.44 9.91 4.39L8.77 4.39ZM4.39 8.77L4.39 7.63C2.59 7.63 1.14 6.18 1.14 4.39L0 4.39L-1.14 4.39C-1.14 7.44 1.33 9.91 4.39 9.91L4.39 8.77ZM0 4.39L1.14 4.39C1.14 2.59 2.59 1.14 4.39 1.14L4.39 0L4.39 -1.14C1.33 -1.14 -1.14 1.33 -1.14 4.39L0 4.39ZM4.39 0L4.39 1.14C6.18 1.14 7.63 2.59 7.63 4.39L8.77 4.39L9.91 4.39C9.91 1.33 7.44 -1.14 4.39 -1.14L4.39 0Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 3.508 19.296)"><path fill="#ffffff" d="M-1.14 9.65C-1.14 10.28 -0.63 10.79 0 10.79C0.63 10.79 1.14 10.28 1.14 9.65L0 9.65L-1.14 9.65ZM16.4 9.65C16.4 10.28 16.91 10.79 17.54 10.79C18.17 10.79 18.68 10.28 18.68 9.65L17.54 9.65L16.4 9.65ZM0 9.65L1.14 9.65C1.14 6.58 1.84 4.5 3.04 3.18C4.21 1.88 6.05 1.14 8.77 1.14L8.77 0L8.77 -1.14C5.64 -1.14 3.09 -0.27 1.35 1.64C-0.38 3.54 -1.14 6.28 -1.14 9.65L0 9.65ZM8.77 0L8.77 1.14C11.49 1.14 13.33 1.88 14.51 3.18C15.7 4.5 16.4 6.58 16.4 9.65L17.54 9.65L18.68 9.65C18.68 6.28 17.92 3.54 16.19 1.64C14.45 -0.27 11.9 -1.14 8.77 -1.14L8.77 0Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 21.927 9.648)"><path fill="#ffffff" d="M7.02 3.51L5.88 3.51C5.88 4.82 4.82 5.88 3.51 5.88L3.51 7.02L3.51 8.16C6.08 8.16 8.16 6.08 8.16 3.51L7.02 3.51ZM3.51 7.02L3.51 5.88C2.2 5.88 1.14 4.82 1.14 3.51L0 3.51L-1.14 3.51C-1.14 6.08 0.94 8.16 3.51 8.16L3.51 7.02ZM0 3.51L1.14 3.51C1.14 2.2 2.2 1.14 3.51 1.14L3.51 0L3.51 -1.14C0.94 -1.14 -1.14 0.94 -1.14 3.51L0 3.51ZM3.51 0L3.51 1.14C4.82 1.14 5.88 2.2 5.88 3.51L7.02 3.51L8.16 3.51C8.16 0.94 6.08 -1.14 3.51 -1.14L3.51 0Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 22.804 20.970)"><path fill="#ffffff" d="M-0.13 -1.05C-0.75 -0.98 -1.2 -0.42 -1.13 0.21C-1.06 0.83 -0.5 1.28 0.13 1.21L0 0.08L-0.13 -1.05ZM8.53 8.2C8.65 8.81 9.25 9.21 9.87 9.09C10.49 8.97 10.89 8.37 10.77 7.75L9.65 7.97L8.53 8.2ZM0 0.08L0.13 1.21C2.54 0.94 4.33 1.43 5.64 2.5C6.97 3.59 7.97 5.42 8.53 8.2L9.65 7.97L10.77 7.75C10.15 4.68 8.97 2.27 7.08 0.73C5.17 -0.83 2.72 -1.37 -0.13 -1.05L0 0.08Z"/></g></g></g></svg></span><span class="poster__num">01</span><strong>Talento <br>seleccionado</strong><span class="poster__desc">Formación, experiencia <br>y proyección.</span></div></li>
-            <li class="poster__card poster__card--2"><div class="poster__card-in"><span class="poster__ico poster__ico--2"><svg aria-hidden="true" viewBox="0 0 40.37 40.37"><g transform="matrix(1.00000 0.00000 0.00000 1.00000 0.000 0.000)"><g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 6.055 4.037)"><path fill="#ffffff" d="M-1.31 31.29C-1.31 32.01 -0.72 32.6 0 32.6C0.72 32.6 1.31 32.01 1.31 31.29L0 31.29L-1.31 31.29ZM0 5.05L-0.44 3.81C-0.96 4 -1.31 4.49 -1.31 5.05L0 5.05ZM14.13 0L15.44 0C15.44 -0.43 15.23 -0.83 14.89 -1.07C14.54 -1.32 14.09 -1.38 13.69 -1.24L14.13 0ZM12.82 31.29C12.82 32.01 13.4 32.6 14.13 32.6C14.85 32.6 15.44 32.01 15.44 31.29L14.13 31.29L12.82 31.29ZM0 31.29L1.31 31.29L1.31 5.05L0 5.05L-1.31 5.05L-1.31 31.29L0 31.29ZM0 5.05L0.44 6.28L14.57 1.24L14.13 0L13.69 -1.24L-0.44 3.81L0 5.05ZM14.13 0L12.82 0L12.82 31.29L14.13 31.29L15.44 31.29L15.44 0L14.13 0Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 20.185 15.138)"><path fill="#ffffff" d="M0 -1.31C-0.72 -1.31 -1.31 -0.72 -1.31 0C-1.31 0.72 -0.72 1.31 0 1.31L0 0L0 -1.31ZM14.13 0L15.44 0C15.44 -0.72 14.85 -1.31 14.13 -1.31L14.13 0ZM12.82 20.18C12.82 20.91 13.4 21.5 14.13 21.5C14.85 21.5 15.44 20.91 15.44 20.18L14.13 20.18L12.82 20.18ZM0 0L0 1.31L14.13 1.31L14.13 0L14.13 -1.31L0 -1.31L0 0ZM14.13 0L12.82 0L12.82 20.18L14.13 20.18L15.44 20.18L15.44 0L14.13 0Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 3.028 13.120)"><path fill="#ffffff" d="M8.07 -1.31C7.35 -1.31 6.76 -0.72 6.76 0C6.76 0.72 7.35 1.31 8.07 1.31L8.07 0L8.07 -1.31ZM12.11 1.31C12.84 1.31 13.42 0.72 13.42 0C13.42 -0.72 12.84 -1.31 12.11 -1.31L12.11 0L12.11 1.31ZM8.07 4.74C7.35 4.74 6.76 5.33 6.76 6.06C6.76 6.78 7.35 7.37 8.07 7.37L8.07 6.06L8.07 4.74ZM12.11 7.37C12.84 7.37 13.42 6.78 13.42 6.06C13.42 5.33 12.84 4.74 12.11 4.74L12.11 6.06L12.11 7.37ZM8.07 10.8C7.35 10.8 6.76 11.39 6.76 12.11C6.76 12.84 7.35 13.42 8.07 13.42L8.07 12.11L8.07 10.8ZM12.11 13.42C12.84 13.42 13.42 12.84 13.42 12.11C13.42 11.39 12.84 10.8 12.11 10.8L12.11 12.11L12.11 13.42ZM22.2 6.76C21.48 6.76 20.89 7.35 20.89 8.07C20.89 8.8 21.48 9.39 22.2 9.39L22.2 8.07L22.2 6.76ZM26.24 9.39C26.96 9.39 27.55 8.8 27.55 8.07C27.55 7.35 26.96 6.76 26.24 6.76L26.24 8.07L26.24 9.39ZM22.2 12.82C21.48 12.82 20.89 13.4 20.89 14.13C20.89 14.85 21.48 15.44 22.2 15.44L22.2 14.13L22.2 12.82ZM26.24 15.44C26.96 15.44 27.55 14.85 27.55 14.13C27.55 13.4 26.96 12.82 26.24 12.82L26.24 14.13L26.24 15.44ZM0 20.89C-0.72 20.89 -1.31 21.48 -1.31 22.2C-1.31 22.93 -0.72 23.52 0 23.52L0 22.2L0 20.89ZM34.31 23.52C35.04 23.52 35.63 22.93 35.63 22.2C35.63 21.48 35.04 20.89 34.31 20.89L34.31 22.2L34.31 23.52ZM8.07 0L8.07 1.31L12.11 1.31L12.11 0L12.11 -1.31L8.07 -1.31L8.07 0ZM8.07 6.06L8.07 7.37L12.11 7.37L12.11 6.06L12.11 4.74L8.07 4.74L8.07 6.06ZM8.07 12.11L8.07 13.42L12.11 13.42L12.11 12.11L12.11 10.8L8.07 10.8L8.07 12.11ZM22.2 8.07L22.2 9.39L26.24 9.39L26.24 8.07L26.24 6.76L22.2 6.76L22.2 8.07ZM22.2 14.13L22.2 15.44L26.24 15.44L26.24 14.13L26.24 12.82L22.2 12.82L22.2 14.13ZM0 22.2L0 23.52L34.31 23.52L34.31 22.2L34.31 20.89L0 20.89L0 22.2Z"/></g></g></g></svg></span><span class="poster__num">02</span><strong>Empresas <br>referentes</strong><span class="poster__desc">Necesidades <br>reales de talento.</span></div></li>
-            <li class="poster__card poster__card--3"><div class="poster__card-in"><span class="poster__ico poster__ico--3"><svg aria-hidden="true" viewBox="0 0 46.14 46.14"><g transform="matrix(1.00000 0.00000 0.00000 1.00000 0.000 0.000)"><g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 19.608 19.608)"><path fill="#ffffff" d="M-1.06 5.86C-1.65 6.45 -1.65 7.4 -1.06 7.98C-0.47 8.57 0.47 8.57 1.06 7.98L0 6.92L-1.06 5.86ZM7.98 1.06C8.57 0.47 8.57 -0.47 7.98 -1.06C7.4 -1.65 6.45 -1.65 5.86 -1.06L6.92 0L7.98 1.06ZM0 6.92L1.06 7.98L7.98 1.06L6.92 0L5.86 -1.06L-1.06 5.86L0 6.92Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 10.858 21.915)"><path fill="#ffffff" d="M6.35 1.06C6.94 0.47 6.94 -0.47 6.35 -1.06C5.76 -1.65 4.81 -1.65 4.23 -1.06L5.29 0L6.35 1.06ZM0.68 4.61L-0.38 3.55C-0.5 3.67 -0.6 3.81 -0.68 3.97L0.68 4.61ZM9.9 13.84L10.55 15.19C10.7 15.12 10.84 15.02 10.96 14.9L9.9 13.84ZM15.58 10.29C16.16 9.7 16.16 8.75 15.58 8.17C14.99 7.58 14.04 7.58 13.46 8.17L14.52 9.23L15.58 10.29ZM5.29 0L4.23 -1.06L-0.38 3.55L0.68 4.61L1.74 5.67L6.35 1.06L5.29 0ZM0.68 4.61L-0.68 3.97C-1.43 5.54 -1.67 7.3 -1.38 9.02L0.1 8.77L1.58 8.51C1.39 7.41 1.55 6.27 2.03 5.26L0.68 4.61ZM0.1 8.77L-1.38 9.02C-1.08 10.74 -0.26 12.32 0.97 13.55L2.03 12.49L3.09 11.43C2.29 10.64 1.77 9.62 1.58 8.51L0.1 8.77ZM2.03 12.49L0.97 13.55C2.2 14.78 3.78 15.6 5.5 15.89L5.75 14.42L6 12.94C4.9 12.75 3.88 12.22 3.09 11.43L2.03 12.49ZM5.75 14.42L5.5 15.89C7.21 16.19 8.98 15.94 10.55 15.19L9.9 13.84L9.26 12.49C8.25 12.97 7.11 13.13 6 12.94L5.75 14.42ZM9.9 13.84L10.96 14.9L15.58 10.29L14.52 9.23L13.46 8.17L8.84 12.78L9.9 13.84Z"/></g><g transform="matrix(1.00000 0.00000 0.00000 1.00000 20.761 9.705)"><path fill="#ffffff" d="M8.17 13.46C7.58 14.04 7.58 14.99 8.17 15.58C8.75 16.16 9.7 16.16 10.29 15.58L9.23 14.52L8.17 13.46ZM13.84 9.9L14.9 10.96C15.02 10.84 15.12 10.7 15.19 10.55L13.84 9.9ZM4.61 0.68L3.97 -0.68C3.81 -0.6 3.67 -0.5 3.55 -0.38L4.61 0.68ZM-1.06 4.23C-1.65 4.81 -1.65 5.76 -1.06 6.35C-0.47 6.94 0.47 6.94 1.06 6.35L0 5.29L-1.06 4.23ZM9.23 14.52L10.29 15.58L14.9 10.96L13.84 9.9L12.78 8.84L8.17 13.46L9.23 14.52ZM13.84 9.9L15.19 10.55C15.94 8.98 16.19 7.21 15.89 5.5L14.42 5.75L12.94 6C13.13 7.11 12.97 8.25 12.49 9.26L13.84 9.9ZM14.42 5.75L15.89 5.5C15.6 3.78 14.78 2.2 13.55 0.97L12.49 2.03L11.43 3.09C12.22 3.88 12.75 4.9 12.94 6L14.42 5.75ZM12.49 2.03L13.55 0.97C12.32 -0.26 10.74 -1.08 9.02 -1.38L8.77 0.1L8.51 1.58C9.62 1.77 10.64 2.29 11.43 3.09L12.49 2.03ZM8.77 0.1L9.02 -1.38C7.3 -1.67 5.54 -1.43 3.97 -0.68L4.61 0.68L5.26 2.03C6.27 1.55 7.41 1.39 8.51 1.58L8.77 0.1ZM4.61 0.68L3.55 -0.38L-1.06 4.23L0 5.29L1.06 6.35L5.67 1.74L4.61 0.68Z"/></g></g></g></svg></span><span class="poster__num">03</span><strong>Conexiones <br>de valor</strong><span class="poster__desc">Afinidad entre <br>perfil y empresa.</span></div></li>
-          </ul>
+      </div>
+    </div>
+
+    <div class="oh-copy">
+      <p class="oh-kicker"><span class="oh-kicker__brand">Future Jobs Day <b>’27</b></span><span class="oh-kicker__dot" aria-hidden="true"></span>14 abril 2027 · Murcia</p>
+      <h1 class="oh-h1" id="hero-h"><span class="l1">Encuentro de</span> <span class="l1">empleabilidad</span> <span class="l2">de ENAE</span></h1>
+      <p class="oh-sub">Empresas referentes y <strong>talento validado por ENAE</strong>, cara a cara en formato Speed Job Dating. Plazas limitadas.</p>
+      <div class="oh-btns">
+        <a class="oh-btn oh-btn--go" href="#signup?tipo=empresa" data-pick="empresa">Soy empresa · Participar<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></a>
+        <a class="oh-btn oh-btn--alt" href="#signup?tipo=talento" data-pick="talento">Soy talento · Enviar mi perfil<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="oh-corners">
+      <div class="oh-corner oh-corner--l">
+        <span class="oh-corner__rule" aria-hidden="true"></span>
+        <p><strong>14 de abril de 2027</strong><br>Edificio ENAE · Campus de Espinardo</p>
+        <div class="countdown" data-countdown="2027-04-14T09:00:00+02:00" role="group" aria-label="Cuenta atrás hasta el 14 de abril de 2027 a las 9:00">
+          <span class="countdown__unit"><b data-cd="d">–</b><small>días</small></span>
+          <span class="countdown__unit"><b data-cd="h">–</b><small>horas</small></span>
+          <span class="countdown__unit"><b data-cd="m">–</b><small>minutos</small></span>
         </div>
+      </div>
+      <div class="oh-corner oh-corner--r">
+        <svg class="oh-star" viewBox="-11 -12 22 24" aria-hidden="true"><path d="M0-12C.8-3.2 2.4-1.2 10 0C2.4 1.2.8 3.2 0 12C-.8 3.2-2.4 1.2-10 0C-2.4-1.2-.8-3.2 0-12Z" fill="currentColor"/></svg>
+        <span class="oh-corner__rule" aria-hidden="true"></span>
+        <p>Menos currículums.<br><strong>Más encuentros.</strong></p>
       </div>
     </div>
   </section>
@@ -1151,6 +1029,7 @@ footer.closing#contact .closing__cta { min-height: auto; }
   </div>
 </footer>
 
+<script src="assets/orbit-hero/orbit-hero.js?v=3" defer></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
@@ -1342,19 +1221,6 @@ footer.closing#contact .closing__cta { min-height: auto; }
   let t = 0; const later = () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => { apply(); if (mode === 'pin') { pinTop = parseFloat(getComputedStyle(pin).top) || 0; onScroll(); } }); };
   addEventListener('resize', later); mqR.addEventListener('change', later); mqD.addEventListener('change', later);
   apply();
-})();
-/* 5.2 Hero: pointer parallax (rAF + CSS vars --mx/--my in -1..1, eased) and pause of the card float when the hero is off-screen */
-(() => {
-  const hero = document.querySelector('.poster-hero'), art = hero?.querySelector('.poster__art'); if (!art) return;
-  new IntersectionObserver(es => hero.classList.toggle('is-idle', !es[0].isIntersecting)).observe(hero);
-  const mq = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-  const tick = () => { x += (tx - x) * .08; y += (ty - y) * .08;
-    art.style.setProperty('--mx', x.toFixed(3)); art.style.setProperty('--my', y.toFixed(3));
-    raf = (Math.abs(tx - x) > .002 || Math.abs(ty - y) > .002) ? requestAnimationFrame(tick) : 0; };
-  hero.addEventListener('pointermove', e => { if (!mq.matches || e.pointerType !== 'mouse') return;
-    const r = hero.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2; raf = raf || requestAnimationFrame(tick); });
-  hero.addEventListener('pointerleave', () => { tx = ty = 0; raf = raf || requestAnimationFrame(tick); });
 })();
 /* 5.5 Section entrance (once): fade + 12px rise for the blocks of each section that start below the fold */
 (() => {
